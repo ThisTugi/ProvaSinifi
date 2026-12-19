@@ -1,0 +1,11 @@
+{
+  "aciklama": "Demo sınavında (GET /api/ornek-sinav) hangi soruda hangi hata bilerek var. Sınavın kendisi backend/app/veri/ornek_sinav.json dosyasında; burada kopyası tutulmaz.",
+  "sorular": {
+    "1": { "tur": "yanlis_anahtar", "not": "2x + 3 = 11 için doğru cevap 4 (C), anahtar B (5)." },
+    "2": { "tur": "iki_cevapli", "not": "Yunus (A) da yarasa (C) da memeli; anahtar yalnız A." },
+    "3": { "tur": "ipucu_veriyor", "not": "Doğru şık diğerlerinden çok uzun ve soru kökündeki kelimeyi tekrar ediyor." },
+    "4": { "tur": "temiz", "not": "Üçgenin iç açıları toplamı 180." },
+    "5": { "tur": "temiz", "not": "21 asal değil." },
+    "6": { "tur": "temiz", "not": "Su 100 °C'de kaynar." }
+  }
+}
