@@ -40,3 +40,17 @@ Gerçek sağlayıcı duman testi (3 kısa çağrı; `.env` gerekli): `python -m 
 Agent'lar `yayinci` geri çağrısına API.md'deki `ogrenci_cevapladi` ve `hata` olaylarını gönderir (SSE adımı bunu bağlayacak).
 
 `.env` seçenekleri: `LLM_SICAKLIK=false` (temperature kabul etmeyen modeller), `LLM_JSON_MODU=false`.
+
+## İstatistik (`app/istatistik.py`, tamamen kod)
+
+Puan = doğru/soru × 100 (boş = yanlış, hata alan öğrenci hariç); ortalama + %95 t-aralığı; geçme oranı; soru zorluğu p; D = p(güçlü) − p(zayıf); şık ve güçlü dağılımı. Sinyaller: `negatif_ayirt_edicilik` (D < 0), `olu_celdirici`, güçlülerin ≥ %50'si aynı yanlış şıkta → `iki_cevapli`.
+
+## Başöğretmen (`app/basogretmen.py`, karma yapı)
+
+1. **Tarama (kod):** her soruya avcılar paralel + sınıf → istatistik → `istatistik` olayı (tur 1).
+2. **Döngü (LLM, tool-calling):** araçlar `isaretle`, `saglam_say`, `soruyu_duzelt`, `tekrar_test_et`, `hesapla`, `bitir`. Her çağrı `karar` olayı.
+   Kod sınırları: yalnız işaretli soru düzeltilir; soru başına en çok 2 düzeltme; düzeltmeden sonra test zorunlu; kararsız soru varken `bitir` kabul edilmez; en çok 16 LLM turu.
+3. **Kapanış (kod):** karar verilmeyen soru bulgusu varsa şüpheli, yoksa sağlam; test edilmemiş düzeltme otomatik test edilir. LLM çökerse de rapor üretilir.
+4. **Rapor:** API.md'deki biçim; düzeltme varsa tur 2 istatistiği (düzeltilen soruda tekrar test cevaplarıyla).
+
+`Basogretmen(sinav_id, sorular, llm, yayinci, mevcut=10, avcilar=None, hedef_ortalama=None).calistir() -> Rapor`
