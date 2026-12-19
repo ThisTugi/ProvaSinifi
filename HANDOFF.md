@@ -18,7 +18,7 @@ Hatalı, iki cevaplı, ipucu veren ya da belirsiz sınav soruları ancak öğren
   - **Sınıf simülasyonu** (seviyelere dağılmış 10 sıradan öğrenci; istatistik için).
 - Kod istatistik hesaplar, Başöğretmen şüpheli soruları seçer, düzeltir, yeniden test eder (en çok 2 tur).
 - Çıktı: soru soru sağlık raporu, tahmini ortalama (önce/sonra, aralıkla), düzeltilmiş sınav.
-- **Kapsam dışı:** açık uçlu sorular, PDF okuma, giriş ekranı, konu bazlı analiz, gerçek sonuçlarla kıyas (sunumda "sonraki adım").
+- **Kapsam dışı:** açık uçlu sorular, PDF okuma, giriş ekranı, konu bazlı analiz, gerçek sonuçlarla kıyas (sunumda "sonraki adım"). 16:35 kararı: klasik soru bugün eklenmiyor, yol haritasında (`SUNUM.md`, README).
 
 ## Agent'lar
 

@@ -58,3 +58,7 @@ Sistem tek bir prompt ile "bu soru hatalı mı" diye sormaz. Bağımsız çalı�
 
 - Yalnızca metin tabanlı çoktan seçmeli sorular desteklenir; şekil veya grafik içeren sorular kapsam dışıdır.
 - Zorluk tahmini yaklaşık bir göstergedir; sistemin asıl amacı hatalı ve belirsiz soruları yakalamaktır.
+
+## Yol Haritası
+
+- **Klasik (açık uçlu) sorular:** hoca örnek cevap ve rubrik girer, yapay öğrenciler metin cevap yazar, hakem agent rubriğe göre puanlar; Karşıt belirsiz ifade ve eksik rubrik arar. Ayrıntı: [SUNUM.md](SUNUM.md).
