@@ -4,6 +4,7 @@ import {firstRound,levels,estimate,warningStudent} from './levels'
 import {Decisions} from './Room'
 import Analysis,{Question} from './Analysis'
 import {review} from './review'
+import {tidy} from './names'
 import './results.css'
 
 const num=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2})
@@ -64,7 +65,7 @@ export default function Results({exam,runCount,events,report,err,back,mix}){
       {finished&&!report&&!err&&<p role="status">Rapor hazırlanıyor…</p>}
       {report&&<>
         <h2>Başöğretmen özeti</h2>
-        <p className="reportSummary">{report.ozet?.replace(/\*\*/g,'')}</p>
+        <p className="reportSummary">{tidy(report.ozet?.replace(/\*\*/g,''))}</p>
         <details className="finalExam"><summary>Düzeltilmiş sınav · {items.length} soru</summary>
           {items.map(({final:q})=><section key={q.id}><h3>{q.id}. soru</h3><Question q={q}/></section>)}
         </details>

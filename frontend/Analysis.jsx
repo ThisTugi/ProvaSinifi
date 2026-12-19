@@ -1,4 +1,5 @@
 import React from 'react'
+import {tidy} from './names'
 
 const labels={bekliyor:'Bekliyor',supheli:'Şüpheli',duzeltiliyor:'Düzeltiliyor',saglam:'Sağlam'}
 
@@ -26,7 +27,7 @@ function Revision({fix}){
       <div><b>Önce</b><Question q={eski} other={yeni}/></div>
       <div><b>Sonra</b><Question q={yeni} other={eski}/></div>
     </div>
-    <p>{aciklama}</p>
+    <p>{tidy(aciklama)}</p>
   </section>
 }
 
@@ -42,7 +43,7 @@ export default function Analysis({item,answers}){
     </div>
     {!!reasons.length&&<p>{reasons.join(' · ')}</p>}
     {fixes.map((fix,i)=><Revision key={i} fix={fix}/>)}
-    {retest&&<small>Yeniden kontrol sonucu · {retest}</small>}
+    {retest&&<small>Yeniden kontrol sonucu · {tidy(retest)}</small>}
     <details>
       <summary>İlk yanıtlar{answers.length>0&&' · '+correct+'/'+answers.length+' doğru'}</summary>
       <p>{q.metin}</p>

@@ -3,11 +3,12 @@ import {chatter} from './Arrival'
 import React,{useState,useEffect} from 'react'
 import {Teacher,Seat,names} from './Students'
 import {levels,firstRound} from './levels'
+import {tidy} from './names'
 import './room.css'
 
 export function Decisions({events,running}){
   const decisions=events.filter(e=>e.tip==='karar'||e.tip==='duzeltildi')
-  const line=e=>e.tip==='karar'?e.metin:e.soru+'. soru düzeltildi. '+e.aciklama
+  const line=e=>tidy(e.tip==='karar'?e.metin:e.soru+'. soru düzeltildi. '+e.aciklama)
   return <aside className="decisionLog">
     <b>Başöğretmen · {running?'Canlı':'Karar geçmişi'}</b>
     {running&&<p aria-live="polite">{decisions.length?line(decisions[0]):'Kararlar bekleniyor…'}</p>}

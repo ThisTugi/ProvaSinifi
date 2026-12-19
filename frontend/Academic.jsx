@@ -29,7 +29,6 @@ export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,
         <p>Sanal sınıfınız soruları çözsün, olası hataları dersten önce görün.</p>
         <div className="actions">
           <button disabled={busy} className="green" onClick={upload}><Upload/>{busy?'PDF okunuyor…':'Sınavı Yükle'}</button>
-          <button disabled={busy} onClick={preview}>Örnek sınavı aç</button>
         </div>
         <small>PDF formatında</small></div>
         <img src={new URL('./classroom.png',import.meta.url).href} alt="Güneş alan bir sınıfta tahtaya yazan öğretmen"/>
