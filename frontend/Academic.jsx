@@ -1,9 +1,9 @@
 import React,{useRef} from 'react'
 import {BookOpen,Upload,ArrowRight,ArrowLeft,FileText,Check,Plus,Minus} from 'lucide-react'
-import {levels,firstRound} from './levels'
+import Distribution from './Distribution'
 import './academic.css'
 
-export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,analyze}){
+export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,analyze,mix,change}){
   const file=useRef(null)
   const home=()=>{history.replaceState(null,'',location.pathname);go(0);window.scrollTo(0,0)}
   const upload=()=>file.current.click()
@@ -44,13 +44,11 @@ export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,
         <p>Rapordaki ortalamalar simülasyona dayanır. Gerçek sınıfınızın sonuçları farklı olabilir.</p>
         <button disabled={busy} onClick={home}>Başa dön ↑</button>
       </section>
-    </main>:<Setup {...{exam,set,count,size,home,analyze,busy}}/>}
+    </main>:<Setup {...{exam,set,count,size,home,analyze,busy,mix,change}}/>}
   </div>
 }
 
-function Setup({exam,set,count,size,home,analyze,busy}){
-  const students=firstRound(count,exam,[])
-  const groups=Object.entries(levels).map(([key,label])=>({label,n:students.filter(s=>s.level===key).length}))
+function Setup({exam,set,count,size,home,analyze,busy,mix,change}){
   const missing=exam.sorular.some(q=>!q.anahtar)
   return <main className="setup">
     <button className="return" disabled={busy} onClick={home}><ArrowLeft/>Geri</button>
@@ -67,10 +65,7 @@ function Setup({exam,set,count,size,home,analyze,busy}){
         <div className="row"><span>4</span><span>20</span></div>
         <div className="document"><FileText/><b>{exam.baslik}{exam.missing?'.pdf':''}</b><span>{exam.sorular.length} soru</span><Check/></div>
       </section>
-      <section aria-live="polite"><h2>Seviye dağılımı</h2>
-        <div className="distribution">{groups.map(g=><i key={g.label} style={{width:g.n/count*100+'%'}}/>)}</div>
-        {groups.map(g=><div className="group" key={g.label}><i/>{g.label}<span>{g.n} öğrenci</span></div>)}
-      </section>
+      <Distribution {...{count,mix,change,busy}}/>
     </div>
     {!!exam.missing?.length&&<fieldset className="keys">
       <legend>Eksik cevap anahtarı</legend>

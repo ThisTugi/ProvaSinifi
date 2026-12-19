@@ -1,0 +1,13 @@
+.mix .distribution{height:26px;margin:18px 0 8px}
+.mix .group{padding:7px 0;font-size:20px}
+.mix .adjust{display:flex;align-items:center;gap:5px;margin-left:auto}
+.adjust button{padding:7px;border:1px solid #8eb3a1;color:#075d43;border-radius:6px}
+.adjust button:hover:enabled{background:#e4f3eb}
+.adjust svg{width:18px;height:18px}
+.adjust output{min-width:36px;text-align:center;font-variant-numeric:tabular-nums}
+.academic .mix p,.resetMix{font:15px/1.4 'Manrope Variable',sans-serif;color:#345247;margin:8px 0 0}
+.resetMix{padding:2px 0;font-weight:bold;text-decoration:underline}
+.results .projection{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-block:1px solid #889d93;padding:22px 0;margin:22px 0}
+.results .projection h2{margin:0}
+.projection output.estimate{display:block;font-size:44px;color:#086943;font-weight:bold;margin-top:20px}
+@media(max-width:760px){.results .projection{grid-template-columns:1fr;gap:22px}}

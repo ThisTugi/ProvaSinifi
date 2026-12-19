@@ -8,7 +8,9 @@ import {api} from './api'
 import sample from './example.json'
 
 function App(){
-  const [step,go]=useState(0), [exam,set]=useState(null), [count,size]=useState(10)
+  const [step,go]=useState(0), [exam,set]=useState(null), [count,setCount]=useState(10)
+  const [mix,change]=useState(null)
+  function size(n){setCount(n);change(null)}
   const [busy,wait]=useState(false), [err,error]=useState(''), [run,start]=useState(null)
   const [events,log]=useState([]), [report,show]=useState(null)
   useEffect(()=>{window.scrollTo(0,0);error('')},[step])
@@ -46,8 +48,8 @@ function App(){
       log([]);show(null);start(id);go(2)
     })
   }
-  if(step===2)return <Results {...{exam,count,events,report,err}} back={()=>{start(null);go(1)}}/>
-  return <Academic {...{exam,set,count,size,step,go,busy,analyze}} error={err}
+  if(step===2)return <Results {...{exam,count,events,report,err,mix,change}} back={()=>{start(null);go(1)}}/>
+  return <Academic {...{exam,set,count,size,step,go,busy,analyze,mix,change}} error={err}
     onFile={file=>perform(async()=>upload(await (await import('./pdf')).read(file)))}
     preview={()=>{set(sample);size(10);go(1)}}/>
 }

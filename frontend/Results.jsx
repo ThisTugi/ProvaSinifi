@@ -1,6 +1,7 @@
+import Distribution from './Distribution'
 import React from 'react'
 import {ArrowLeft,BookOpen} from 'lucide-react'
-import {firstRound,levels} from './levels'
+import {firstRound,levels,estimate,defaults} from './levels'
 import './results.css'
 
 const num=value=>value==null?'—':value.toLocaleString('tr-TR',{maximumFractionDigits:2})
@@ -11,10 +12,11 @@ function Question({q}) {
     Cevap anahtarı <b>{q.anahtar}</b>
   </div>
 }
-export default function Results({exam,count,events,report,err,back}){
+export default function Results({exam,count,events,report,err,back,mix,change}){
   const rounds=report?.turlar??events.filter(e=>e.tip==='istatistik').reverse()
   const last=rounds.at(-1)
   const done=firstRound(count,exam,events).filter(s=>s.score!==null)
+  const projected=estimate(done,mix??defaults(count))
   const warnings=events.filter(e=>e.tip==='hata'&&!e.son)
   const recorded=report?.tekrar_oynatma||events.some(e=>e.tekrar_oynatma)
   const latest=events.find(e=>e.tip==='karar')
@@ -26,6 +28,16 @@ export default function Results({exam,count,events,report,err,back}){
       <h1>{exam.baslik}</h1>
       <p>{count} öğrenci · {exam.sorular.length} soru {recorded&&<b> · Kayıttan</b>}</p>
       {err?<p role="alert">{err}</p>:!report&&<div role="status"><progress/> {events[0]?.tip==='bitti'?'Rapor alınıyor…':'Sınav analiz ediliyor…'}<p>{latest?.metin||'Yanıtlar toplandığında ilk ortalama burada görünecek.'}</p></div>}
+      {last&&<div className="projection">
+        <Distribution {...{count,mix,change}}/>
+        <section>
+          <h2>Seçilen dağılımla ilk tur tahmini</h2>
+          {projected.average==null?<p>{projected.missing.join(', ')} seviyesinde tamamlanmış yanıt bulunmadığı için tahmin hesaplanamadı.</p>:
+            <output className="estimate" aria-live="polite">{num(projected.average)} / 100</output>}
+          <p>Her seviyenin ilk tur ortalaması seçtiğiniz öğrenci sayısıyla ağırlıklandırılır. Dağılımı değiştirmek yeni bir analiz başlatmaz.</p>
+        </section>
+      </div>}
+      {last&&<h2>Sunucunun {last.tur===1?'ilk':'son'} tur sonuçları</h2>}
       {last&&<div className="metrics">
         <section>Tahmini sınıf ortalaması<b>{num(last.ortalama)} / 100</b></section>
         <section>Tahmin aralığı<b>{last.aralik.map(num).join(' – ')}</b></section>

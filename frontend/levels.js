@@ -23,3 +23,29 @@ export function firstRound(count,exam,events){
     return {i,ad,level,score,answers,correct}
   })
 }
+
+export function defaults(count){
+  const guclu=quota(count*.2), zayif=quota(count*.3)
+  return {guclu,orta:count-guclu-zayif,zayif}
+}
+
+export function adjust(values,key,delta){
+  const others=Object.keys(levels).filter(k=>k!==key)
+  // Take from the largest group, return to the smallest.
+  const other=others.sort((a,b)=>delta*(values[b]-values[a]))[0]
+  if(values[key]+delta<0||values[other]-delta<0)return values
+  return {...values,[key]:values[key]+delta,[other]:values[other]-delta}
+}
+
+export function estimate(students,values){
+  let weighted=0,total=0
+  const missing=[]
+  for(const [key,label] of Object.entries(levels)){
+    if(!values[key])continue
+    const group=students.filter(s=>s.level===key&&Number.isFinite(s.score))
+    if(!group.length){missing.push(label);continue}
+    weighted+=values[key]*group.reduce((sum,s)=>sum+s.score,0)/group.length
+    total+=values[key]
+  }
+  return {missing,average:missing.length||!total?null:weighted/total}
+}

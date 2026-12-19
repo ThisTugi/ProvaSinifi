@@ -104,3 +104,4 @@ _Her anlamlı adımdan sonra güncelle: tarih-saat · kim · ne bitti · ne yar�
 - 2026-12-19 14:42 · Kişi 2 · Ana sayfa altına Hakkında bölümü eklendi. Eski PDF ekranının stilleri temizlendi. Mobil ve masaüstünde doğrudan PDF → mevcut akışı doğrulandı.
 - 2026-12-19 15:11 · Kişi 2 · codex/modern-akademik dalında giriş ve sınıf mevcudu ekranları yenilendi. PDF, seviye grafiği ve sınıfa geçiş mobil/masaüstünde sınandı. Canlı sınıf mevcut piksel görünümünü koruyor.
 - 2026-12-19 15:14 · Kişi 2 · Modern akademik dalında hazırlıktan Sonuçları getir ile doğrudan analize geçiliyor. Ortalama, aralık, geçme oranı, dağılım ve soru kartları ekip kaydıyla test edildi. Yerel /api/health 500, canlı test bekliyor.
+- 2026-12-19 15:19 · Kişi 2 · Akademik dalda seviye ağırlıkları ve ilk tur tahmini eklendi. Vite PROVA_API_TARGET ile ayarlanıyor. Yerel kayıtla proxy ve SSE testi geçti. Ekip adresi bu ağda 5.5.5.5, HTTPS zaman aşımı. Mobil veriyle canlı bağlantı doğrulanmalı.

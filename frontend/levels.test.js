@@ -22,3 +22,24 @@ test('İlk tur sunucudaki seviyeyi kullanır, eksik öğrenciyi ve tekrar testi 
   assert.equal(x.score,50)
   assert.equal(y.score,null)
 })
+
+import {defaults,adjust,estimate} from './levels.js'
+
+test('Dağılım her değişiklikte toplamı korur',()=>{
+  for(let n=4;n<=20;n++){
+    let mix=defaults(n)
+    for(const key of Object.keys(mix)){
+      for(let j=0;j<=n;j++)mix=adjust(mix,key,1)
+      assert.equal(mix[key],n)
+      for(let j=0;j<=n;j++)mix=adjust(mix,key,-1)
+      assert.equal(mix[key],0)
+      assert.equal(Object.values(mix).reduce((a,b)=>a+b),n)
+    }
+  }
+})
+
+test('Ağırlıklı tahmin eksik grupları sıfır saymaz',()=>{
+  const students=[{level:'guclu',score:80},{level:'guclu',score:100},{level:'zayif',score:40}]
+  assert.equal(estimate(students,{guclu:3,orta:0,zayif:1}).average,77.5)
+  assert.equal(estimate(students,defaults(10)).average,null)
+})
