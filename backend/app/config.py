@@ -32,6 +32,10 @@ class Ayarlar(BaseSettings):
     database_url: str = "postgresql://prova:prova@db:5432/prova"
     max_paralel_cagri: int = Field(default=4, ge=1, le=16)
     cors_origins: str = "http://localhost:5173"
+    # Aynı anda en çok kaç sınav çalışması (LLM kotası için).
+    es_zamanli_calisma: int = Field(default=2, ge=1, le=10)
+    # Demo sınavı; boşsa backend/app/veri/ornek_sinav.json.
+    ornek_sinav_yolu: str = ""
 
     @field_validator("llm_base_url", mode="before")
     @classmethod

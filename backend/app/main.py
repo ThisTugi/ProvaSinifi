@@ -5,6 +5,7 @@ from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import llm
+from .api import router as api_rotalari
 from .config import ayarlar
 
 
@@ -21,7 +22,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=ayarlar().cors_listesi,
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", "Last-Event-ID"],
 )
 
 api = APIRouter(prefix="/api")
@@ -40,4 +41,5 @@ def health() -> dict:
     }
 
 
+api.include_router(api_rotalari)
 app.include_router(api)
