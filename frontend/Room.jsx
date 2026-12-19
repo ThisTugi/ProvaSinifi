@@ -42,7 +42,8 @@ export default function Room({count,exam,events,running,started}){
   },[last,running])
   const active=students.find(s=>s.ad===speaker?.ogrenci)
   const speakingIndex=active?.i??chat?.i
-  const talkers=[...new Set([speakingIndex,0,2,3])].filter(i=>students[i]).slice(0,3)
+  const talkers=students.filter(s=>s.level==='zayif').map(s=>s.i)
+    .sort((a,b)=>Number(b===speakingIndex)-Number(a===speakingIndex)).slice(0,3)
   const person=students[selected]
   const decisions=events.filter(e=>e.tip==='karar'||e.tip==='duzeltildi')
   const cols=count<=4?4:count<=6?3:count<=8?4:5
