@@ -1,3 +1,4 @@
+import {Sunlight} from './Decor'
 import {chatter} from './Arrival'
 import React,{useState,useEffect} from 'react'
 import {Teacher,Seat,names} from './Students'
@@ -8,7 +9,10 @@ export default function Room({count,exam,events,running,started}){
   const students=firstRound(count,exam,events)
   const [elapsed,tick]=useState(0)
   const stagger=Math.min(480,4200/students.length)
-  const duration=2000+(students.length-1)*stagger
+  const firstEntry=500
+  const lastEntry=firstEntry+(students.length-1)*stagger
+  const duration=lastEntry+2000
+  const doorOpen=!started&&elapsed>=100&&elapsed<lastEntry+700
   const arriving=!started&&elapsed<duration
   useEffect(()=>{
     if(started||matchMedia('(prefers-reduced-motion: reduce)').matches){tick(Infinity);return}
@@ -22,7 +26,7 @@ export default function Room({count,exam,events,running,started}){
   },[started,duration])
   let nextLine=0
   const chat=!started&&chatter(students).find(({i})=>{
-    const at=Math.max(1960+i*stagger,nextLine)
+    const at=Math.max(firstEntry+1960+i*stagger,nextLine)
     nextLine=at+1800
     const time=elapsed-at
     return time>=0&&time<1700
@@ -47,10 +51,10 @@ export default function Room({count,exam,events,running,started}){
         <div className="chalk"><span>Sessiz lütfen!</span><div>Konuşanlar<small>{active?names[active.i]:chat?names[chat.i]:'—'}</small></div></div>
         <span className="shelf" aria-hidden="true"/>
       </div>
-      <div className="windows" aria-hidden="true">{[1,2,3].map(i=><i key={i}/>)}</div>
-      <div className="door"/><Teacher/>
+      <Sunlight/>
+      <div className={doorOpen?"door open":"door"} aria-hidden="true"><i/></div><Teacher/>
       <div className="seats" style={{'--cols':cols}}>
-        {students.map(s=><Seat key={s.ad} student={s} line={chat?.i===s.i?chat.text:null} arriving={arriving} delay={stagger*s.i} selected={selected===s.i}
+        {students.map(s=><Seat key={s.ad} student={s} line={chat?.i===s.i?chat.text:null} arriving={arriving} delay={firstEntry+stagger*s.i} selected={selected===s.i}
           onSelect={()=>select(selected===s.i?null:s.i)} running={running} speaking={s===active}/>)}
       </div>
       {active&&<div className="speech" role="status"><b>{names[active.i]} · Soru {speaker.soru}</b> {speaker.gerekce}</div>}
@@ -83,6 +87,3 @@ export default function Room({count,exam,events,running,started}){
     </div>
   </div>
 }
-
-
-

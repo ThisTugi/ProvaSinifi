@@ -1,4 +1,4 @@
-import {Decorations,Windows,Globe} from './Decor'
+import {Decorations,Sunlight,Globe} from './Decor'
 import React from 'react'
 import {Seat,Teacher} from './Students'
 import './arrival.css'
@@ -15,7 +15,7 @@ export function Morning({create,preview}){
         </div>
         <span className="shelf" aria-hidden="true"><Globe/></span>
       </div>
-      <div className="floor"><Windows/><Decorations/>
+      <div className="floor"><Sunlight/><Decorations/>
       <div className="door"/>
       <Teacher hideLabel/>
       <div className="seats" style={{'--cols':4}} aria-hidden="true">
@@ -39,6 +39,3 @@ export function chatter(students){
   ]
   return lines.filter(([student])=>student).map(([student,text])=>({i:student.i,text}))
 }
-
-
-

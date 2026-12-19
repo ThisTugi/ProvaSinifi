@@ -1,25 +1,8 @@
 import React from 'react'
 
-export function Windows(){
-  return <div className="panes" aria-hidden="true">
-    {[0,1].map(i=><svg key={i} viewBox="0 0 32 42" shapeRendering="crispEdges">
-      <path fill="#55332a" d="M1 0h30v40H1z"/>
-      <path fill="#fff1be" d="M2 1h28v38H2z"/>
-      <path fill="#75cbe6" d="M4 3h24v33H4z"/>
-      <path fill="#fef8d7" d="M5 10h3V8h3V6h6v2h3v2h3v2H5z"/>
-      <path fill="#5b9d72" d="M4 19h4v4h4v3h8v-5h4v-4h4v19H4z"/>
-      <path fill="#a3d36c" d="M4 27h4v-2h5v4h5v2h4v-5h6v10H4z"/>
-      <path fill="#fff3cb" d="M15 2h2v36h-2zM3 17h26v2H3z"/>
-      <path fill="#8e593c" d="M0 37h32v5H0z"/>
-      <path fill="#ffce82" d="M0 38h32v2H0z"/>
-      <g className="curtain">
-        <path fill="#fffbde" d="M1 1h11v6h-2v5H8v6H6v5h2v5h2v7H1zM31 1H21v7h2v5h2v6h2v4h-2v6h-2v6h8z"/>
-        <path fill="#e9b97c" d="M4 2h2v13H4zM27 2h2v13h-2zM2 21h5v2H2zM26 21h5v2h-5z"/>
-      </g>
-    </svg>)}
-  </div>
+export function Sunlight(){
+  return <div className="sunlight" aria-hidden="true"><i/><i/><i/></div>
 }
-
 export function Decorations(){
   return <>
     <svg className="plant" aria-hidden="true" viewBox="0 0 26 32" shapeRendering="crispEdges">

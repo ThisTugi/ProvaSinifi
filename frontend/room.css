@@ -8,9 +8,6 @@
 .clock:after{content:"";position:absolute;left:45%;top:16%;width:26%;height:33%;border:solid #392b2c;border-width:0 0 3px 3px}
 .shelf{width:12%;height:58px;background:repeating-linear-gradient(90deg,#bf5740 0 6px,#ffd883 6px 10px,#2c7272 10px 18px,#f0ad60 18px 25px);border:5px solid #73412a;box-shadow:0 4px #492c28}
 .shelf:after{content:"";display:block;margin-top:21px;border-bottom:6px solid #73412a}
-.windows{position:absolute;top:24%;bottom:5%;left:-6px;display:flex;flex-direction:column;justify-content:space-between;width:5%}
-.windows i{height:26%;border:3px solid #704631;background:linear-gradient(transparent 47%,#fff6cd 47% 53%,transparent 53%),linear-gradient(90deg,#68bdda,#c6f3ff);box-shadow:inset 0 0 0 3px #fff6da,3px 2px #865132}
-.windows i:after{content:"";position:absolute;left:100%;width:450%;height:24%;transform:skewY(23deg);transform-origin:left;background:linear-gradient(90deg,#fffdd655,transparent);z-index:-1}
 .teacher{width:92px;margin:4px auto 12px;text-align:center}
 .teacher svg{width:72%;display:block;margin:auto}
 .teacher b{display:block;background:#77402d;color:#fff3ca;border:2px solid #402422;font-size:12px;padding:2px;box-shadow:0 4px #40242266}
@@ -40,4 +37,3 @@
 @media(max-width:640px){.seat{width:33.333%}.seat span{font-size:12px}.chalk{font-size:14px;width:70%}.chalk div{font-size:12px}.clock{width:29px;height:29px;border-width:3px}.shelf{height:37px}.shelf:after{margin-top:10px}.wall{padding-inline:1px}.side{display:block}.teacher{width:78px}.seats{row-gap:14px}}
 @media(max-width:355px){.seat{width:50%}}
 @media(prefers-reduced-motion:reduce){.active .head{animation:none}}
-.windows i:after{transform:skewY(12deg);height:20%}
