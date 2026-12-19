@@ -1,6 +1,7 @@
 """LLM istemcisi: OpenAI uyumlu Chat Completions (POST {LLM_BASE_URL}/chat/completions).
 
-- Aynı anda en çok MAX_PARALEL_CAGRI çağrı (süreç genelinde tek semaphore).
+- Aynı anda en çok MAX_PARALEL_CAGRI çağrı (sağlayıcı başına bir semaphore).
+- Ucuz roller isteğe bağlı olarak ayrı sağlayıcıya gidebilir (LLM_UCUZ_BASE_URL + LLM_UCUZ_API_KEY).
 - 429 ve 5xx/ağ hatalarında bekle-tekrar dene (Retry-After varsa ona uyar, yoksa üstel bekleme).
 - json_cagir: cevabı JSON olarak ayrıştırır, pydantic modeliyle doğrular; bozuksa
   hatayı modele söyleyip bir kez yeniden dener.
@@ -63,6 +64,17 @@ def _json_ayikla(metin: str) -> Any:
     raise ValueError("Cevapta ayrıştırılabilir JSON yok.")
 
 
+class _UcNokta:
+    """Tek bir sağlayıcı: adres, anahtar, bağlantı ve paralel sınır."""
+
+    def __init__(self, base_url: str, anahtar: str, json_modu: bool, paralel: int,
+                 zaman: httpx.Timeout, transport: httpx.AsyncBaseTransport | None) -> None:
+        self.anahtar = anahtar
+        self.json_modu = json_modu
+        self.sinir = asyncio.Semaphore(paralel)
+        self.http = httpx.AsyncClient(base_url=base_url.rstrip("/"), timeout=zaman, transport=transport)
+
+
 class LLMIstemcisi:
     def __init__(
         self,
@@ -73,18 +85,29 @@ class LLMIstemcisi:
         tavan_bekleme: float = 20.0,
     ) -> None:
         self.a = a or ayarlar()
-        self._sinir = asyncio.Semaphore(self.a.max_paralel_cagri)
         self._en_cok_deneme = en_cok_deneme
         self._taban = taban_bekleme
         self._tavan = tavan_bekleme
-        self._http = httpx.AsyncClient(
-            base_url=self.a.llm_base_url.rstrip("/"),
-            timeout=httpx.Timeout(self.a.llm_timeout_sn, connect=10.0),
-            transport=transport,
-        )
+        zaman = httpx.Timeout(self.a.llm_timeout_sn, connect=10.0)
+        # Her sağlayıcının kendi bağlantısı ve paralel sınırı var: biri 429 verince diğeri beklemez.
+        self._ana = _UcNokta(self.a.llm_base_url, self.a.llm_api_key.get_secret_value(),
+                             self.a.llm_json_modu, self.a.max_paralel_cagri, zaman, transport)
+        if self.a.llm_ucuz_ayri:
+            json_modu = self.a.llm_json_modu if self.a.llm_ucuz_json_modu is None else self.a.llm_ucuz_json_modu
+            self._ucuz = _UcNokta(self.a.llm_ucuz_base_url, self.a.llm_ucuz_api_key.get_secret_value(),
+                                  json_modu, self.a.max_paralel_cagri, zaman, transport)
+        else:
+            if self.a.llm_ucuz_base_url or self.a.llm_ucuz_api_key.get_secret_value():
+                log.warning("LLM_UCUZ_BASE_URL ve LLM_UCUZ_API_KEY birlikte dolu değil; ucuz roller ana sağlayıcıyı kullanıyor.")
+            self._ucuz = self._ana
+
+    def uc_nokta(self, sinif: ModelSinifi) -> "_UcNokta":
+        return self._ucuz if sinif == "ucuz" else self._ana
 
     async def kapat(self) -> None:
-        await self._http.aclose()
+        await self._ana.http.aclose()
+        if self._ucuz is not self._ana:
+            await self._ucuz.http.aclose()
 
     def model_adi(self, sinif: ModelSinifi) -> str:
         if sinif == "ucuz":
@@ -118,20 +141,21 @@ class LLMIstemcisi:
         govde: dict[str, Any] = {"model": model or self.model_adi(sinif), "messages": mesajlar}
         if araclar:
             govde["tools"] = araclar
-        if json_modu and self.a.llm_json_modu:
+        uc = self.uc_nokta(sinif)
+        if json_modu and uc.json_modu:
             govde["response_format"] = {"type": "json_object"}
         if sicaklik is not None and self.a.llm_sicaklik:
             govde["temperature"] = sicaklik
         if en_cok_token is not None:
             govde["max_tokens"] = en_cok_token
-        basliklar = {"Authorization": f"Bearer {self.a.llm_api_key.get_secret_value()}"}
+        basliklar = {"Authorization": f"Bearer {uc.anahtar}"}
 
         son_hata = ""
         for deneme in range(self._en_cok_deneme):
             yanit: httpx.Response | None = None
-            async with self._sinir:
+            async with uc.sinir:
                 try:
-                    yanit = await self._http.post("/chat/completions", json=govde, headers=basliklar)
+                    yanit = await uc.http.post("/chat/completions", json=govde, headers=basliklar)
                 except httpx.TransportError as e:
                     son_hata = f"ağ hatası: {type(e).__name__}"
             if yanit is not None:
@@ -154,13 +178,13 @@ class LLMIstemcisi:
                 await asyncio.sleep(bekle)
         raise LLMHatasi(f"{self._en_cok_deneme} denemeden sonra başarısız: {son_hata}")
 
-    async def modelleri_listele(self) -> list[str] | None:
+    async def modelleri_listele(self, sinif: ModelSinifi = "guclu") -> list[str] | None:
         """GET {base}/models; sağlayıcı desteklemiyorsa ya da hata verirse None."""
-        if not (self.a.llm_base_url and self.a.llm_api_key.get_secret_value()):
+        uc = self.uc_nokta(sinif)
+        if not (str(uc.http.base_url).strip("/") and uc.anahtar):
             return None
         try:
-            yanit = await self._http.get(
-                "/models", headers={"Authorization": f"Bearer {self.a.llm_api_key.get_secret_value()}"})
+            yanit = await uc.http.get("/models", headers={"Authorization": f"Bearer {uc.anahtar}"})
             if yanit.status_code != 200:
                 return None
             veri = yanit.json().get("data", [])

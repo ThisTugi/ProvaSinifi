@@ -48,6 +48,8 @@ Agent'lar `yayinci` geri çağrısına API.md'deki `ogrenci_cevapladi` ve `hata`
 
 `.env` seçenekleri: `LLM_SICAKLIK=false` (temperature kabul etmeyen modeller), `LLM_JSON_MODU=false`.
 
+**Rol başına sağlayıcı (isteğe bağlı):** `LLM_UCUZ_BASE_URL` + `LLM_UCUZ_API_KEY` ikisi de doluysa ucuz roller (Sınıf, Mal) o sağlayıcıya gider; güçlü roller (Başöğretmen, Zeki, Karşıt) ana sağlayıcıda kalır. Biri boşsa her şey ana sağlayıcıya gider; ana anahtar hiçbir zaman ikinci adrese gönderilmez. Her sağlayıcının ayrı paralel sınırı var (`MAX_PARALEL_CAGRI` her biri için). `LLM_UCUZ_JSON_MODU` boşsa `LLM_JSON_MODU`'nu izler. `/api/health` → `ucuz_ayri_saglayici`. Tek sağlayıcıya dönmek: `LLM_UCUZ_*` satırlarını sil, kod değişmez.
+
 ## İstatistik (`app/istatistik.py`, tamamen kod)
 
 Puan = doğru/soru × 100 (boş = yanlış, hata alan öğrenci hariç); ortalama + %95 t-aralığı; geçme oranı; soru zorluğu p; D = p(güçlü) − p(zayıf); şık ve güçlü dağılımı. Sinyaller: `negatif_ayirt_edicilik` (D < 0), `olu_celdirici`, güçlülerin ≥ %50'si aynı yanlış şıkta → `iki_cevapli`.

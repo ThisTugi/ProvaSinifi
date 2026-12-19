@@ -122,7 +122,8 @@ async def main(argv: list[str] | None = None) -> int:
     arg = p.parse_args(argv)
     a = ayarlar()
     print(f"base_url={a.llm_base_url}  guclu={a.llm_model_guclu or '-'}  ucuz={a.llm_model_ucuz or '(guclu)'}"
-          f"  json_modu={a.llm_json_modu}  anahtar={'var' if a.llm_api_key.get_secret_value() else 'YOK'}")
+          f"  json_modu={a.llm_json_modu}  anahtar={'var' if a.llm_api_key.get_secret_value() else 'YOK'}"
+          f"  ucuz_saglayici={a.llm_ucuz_base_url if a.llm_ucuz_ayri else '(ana)'}")
     if arg.modeller:
         if not (a.llm_api_key.get_secret_value() and a.llm_base_url):
             print("LLM_API_KEY ve LLM_BASE_URL .env'de dolu olmalı (varsayılan adres yok).")

@@ -25,6 +25,12 @@ class Ayarlar(BaseSettings):
     # OpenAI uyumlu uç nokta (…/v1). Varsayılan YOK: boşsa hiçbir çağrı yapılmaz
     # (anahtar yanlışlıkla başka bir sağlayıcıya gitmesin).
     llm_base_url: str = ""
+    # İsteğe bağlı: ucuz roller (Sınıf, Mal) için ayrı sağlayıcı. İkisi de doluysa kullanılır,
+    # biri boşsa ucuz roller de ana sağlayıcıya gider (ana anahtar başka adrese hiç gitmez).
+    llm_ucuz_base_url: str = ""
+    llm_ucuz_api_key: SecretStr = Field(default=SecretStr(""))
+    # Boşsa LLM_JSON_MODU'nu izler.
+    llm_ucuz_json_modu: bool | None = None
     # Sağlayıcı response_format=json_object desteklemiyorsa false yapın.
     llm_json_modu: bool = True
     llm_timeout_sn: float = 90.0
@@ -38,7 +44,13 @@ class Ayarlar(BaseSettings):
     # Demo sınavı; boşsa backend/app/veri/ornek_sinav.json.
     ornek_sinav_yolu: str = ""
 
-    @field_validator("llm_base_url")
+    @field_validator("llm_ucuz_json_modu", mode="before")
+    @classmethod
+    def _bos_none(cls, v):
+        # .env'de "LLM_UCUZ_JSON_MODU=" boş bırakılırsa "ayarlanmamış" say.
+        return None if isinstance(v, str) and not v.strip() else v
+
+    @field_validator("llm_base_url", "llm_ucuz_base_url")
     @classmethod
     def _url(cls, v: str) -> str:
         v = (v or "").strip().rstrip("/")
@@ -49,6 +61,11 @@ class Ayarlar(BaseSettings):
     @property
     def llm_ayarli(self) -> bool:
         return bool(self.llm_api_key.get_secret_value() and self.llm_model_guclu and self.llm_base_url)
+
+    @property
+    def llm_ucuz_ayri(self) -> bool:
+        """Ucuz roller ayrı sağlayıcıya mı gidiyor? (adres ve anahtar ikisi de dolu olmalı)"""
+        return bool(self.llm_ucuz_base_url and self.llm_ucuz_api_key.get_secret_value())
 
     @property
     def cors_listesi(self) -> list[str]:

@@ -204,3 +204,55 @@ def test_bakiye_yok_429_tekrar_denenmez():
     with pytest.raises(LLMHatasi, match="bakiye"):
         asyncio.run(calis())
     assert sayac == 1
+
+
+# ---------- rol başına sağlayıcı (LLM_UCUZ_*) ----------
+
+def _cagri_kaydi():
+    gelen = []
+
+    def isleyici(istek: httpx.Request):
+        gelen.append((str(istek.url), istek.headers["authorization"], json.loads(istek.content)))
+        return _cevap('{"cevap": "A", "gerekce": "x"}')
+    return gelen, isleyici
+
+
+def _iki_cagri(c: LLMIstemcisi):
+    async def calis():
+        try:
+            await c.sohbet([{"role": "user", "content": "g"}], sinif="guclu")
+            await c.sohbet([{"role": "user", "content": "u"}], sinif="ucuz", json_modu=True)
+        finally:
+            await c.kapat()
+    asyncio.run(calis())
+
+
+def test_ucuz_ayari_bossa_her_sey_ana_saglayiciya():
+    gelen, isleyici = _cagri_kaydi()
+    _iki_cagri(_istemci(isleyici))
+    assert [u for u, _, _ in gelen] == ["https://sahte/v1/chat/completions"] * 2
+    assert all(k == "Bearer test-anahtar" for _, k, _ in gelen)
+    assert [g["model"] for _, _, g in gelen] == ["guclu-m", "ucuz-m"]
+
+
+def test_ucuz_ayari_doluysa_ucuz_roller_ayri_saglayiciya():
+    gelen, isleyici = _cagri_kaydi()
+    _iki_cagri(_istemci(isleyici, llm_ucuz_base_url="https://ikinci/v1",
+                        llm_ucuz_api_key="ucuz-anahtar", llm_ucuz_json_modu=False))
+    (u1, k1, g1), (u2, k2, g2) = gelen
+    assert (u1, k1, g1["model"]) == ("https://sahte/v1/chat/completions", "Bearer test-anahtar", "guclu-m")
+    assert (u2, k2, g2["model"]) == ("https://ikinci/v1/chat/completions", "Bearer ucuz-anahtar", "ucuz-m")
+    assert "response_format" not in g2  # ucuz sağlayıcıda JSON modu kapatıldı
+
+
+def test_yarim_ucuz_ayari_ana_anahtari_baska_adrese_gondermez():
+    gelen, isleyici = _cagri_kaydi()
+    _iki_cagri(_istemci(isleyici, llm_ucuz_base_url="https://ikinci/v1"))  # anahtar yok
+    assert all(u.startswith("https://sahte/") for u, _, _ in gelen)
+
+
+def test_bos_ucuz_env_satirlari_ayarlari_bozmaz(tmp_path):
+    env = tmp_path / ".env"
+    env.write_text("LLM_UCUZ_BASE_URL=\nLLM_UCUZ_API_KEY=\nLLM_UCUZ_JSON_MODU=\n", encoding="utf-8")
+    a = Ayarlar(_env_file=env)
+    assert a.llm_ucuz_json_modu is None and not a.llm_ucuz_ayri

@@ -37,6 +37,7 @@ def health() -> dict:
         "llm_ayarli": a.llm_ayarli,
         "model_guclu": a.llm_model_guclu or None,
         "model_ucuz": a.llm_model_ucuz or None,
+        "ucuz_ayri_saglayici": a.llm_ucuz_ayri,
         "max_paralel_cagri": a.max_paralel_cagri,
     }
 
