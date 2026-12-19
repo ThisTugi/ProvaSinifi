@@ -24,8 +24,12 @@ Hata cevapları: `{ "detail": "…" }` (FastAPI). 404 bulunamadı, 422 geçersiz
 | GET | `/api/calisma/{id}/rapor` | 200 Rapor JSON'u; çalışma sürüyorsa 202 `{ "durum": "calisiyor" }`; hata ile bittiyse 200 `{ "durum": "hata", "mesaj": "…" }` |
 | GET | `/api/ornek-sinav` | Demo için hazır sınav `{ "baslik", "sorular": [Soru] }` (yalnız sorular ve anahtar; öğrenci cevapları canlı üretilir) |
 | GET | `/api/health` | `{ "durum": "ok", "llm_ayarli": true, … }` |
+| GET | `/api/kayitlar` | Kayıtlı çalışmalar: `[{ "ad": "demo", "baslik", "soru_sayisi", "sure_sn", "kaydedildi", "modeller" }]` |
+| POST | `/api/kayitlar/{ad}/oynat?hiz=1` | Kayıtlı çalışmayı **LLM çağırmadan** oynatır → `{ "sinav_id", "calisma_id", "tekrar_oynatma": true }`. Sonra normal `/akis` ve `/rapor`. `hiz` 0.25–20 (2 = iki kat hızlı); 404 kayıt yok |
 
 `/calistir` alanları: `sinif_mevcudu` 4–20 (varsayılan 10; %20 güçlü, %30 zayıf, kalan orta). `avcilar` `Zeki` / `Karsit` / `Mal` alt kümesi (varsayılan hepsi). `hedef_ortalama` yalnız Başöğretmen'e bağlam olarak verilir.
+
+**Tekrar oynatma (demo):** LLM kotası dar olduğu için jüri demosu kayıttan oynatılabilir. Akış canlıyla aynı olayları aynı aralıklarla verir (iki olay arası en çok 20 sn); farkı: `basladi` olayında ve raporda `"tekrar_oynatma": true`. Frontend bunu görünce küçük bir "Kayıttan" rozeti göstermeli (jüriye dürüst). Canlı çalışma kaydetmek: backend'de `python -m scripts.kaydet --ad demo --mevcut 10` ya da `.env`'de `OTOMATIK_KAYIT_ADI=son`.
 
 ## SSE olayları
 

@@ -11,6 +11,7 @@ from fastapi import APIRouter, Header, HTTPException, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from . import kayitlar
 from . import llm as llm_modulu
 from .ajanlar.kayit import AVCILAR
 from .ajanlar.sinif import EN_AZ_MEVCUT, EN_COK_MEVCUT, VARSAYILAN_MEVCUT
@@ -82,11 +83,18 @@ def _guvenli_mesaj(e: BaseException) -> str:
 
 async def _calistir(calisma: Calisma, sinav: Sinav, istek: CalistirIstegi) -> None:
     try:
+        kaydedici = kayitlar.Kaydedici(calisma.olay_ekle)
         rapor = await Basogretmen(
-            sinav_id=sinav.id, sorular=sinav.sorular, llm=llm_modulu.istemci(), yayinci=calisma.olay_ekle,
+            sinav_id=sinav.id, sorular=sinav.sorular, llm=llm_modulu.istemci(), yayinci=kaydedici,
             mevcut=istek.sinif_mevcudu, avcilar=istek.avcilar, hedef_ortalama=istek.hedef_ortalama,
         ).calistir()
         calisma.rapor = rapor.model_dump(mode="json")
+        ad = ayarlar().otomatik_kayit_adi
+        if ad:
+            try:
+                kaydedici.yaz(ad, sinav.baslik, sinav.sorular, calisma.rapor)
+            except (OSError, ValueError) as e:
+                log.warning("Çalışma kaydedilemedi: %s", e)
         await calisma.olay_ekle({"tip": "bitti", "rapor_url": f"/api/calisma/{calisma.id}/rapor"})
         await calisma.kapat("bitti")
     except asyncio.CancelledError:
@@ -189,3 +197,27 @@ def rapor(calisma_id: str):
     if c.durum == "hata":
         return {"durum": "hata", "mesaj": c.mesaj}
     return c.rapor
+
+
+# ---------- kayıtlar (tekrar oynatma, LLM çağrısı yok) ----------
+
+@router.get("/kayitlar")
+def kayit_listesi() -> list[dict]:
+    return kayitlar.listele()
+
+
+@router.post("/kayitlar/{ad}/oynat")
+async def kayit_oynat(ad: str, hiz: float = 1.0) -> dict:
+    """Kayıtlı bir çalışmayı yeni bir sınav + çalışma olarak oynatır; akış ve rapor normal uç noktalardan."""
+    if not (0.25 <= hiz <= 20):
+        raise HTTPException(422, "hiz 0.25–20 arası olmalı")
+    try:
+        kayit = kayitlar.yukle(ad)
+    except (OSError, ValueError):
+        kayit = None
+    if kayit is None:
+        raise HTTPException(404, "Kayıt bulunamadı")
+    s = depo.sinav_ekle(kayit.get("baslik", ""), kayit["sorular"])
+    c = depo.calisma_ekle(s)
+    c.gorev = asyncio.create_task(kayitlar.oynat(c, kayit, s.id, hiz))
+    return {"sinav_id": s.id, "calisma_id": c.id, "tekrar_oynatma": True}

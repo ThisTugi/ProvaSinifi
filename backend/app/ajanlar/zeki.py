@@ -43,16 +43,21 @@ async def zeki(soru: Soru, llm: LLMIstemcisi, yayinci: Yayinci = None) -> AvciSo
     hesaplar: list[dict] = []
     duzeltme_istendi = False
     sonuc: ZekiCevap | None = None
-    for adim in range(EN_COK_ADIM):
-        son_adim = adim == EN_COK_ADIM - 1
-        m = await llm.sohbet(mesajlar, sinif="guclu", araclar=None if son_adim else [HESAPLA_ARACI], sicaklik=0.2)
+    # Araç tanımı her adımda gönderilir: geçmişte araç çağrısı varken araçsız istek bazı sağlayıcılarda
+    # (Groq) model yine araç çağırınca HTTP 400 veriyor. Sınıra gelince araç yerine cevap istenir.
+    for adim in range(EN_COK_ADIM + 1):
+        m = await llm.sohbet(mesajlar, sinif="guclu", araclar=[HESAPLA_ARACI], sicaklik=0.2)
         cagrilar = m.get("tool_calls") or []
-        if cagrilar and not son_adim:
+        if cagrilar:
+            if adim >= EN_COK_ADIM:
+                break
             mesajlar.append({"role": "assistant", "content": m.get("content"), "tool_calls": cagrilar})
             for c in cagrilar:
                 cikti = _arac_calistir(c.get("function", {}).get("arguments", ""))
                 hesaplar.append({"ifade": c.get("function", {}).get("arguments", ""), "sonuc": cikti})
                 mesajlar.append({"role": "tool", "tool_call_id": c.get("id", ""), "content": cikti})
+            if adim == EN_COK_ADIM - 1:
+                mesajlar.append({"role": "user", "content": "Hesap hakkın bitti; araç kullanmadan yalnız JSON cevabını yaz."})
             continue
         icerik = m.get("content") or ""
         try:

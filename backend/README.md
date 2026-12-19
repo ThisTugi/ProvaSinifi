@@ -69,3 +69,7 @@ Puan = doğru/soru × 100 (boş = yanlış, hata alan öğrenci hariç); ortalam
 API.md'deki tüm uç noktalar. Depo bellek içi (süreç yeniden başlarsa sınavlar gider; PostgreSQL bağlı değil). `/calistir` arka planda Başöğretmen'i başlatır; olaylar çalışmanın günlüğüne yazılır, `/akis` baştan (ya da `Last-Event-ID`'den) oynatır ve 15 sn'de bir `: canli` gönderir. LLM ayarlı değilse 503, aynı anda `ES_ZAMANLI_CALISMA` (varsayılan 2) çalışma varsa 429. Sınıftan hiç öğrenci cevap veremezse çalışma `hata` (`son: true`) ile biter, sıfırlı rapor üretilmez.
 
 Demo sınavı `app/veri/ornek_sinav.json` (yanlış anahtarlı, iki cevaplı, ipucu veren ve temiz sorular); `.env`'de `ORNEK_SINAV_YOLU` ile değiştirilebilir.
+
+## Kayıt ve tekrar oynatma (`app/kayitlar.py`)
+
+Gerçek çalışma kaydı: `python -m scripts.kaydet --ad demo --mevcut 10` → `app/veri/kayitlar/demo.json` (olaylar zaman damgalı + rapor; repoya girer). `.env`'de `OTOMATIK_KAYIT_ADI=son` ise API'den başlatılan her başarılı çalışma da kaydedilir. Oynatma: `POST /api/kayitlar/{ad}/oynat?hiz=2`, LLM çağrısı yok, kota harcamaz; `basladi` ve raporda `tekrar_oynatma: true`. Klasör: `KAYIT_KLASORU`.

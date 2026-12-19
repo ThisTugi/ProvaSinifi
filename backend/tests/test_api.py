@@ -131,3 +131,49 @@ def test_es_zamanli_calisma_siniri(kur):
     for _ in range(2):  # varsayılan sınır 2: elle "süren" çalışma ekle
         depo.calisma_ekle(s)
     assert c.post(f"/api/sinav/{sid}/calistir").status_code == 429
+
+
+# ---------- kayıt + tekrar oynatma ----------
+
+def test_kaydet_ve_llm_siz_tekrar_oynat(kur, tmp_path, monkeypatch):
+    from app.config import ayarlar
+    c, ayarla = kur
+    monkeypatch.setattr(ayarlar(), "kayit_klasoru", str(tmp_path))
+    monkeypatch.setattr(ayarlar(), "otomatik_kayit_adi", "deneme")
+    ayarla(SahteSaglayici(MUTLU_SENARYO))
+    sid = c.post("/api/sinav", json=SINAV).json()["sinav_id"]
+    cid = c.post(f"/api/sinav/{sid}/calistir", json={"sinif_mevcudu": 4}).json()["calisma_id"]
+    gercek, _ = sse_oku(c, cid)
+    gercek_rapor = c.get(f"/api/calisma/{cid}/rapor").json()
+
+    liste = c.get("/api/kayitlar").json()
+    assert [k["ad"] for k in liste] == ["deneme"] and liste[0]["soru_sayisi"] == 2
+
+    # Oynatma sırasında LLM'e tek çağrı bile gitmemeli.
+    def yasak(istek):
+        raise AssertionError("tekrar oynatmada LLM çağrıldı")
+    ayarla(yasak)
+    r = c.post("/api/kayitlar/deneme/oynat?hiz=20")
+    assert r.status_code == 200 and r.json()["tekrar_oynatma"] is True
+    sid2, cid2 = r.json()["sinav_id"], r.json()["calisma_id"]
+    assert sid2 != sid and cid2 != cid
+
+    oynanan, idler = sse_oku(c, cid2)
+    assert idler == list(range(len(oynanan)))
+    assert oynanan[0]["tip"] == "basladi" and oynanan[0]["tekrar_oynatma"] is True
+    assert [o["tip"] for o in oynanan] == [o["tip"] for o in gercek]
+    assert oynanan[-1] == {"tip": "bitti", "rapor_url": f"/api/calisma/{cid2}/rapor"}
+    rapor = c.get(f"/api/calisma/{cid2}/rapor").json()
+    assert rapor["sinav_id"] == sid2 and rapor["tekrar_oynatma"] is True
+    assert rapor["ozet"] == gercek_rapor["ozet"] and rapor["sorular"] == gercek_rapor["sorular"]
+    assert c.get(f"/api/sinav/{sid2}").json()["son_calisma_id"] == cid2
+
+
+def test_kayit_oynat_hatalari(kur, tmp_path, monkeypatch):
+    from app.config import ayarlar
+    c, _ = kur
+    monkeypatch.setattr(ayarlar(), "kayit_klasoru", str(tmp_path))
+    assert c.get("/api/kayitlar").json() == []
+    assert c.post("/api/kayitlar/yok/oynat").status_code == 404
+    assert c.post("/api/kayitlar/..%2F.env/oynat").status_code == 404
+    assert c.post("/api/kayitlar/yok/oynat?hiz=100").status_code == 422

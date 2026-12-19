@@ -50,6 +50,24 @@ def test_zeki_arac_kullanir_ve_yanlis_anahtari_yakalar():
     assert olaylar == [{"tip": "ogrenci_cevapladi", "ogrenci": "Zeki", "soru": 1, "cevap": "C", "gerekce": "x = 4 bulunur."}]
 
 
+def test_zeki_son_adimda_da_arac_tanimi_gonderir_ve_cevap_ister():
+    """Groq: geçmişte araç çağrısı varken araçsız istek → model araç çağırınca HTTP 400. Araç hep gönderilmeli."""
+    from app.ajanlar.zeki import EN_COK_ADIM
+    istekler = []
+
+    def isleyici(istek):
+        istekler.append(govde(istek))
+        if len(istekler) <= EN_COK_ADIM:
+            return mesaj(None, tool_calls=[{"id": f"c{len(istekler)}", "type": "function",
+                                            "function": {"name": "hesapla", "arguments": json.dumps({"ifade": "1+1"})}}])
+        return json_mesaj({"cevap": "C", "gerekce": "x = 4.", "emin": 0.9})
+
+    s = calistir(lambda llm: zeki(DENKLEM, llm), isleyici)
+    assert s.cevap == "C" and len(istekler) == EN_COK_ADIM + 1
+    assert all(i.get("tools") for i in istekler)
+    assert "araç kullanmadan" in istekler[-1]["messages"][-1]["content"]
+
+
 def test_zeki_anahtarla_ayniysa_bulgu_yok():
     s = calistir(lambda llm: zeki(DUZ, llm), lambda r: json_mesaj({"cevap": "B", "gerekce": "Ankara.", "emin": 1}))
     assert s.cevap == "B" and s.bulgular == []

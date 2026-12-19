@@ -43,6 +43,10 @@ class Ayarlar(BaseSettings):
     es_zamanli_calisma: int = Field(default=2, ge=1, le=10)
     # Demo sınavı; boşsa backend/app/veri/ornek_sinav.json.
     ornek_sinav_yolu: str = ""
+    # Çalışma kayıtları (tekrar oynatma); boşsa backend/app/veri/kayitlar.
+    kayit_klasoru: str = ""
+    # Doluysa API'den başlatılan her başarılı gerçek çalışma bu adla kaydedilir (ör. "son"); boşsa kaydedilmez.
+    otomatik_kayit_adi: str = ""
 
     @field_validator("llm_ucuz_json_modu", mode="before")
     @classmethod
