@@ -5,7 +5,7 @@ import '@fontsource-variable/manrope'
 import './style.css'
 import {api} from './api'
 import sample from './example.json'
-import {Desk} from './Students'
+import Room from './Room'
 
 const blank=()=>({metin:'',siklar:{A:'',B:'',C:'',D:''},anahtar:''})
 const next=text=><>{text}<ArrowRight/></>
@@ -73,7 +73,7 @@ function App(){
     try{await task()}catch(e){error(e.message==='Failed to fetch'?'Sunucuya ulaşılamadı.':e.message)}finally{wait(false)}
   }
   function edit(data){set(data);go(2)}
-  const answers=events.filter(e=>e.tip==='ogrenci_cevapladi')
+
   const running=run&&!events.some(e=>e.tip==='bitti'||e.son)
   if(!step)return <main className="landing">
     <div className="cover">
@@ -120,11 +120,7 @@ function App(){
       {step===4&&<>
         <div className="board row"><div><h2>{exam.baslik}</h2>{count} öğrenci · {exam.sorular.length} soru</div>
         {!run?<button className="primary" disabled={busy} onClick={()=>perform(async()=>start(await api.start(exam,count)))}>{next('Sınavı başlat')}</button>:running?'Prova sürüyor…':'Prova sona erdi'}</div>
-        <div className="classroom"><div className="room"><Desk teacher i={20}/><div className="seats">{Array.from({length:count},(_,i)=><Desk key={i} i={i} running={running} answer={answers.find(a=>a.ogrenci==='Ogrenci-'+(i+1))}/>)}</div></div>
-        <aside className="paper"><b>Başöğretmen</b>
-          {!events.length&&<p>{run?'Bağlanıyor…':'Sınıf hazır. Sınav başladığında kararlar burada görünecek.'}</p>}
-          {events.filter(e=>e.tip==='karar'||e.tip==='duzeltildi').map((e,i)=><p key={i}>{e.metin||e.aciklama}</p>)}
-        </aside></div>
+        <Room count={count} exam={exam} events={events} running={running}/>
         {report&&<section className="paper"><h2>Prova raporu</h2>{report.ozet}
           {report.turlar?.map(t=><p key={t.tur}>{t.tur===1?'İlk':'Son'} ortalama {t.ortalama} ({t.aralik.join('–')})</p>)}
         </section>}
@@ -135,5 +131,6 @@ function App(){
   </>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
