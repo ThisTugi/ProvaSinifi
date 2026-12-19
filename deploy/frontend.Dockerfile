@@ -23,6 +23,15 @@ server {
         add_header Cache-Control "public, immutable";
     }
 
+    # PDF.js worker'ı .mjs; nginx'in mime.types'ında mjs yoksa application/octet-stream
+    # gider ve tarayıcı modülü reddeder ("Failed to fetch dynamically imported module").
+    location ~* \.mjs$ {
+        types { }
+        default_type application/javascript;
+        expires 7d;
+        add_header Cache-Control "public, immutable";
+    }
+
     location / {
         try_files $uri $uri/ /index.html;
     }
