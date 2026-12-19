@@ -27,6 +27,9 @@ OpenAI uyumlu Chat Completions (`{LLM_BASE_URL}/chat/completions`). Sağlayıcı
 Testler (ağ yok, sahte sağlayıcı): `pip install -r requirements-dev.txt` ve `python -m pytest -q tests`
 
 Gerçek sağlayıcı duman testi (3 kısa çağrı; `.env` gerekli): `python -m scripts.llm_deneme`
+Anahtarın eriştiği modeller ve hangisinin görsel okuduğu: `python -m scripts.llm_deneme --modeller` (önce `/models`, yoksa bilinen GLM adayları; aday başına 1 metin + 1 küçük görsel çağrısı). Belirli modeller: `--aday glm-4.7,glm-4.5v`.
+
+`LLM_BASE_URL` zorunlu, varsayılanı yok: boşsa hiçbir çağrı yapılmaz (anahtar yanlış sağlayıcıya gitmesin). Yalnız `https://`.
 
 Karşıt testi (HANDOFF "İlk test"; gerçek Zeki + Karşıt, 3 soru × 3 tekrar ≈ 18 çağrı): `python -m scripts.karsit_testi`
 Kendi sorularınızla: `--dosya sorular.json` (`{"iki_cevapli": Soru, "yanlis_anahtar": Soru, "temiz": Soru}`), tekrar sayısı `--tekrar 4`.
