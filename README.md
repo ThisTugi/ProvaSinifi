@@ -3,7 +3,7 @@
 - **Takım Numarası:** Group 11 (ZeroCopy)
 - **Takım Üyeleri:** Berke Çınar Akkoçan,Enes Arslan,Tuğrahan Avcul
 - **Canlı Uygulama URL:** https://group11.gdgoncampusyu.com
-- **Sunum / Slayt Linki (varsa):** eklenecek (konuşmacı notları: [SUNUM.md](SUNUM.md))
+- **Sunum / Slayt Linki (varsa):** https://claude.ai/artifact/4zUubRsjLmJzRzuf5Gwk1C (konuşmacı notları: [SUNUM.md](SUNUM.md))
 
 ## Test / Demo Hesabı
 
