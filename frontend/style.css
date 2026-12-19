@@ -74,3 +74,4 @@ body:has(.pick) header{background:#9ec1ad;border-bottom:6px solid #74442b}
 .keys legend{color:#ffdf78;font-weight:bold}
 .keys label{display:block;margin:12px 0}
 .keys select{display:block;width:100%;padding:10px;margin-top:6px;background:#fff9df;color:#342e24;font:inherit}
+img.figure{display:block;max-width:100%;max-height:360px;margin:10px 0;border:1px solid #ccd6d1;border-radius:6px;background:#fff}

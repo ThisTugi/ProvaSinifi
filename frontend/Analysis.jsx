@@ -3,11 +3,18 @@ import {tidy} from './names'
 
 const labels={bekliyor:'Bekliyor',supheli:'Şüpheli',duzeltiliyor:'Düzeltiliyor',saglam:'Sağlam'}
 
+// Yalnız görsel data URL'leri gösterilir; başka adres çizilmez.
+export function Figure({q}){
+  return /^data:image\/(jpeg|png|webp);base64,/.test(q.gorsel??'')?
+    <img className="figure" src={q.gorsel} alt={q.id+'. sorunun görseli'}/>:null
+}
+
 export function Question({q,other}){
   const value=(v,previous)=>other&&v!==previous?<mark>{v}</mark>:v
   const keys=new Set([...Object.keys(q.siklar),...Object.keys(other?.siklar??{})])
   return <div className="examText">
     <p>{value(q.metin,other?.metin)}</p>
+    <Figure q={q}/>
     {[...keys].sort().map(k=><div key={k}>{k}) {value(q.siklar[k]??'—',other?.siklar[k]??'—')}</div>)}
     <strong>Doğru cevap {value(q.anahtar,other?.anahtar)}</strong>
   </div>
@@ -47,6 +54,7 @@ export default function Analysis({item,answers}){
     <details>
       <summary>İlk yanıtlar{answers.length>0&&' · '+correct+'/'+answers.length+' doğru'}</summary>
       <p>{q.metin}</p>
+      <Figure q={q}/>
       {Object.entries(q.siklar).map(([k,v])=><p key={k}>{k}) {v} · {answers.filter(a=>a===k).length} öğrenci {k===q.anahtar&&<b>✓ Doğru cevap</b>}</p>)}
       <p>Boş · {answers.filter(a=>!a).length} öğrenci</p>
     </details>

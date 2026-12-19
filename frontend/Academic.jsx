@@ -1,6 +1,7 @@
 import React,{useRef,useState} from 'react'
 import {BookOpen,Upload,ArrowRight,ArrowLeft,FileText,Check,Plus,Minus} from 'lucide-react'
 import Distribution from './Distribution'
+import {Figure} from './Analysis'
 import './academic.css'
 
 export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,analyze,mix,change,isSample}){
@@ -63,6 +64,7 @@ function SamplePreview({questions}){
     )}</div>
     <div aria-live="polite">
       <p><b>{q.id}.</b> {q.metin}</p>
+      <Figure q={q}/>
       <div className="sampleOptions">{Object.entries(q.siklar).map(([key,text])=>
         <span key={key} className={key===q.anahtar?'correctOption':undefined}>{key}) {text}{key===q.anahtar&&<Check aria-label="Doğru cevap" size={18}/>}</span>
       )}</div>
@@ -88,7 +90,7 @@ function Setup({exam,set,count,size,home,analyze,busy,mix,change,isSample}){
         </div>
         <input disabled={busy} type="range" min="4" max="20" aria-label="Öğrenci sayısı" value={count} onChange={e=>size(+e.target.value)}/>
         <div className="row"><span>4</span><span>20</span></div>
-        <div className="document"><FileText/><b>{exam.baslik}{exam.missing?'.pdf':''}</b><span>{exam.sorular.length} soru</span><Check/></div>
+        <div className="document"><FileText/><b>{exam.baslik}{exam.missing?'.pdf':''}</b><span>{exam.sorular.length} soru{exam.sorular.some(q=>q.gorsel)&&' · '+exam.sorular.filter(q=>q.gorsel).length+' görsel'}</span><Check/></div>
       </section>
       <Distribution {...{count,mix,change,busy}}/>
     </div>
