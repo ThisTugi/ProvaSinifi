@@ -1,0 +1,15 @@
+.results main{max-width:1080px;padding-top:30px}
+.results .brand{display:flex;align-items:center;gap:10px;font-weight:bold}
+.results h1{font-size:clamp(30px,4vw,56px)}
+.results h2{font-size:clamp(24px,3vw,32px);margin:32px 0 14px}
+.results [role=status],.metrics{background:#eaf4ed;padding:20px;border-left:4px solid var(--green)}
+.results progress{accent-color:var(--green);width:100px;margin-right:10px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.metrics b{display:block;font-size:clamp(28px,3vw,42px);color:var(--green);margin-top:8px}
+.results details{border-top:1px solid #a3b7af;padding:18px 0}
+.results summary{cursor:pointer;font-weight:bold;line-height:1.5}
+.question{padding:16px;background:#f3efe6}
+.question span{display:inline-block;margin-right:20px}
+.bin{display:grid;grid-template-columns:80px 1fr 70px;align-items:center;gap:14px;margin:8px 0}
+.bin meter{width:100%;height:26px}
+@media(max-width:650px){.metrics{grid-template-columns:1fr}.results nav .brand{font-size:24px}.results nav button{font-size:15px}.setup footer .green{font-size:17px}}
