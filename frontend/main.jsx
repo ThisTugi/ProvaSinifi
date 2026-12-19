@@ -1,3 +1,4 @@
+import {Morning} from './Arrival'
 import React,{useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {GraduationCap, ArrowRight, ArrowLeft, FileUp, PencilLine, BookOpen, Trash2, Plus, Minus, Users} from 'lucide-react'
@@ -75,13 +76,7 @@ function App(){
   function edit(data){set(data);go(2)}
 
   const running=run&&!events.some(e=>e.tip==='bitti'||e.son)
-  if(!step)return <main className="landing">
-    <div className="cover">
-      <img src={new URL('./desk.png',import.meta.url).href} alt="Prova Sınıfı · Öğretmenin çalışma masası"/>
-      <button aria-label="Sınav Oluştur" onClick={()=>go(1)}/>
-    </div>
-    <button className="peek" onClick={()=>{set(sample);size(10);go(4)}}>Örnek sınıfı gör <ArrowRight size={16}/></button>
-  </main>
+  if(!step)return <Morning create={()=>go(1)} preview={()=>{set(sample);size(10);go(4)}}/>
   return <>
     <header><div className="row">
       <strong><GraduationCap size={32}/> Prova Sınıfı</strong>
@@ -120,7 +115,7 @@ function App(){
       {step===4&&<>
         <div className="board row"><div><h2>{exam.baslik}</h2>{count} öğrenci · {exam.sorular.length} soru</div>
         {!run?<button className="primary" disabled={busy} onClick={()=>perform(async()=>start(await api.start(exam,count)))}>{next('Sınavı başlat')}</button>:running?'Prova sürüyor…':'Prova sona erdi'}</div>
-        <Room count={count} exam={exam} events={events} running={running}/>
+        <Room count={count} exam={exam} events={events} running={running} started={!!run||busy}/>
         {report&&<section className="paper"><h2>Prova raporu</h2>{report.ozet}
           {report.turlar?.map(t=><p key={t.tur}>{t.tur===1?'İlk':'Son'} ortalama {t.ortalama} ({t.aralik.join('–')})</p>)}
         </section>}
@@ -131,6 +126,7 @@ function App(){
   </>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
 

@@ -1,10 +1,32 @@
+import {chatter} from './Arrival'
 import React,{useState,useEffect} from 'react'
 import {Teacher,Seat,names} from './Students'
 import {levels,firstRound} from './levels'
 import './room.css'
 
-export default function Room({count,exam,events,running}){
+export default function Room({count,exam,events,running,started}){
   const students=firstRound(count,exam,events)
+  const [elapsed,tick]=useState(0)
+  const stagger=Math.min(480,4200/students.length)
+  const duration=2000+(students.length-1)*stagger
+  const arriving=!started&&elapsed<duration
+  useEffect(()=>{
+    if(started||matchMedia('(prefers-reduced-motion: reduce)').matches){tick(Infinity);return}
+    const start=performance.now()
+    const timer=setInterval(()=>{
+      const ms=performance.now()-start
+      tick(ms)
+      if(ms>duration+8000)clearInterval(timer)
+    },100)
+    return ()=>clearInterval(timer)
+  },[started,duration])
+  let nextLine=0
+  const chat=!started&&chatter(students).find(({i})=>{
+    const at=Math.max(1960+i*stagger,nextLine)
+    nextLine=at+1800
+    const time=elapsed-at
+    return time>=0&&time<1700
+  })
   const [selected,select]=useState(null)
   const [speaker,talk]=useState(null)
   const last=events.find(e=>e.tip==='ogrenci_cevapladi'&&e.gerekce&&students.some(s=>s.ad===e.ogrenci))
@@ -22,13 +44,13 @@ export default function Room({count,exam,events,running}){
     <div className="room">
       <div className="wall">
         <span className="clock" aria-hidden="true"/>
-        <div className="chalk"><span>Sessiz lütfen!</span><div>Konuşanlar<small>{active?names[active.i]:'—'}</small></div></div>
+        <div className="chalk"><span>Sessiz lütfen!</span><div>Konuşanlar<small>{active?names[active.i]:chat?names[chat.i]:'—'}</small></div></div>
         <span className="shelf" aria-hidden="true"/>
       </div>
       <div className="windows" aria-hidden="true">{[1,2,3].map(i=><i key={i}/>)}</div>
-      <Teacher/>
+      <div className="door"/><Teacher/>
       <div className="seats" style={{'--cols':cols}}>
-        {students.map(s=><Seat key={s.ad} student={s} selected={selected===s.i}
+        {students.map(s=><Seat key={s.ad} student={s} line={chat?.i===s.i?chat.text:null} arriving={arriving} delay={stagger*s.i} selected={selected===s.i}
           onSelect={()=>select(selected===s.i?null:s.i)} running={running} speaking={s===active}/>)}
       </div>
       {active&&<div className="speech" role="status"><b>{names[active.i]} · Soru {speaker.soru}</b> {speaker.gerekce}</div>}
@@ -61,3 +83,6 @@ export default function Room({count,exam,events,running}){
     </div>
   </div>
 }
+
+
+
