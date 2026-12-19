@@ -3,15 +3,24 @@ import React from 'react'
 import {Seat,Teacher} from './Students'
 import './arrival.css'
 
-export function Morning({create,preview}){
+export function Morning({onFile,preview,busy,error}){
+  const input=React.useRef(null)
   return <main className="morning">
     <section className="room">
       <div className="wall">
         <span className="clock" aria-hidden="true"/>
         <div className="chalk">
           <span className="eraser" aria-hidden="true"/><h1>PROVA SINIFI</h1>
-          <button className="create" onClick={create}>Sınav Oluştur</button>
-          <button className="example" onClick={preview}>Örnek sınıfı gör</button>
+          <input hidden type="file" accept=".pdf,application/pdf" ref={input} onChange={e=>{
+            const file=e.target.files[0]
+            e.target.value=''
+            if(file)onFile(file)
+          }}/>
+          <button className="create" disabled={busy} onClick={()=>input.current.click()}>
+            {busy?'PDF okunuyor…':'Sınavı Yükle'}
+          </button>
+          {error&&<span className="uploadError" role="alert">{error}</span>}
+          <button className="example" disabled={busy} onClick={preview}>Örnek sınıfı gör</button>
         </div>
         <span className="shelf" aria-hidden="true"><Globe/></span>
       </div>

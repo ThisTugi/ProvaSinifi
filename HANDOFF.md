@@ -99,3 +99,4 @@ _Her anlamlı adımdan sonra güncelle: tarih-saat · kim · ne bitti · ne yar�
 - 2026-12-19 14:22 · Kişi 2 · Ana ekran ve sınıfta pencere yerine çapraz gün ışığı eklendi. Kapı girişlerle eşzamanlı açılıp kapanıyor. 375 ve 1366 px tarayıcı testleri ve derleme geçti.
 - 2026-12-19 14:29 · Kişi 2 · Giriş düğmesi büyütüldü, mevcut seçimi tahta temasına geçti, konuşanlar bölümünde üç isim ve aktif konuşmacı vurgusu var. Mobil ve masaüstünde kontrol edildi.
 - 2026-12-19 14:34 · Kişi 2 · Elle giriş ve kontrol ekranı kaldırıldı. PDF anahtarı okunuyor, eksikler mevcut seçiminde tamamlanıyor. Konuşanlar yalnız Temel grubundan. İki PDF senaryosu mobil ve masaüstünde geçti.
+- 2026-12-19 14:36 · Kişi 2 · Sınavı Yükle ana ekrandan doğrudan PDF seçiyor. Konuşanlar alanında yalnız bir Temel öğrencisi var. Mobil ve masaüstü PDF akışları geçti.

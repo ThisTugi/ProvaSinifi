@@ -75,3 +75,4 @@
 .classroom .door i:after{content:"";position:absolute;bottom:5px;left:1px;width:6px;height:6px;background:#ffe16b;box-shadow:1px 2px #633522}
 .classroom .door.open i{transform:rotate(84deg)}
 @media(prefers-reduced-motion:reduce){.classroom .door i{transition:none}}
+.morning .uploadError{font:600 14px/1.4 "Manrope Variable",sans-serif;color:#ffe29e;padding:6px 14px}

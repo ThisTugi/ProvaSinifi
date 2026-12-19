@@ -42,8 +42,7 @@ export default function Room({count,exam,events,running,started}){
   },[last,running])
   const active=students.find(s=>s.ad===speaker?.ogrenci)
   const speakingIndex=active?.i??chat?.i
-  const talkers=students.filter(s=>s.level==='zayif').map(s=>s.i)
-    .sort((a,b)=>Number(b===speakingIndex)-Number(a===speakingIndex)).slice(0,3)
+  const talker=students.findLast(s=>s.level==='zayif')
   const person=students[selected]
   const decisions=events.filter(e=>e.tip==='karar'||e.tip==='duzeltildi')
   const cols=count<=4?4:count<=6?3:count<=8?4:5
@@ -51,7 +50,7 @@ export default function Room({count,exam,events,running,started}){
     <div className="room">
       <div className="wall">
         <span className="clock" aria-hidden="true"/>
-        <div className="chalk"><span>Sessiz lütfen!</span><div>Konuşanlar<small className="talkers">{talkers.map(i=><span key={i} className={i===speakingIndex?"current":""}>{names[i]}</span>)}</small></div></div>
+        <div className="chalk"><span>Sessiz lütfen!</span><div>Konuşanlar<small className="talkers">{talker&&<span className={talker.i===speakingIndex?"current":""}>{names[talker.i]}</span>}</small></div></div>
         <span className="shelf" aria-hidden="true"/>
       </div>
       <Sunlight/>
