@@ -29,10 +29,10 @@ Sistem tek bir prompt ile "bu soru hatalı mı" diye sormaz. Bağımsız çalı�
 | **Başöğretmen** (orkestratör) | Bulguları, istatistiği ve öğrenci itirazlarını tartar; araçlarla işaretler, düzeltir, tekrar test eder, hocaya sade dille özet yazar | — |
 | **Zeki** (denetçi) | Soruyu adım adım çözer, hesabı `hesapla` aracına yaptırır | Yanlış cevap anahtarı |
 | **Karşıt** (denetçi) | Çözmez; anahtar dışında savunulabilir şık ya da belirsizlik arar | İki doğru şık, belirsiz soru |
-| **Mal** (arayüzde "Tembel", denetçi) | Konuyu bilmez; en uzun şık, kelime tekrarı gibi yüzeysel ipuçlarıyla tahmin eder (önce kod, gerekirse LLM) | Cevabı ele veren soru |
+| **Tembel** (arayüzde "Tembel", denetçi) | Konuyu bilmez; en uzun şık, kelime tekrarı gibi yüzeysel ipuçlarıyla tahmin eder (önce kod, gerekirse LLM) | Cevabı ele veren soru |
 | **Sınıf** (4–20 öğrenci) | Seviyesi (İleri / Orta / Temel) ve kişiliği (Titiz, İtirazcı, Aceleci, Ezberci, Sezgici, Kaygılı, Farklı düşünen, Eleyici) farklı öğrenciler sınavı çözer, gerekirse hocaya itiraz yazar | Zorluk, ayırt edicilik, ölü çeldirici |
 
-- **Kullanılan LLM Sağlayıcı / Model:** Anthropic Claude. Başöğretmen, Zeki ve Karşıt `claude-sonnet-5-5`; Sınıf ve Mal `claude-haiku-5-5`. Modeller sorulardaki grafik ve şekilleri görsel olarak okur. İstemci OpenAI uyumlu Chat Completions kullanır; sağlayıcı ve modeller yalnız `.env` ile değişir.
+- **Kullanılan LLM Sağlayıcı / Model:** Anthropic Claude. Başöğretmen, Zeki ve Karşıt `claude-sonnet-5-5`; Sınıf ve Tembel `claude-haiku-5-5`. Modeller sorulardaki grafik ve şekilleri görsel olarak okur. İstemci OpenAI uyumlu Chat Completions kullanır; sağlayıcı ve modeller yalnız `.env` ile değişir.
 - **Agent Araçları (Tools):** Başöğretmen: `isaretle` (soruyu sebepleriyle şüpheli işaretler), `saglam_say`, `soruyu_duzelt` (metin/şık/anahtar), `tekrar_test_et` (düzeltilen soruyu ilgili denetçilere ve sınıfa yeniden çözdürür), `hesapla` (sympy ile güvenli hesap, `eval` yok), `bitir` (hocaya özet). Zeki de `hesapla` kullanır.
 - **Çok Adımlı Akış:**
   1. Eğitmen sınav PDF'ini yükler -> tarayıcı soruları, şıkları, cevap anahtarını ve sorulara ait grafik/şekilleri ayıklar; eksik anahtar ekranda tamamlanır.
