@@ -20,7 +20,6 @@ export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,
     <nav aria-label="Ana menü">
       <button className="brand" disabled={busy} onClick={home}><BookOpen/>Prova Sınıfı</button>
       <button aria-current={!step?'page':undefined} disabled={busy} onClick={home}>Ana Sayfa</button>
-      <button aria-current={step?'page':undefined} disabled={busy} onClick={step?()=>window.scrollTo(0,0):upload}>Sınav Hazırlığı</button>
       <button disabled={busy} onClick={about}>Hakkında</button>
     </nav>
     {error&&<p role="alert">{error}</p>}
@@ -39,9 +38,19 @@ export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,
         {['Sınavınızı PDF olarak yükleyin.','Sanal sınıfınız soruları çözsün.','Olası hataları dersten önce görün.'].map((s,i)=><div key={i}><b>{i+1}</b>{s}</div>)}
       </section>
       <section id="hakkinda"><h2>Prova Sınıfı hakkında</h2>
-        <p>Prova Sınıfı, öğretmenlerin çoktan seçmeli sınavlarını farklı seviyelerdeki sanal öğrencilerle denemesini sağlar. Başöğretmen yanlış cevap anahtarlarını ve birden fazla doğru seçeneği olabilecek soruları inceler. Gerekirse soruyu düzeltip tekrar dener.</p>
-        <p>Numaralı soruları ve A), B) biçiminde seçenekleri olan metin tabanlı bir PDF yükleyin. Dosyanın sonuna “Cevap Anahtarı 1-B 2-A” biçiminde bir anahtar ekleyebilirsiniz. Eksik cevapları sınıfı oluştururken seçebilirsiniz.</p>
-        <p>Rapordaki ortalamalar simülasyona dayanır. Gerçek sınıfınızın sonuçları farklı olabilir.</p>
+        <p>Prova Sınıfı, öğretmenlerin çoktan seçmeli sınavlarını uygulamadan önce değerlendirmelerine yardımcı olur. Farklı düzeylerdeki sanal öğrencilerin hangi sorularda zorlandığını ve hangi seçeneklerde yoğunlaştığını görebilirsiniz.</p>
+        <div className="about-info">
+          <div><h3>PDF nasıl hazırlanır?</h3>
+            <p>Metin tabanlı bir PDF kullanın. Soruları numaralandırın ve seçenekleri A), B) şeklinde yazın. Dosyanın sonuna “Cevap Anahtarı 1-B 2-A” satırını ekleyebilir veya eksik cevapları yükleme sonrasında seçebilirsiniz.</p>
+          </div>
+          <div><h3>Sonuçlar ne anlatır?</h3>
+            <p>Her sanal öğrencinin her soruya verdiği ilk yanıt puanlanır. Sınıf ortalamasını ve soru bazındaki yanıtları sınavınızı gözden geçirmek için kullanabilirsiniz. Gerçek sınıfınızın sonuçları farklı olabilir.</p>
+          </div>
+          <div><h3>İletişim</h3>
+            <p>Sorularınızı, önerilerinizi ve karşılaştığınız sorunları bize e-posta ile iletebilirsiniz.</p>
+            <a href="mailto:tugrahn7@gmail.com">tugrahn7@gmail.com</a>
+          </div>
+        </div>
         <button disabled={busy} onClick={home}>Başa dön ↑</button>
       </section>
     </main>:<Setup {...{exam,set,count,size,home,analyze,busy,mix,change}}/>}

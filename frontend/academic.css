@@ -24,7 +24,12 @@
 .how h2{white-space:nowrap;padding-right:2vw;border-right:1px solid}
 .how div{flex:1;gap:14px;line-height:1.35}
 .how b{display:grid;place-items:center;background:var(--green);color:white;flex:none;border-radius:50%;width:42px;height:42px}
-.academic #hakkinda{max-width:800px;margin:70px auto}
+.academic #hakkinda{margin:60px auto 0;padding-top:32px;border-top:1px solid #b5c2ba}
+#hakkinda>p{max-width:76ch}
+.about-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(24px,4vw,64px);margin:32px 0;font-size:clamp(17px,1.35vw,20px)}
+.about-info h3{margin:0;color:var(--green)}
+.about-info p{margin:10px 0}
+.about-info a{color:var(--green);text-underline-offset:4px}
 .academic #hakkinda button{color:var(--green)}
 .academic .setup{position:relative;padding:36px 0;text-align:center}
 .setup .return{position:absolute;top:40px}
@@ -84,5 +89,5 @@
 .actions{gap:10px}
 .actions button:last-child{font-size:16px}
 }
-@media(max-width:760px){.academic nav .brand{width:auto}.academic nav button:last-child{order:-1;margin-left:auto}.academic nav .brand{order:-2}.academic nav:before{content:"";flex-basis:100%;order:-1}.academic nav button:nth-child(2),.academic nav button:nth-child(3){font-size:clamp(13px,4vw,17px)}}
+@media(max-width:760px){.academic nav .brand{width:auto;font-size:clamp(18px,5vw,25px);border:0;padding:0}.academic nav button:last-child{margin-left:0}}
 
