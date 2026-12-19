@@ -41,7 +41,7 @@ Ana ekrandan "Sınavı Yükle" ile yüklenecek 8 soruluk, TYT biçiminde özgün
 
 ## Görselli deneme: `gorselli_deneme.pdf`
 
-6 soru; 1–3 grafik/şekil (PNG, kaynak `gorselli/`), 4–6 yalnız metin. Okuyucu 6/6 soruyu ve anahtarı okuyor; **görseller okunmuyor** (PDF'ten yalnız metin alınır, `Soru` modelinde görsel alanı yok). Bu deneme o sınırı göstermek için:
+6 soru; 1–3 grafik/şekil (PNG, kaynak `gorselli/`), 4–6 yalnız metin. Okuyucu 6/6 soruyu ve anahtarı okuyor; **görseller de okunuyor**: PDF'e gömülü üç resim sayfadaki konumuna göre 1., 2. ve 3. soruya bağlanır (yükleme ekranında "6 soru · 3 görsel"), soruyla birlikte modellere görsel olarak gider ve soru kartlarında gösterilir. Bu deneme sistemin şekli gerçekten okuduğunu göstermek için:
 
 | Soru | Durum | Ayrıntı |
 |---|---|---|
@@ -51,7 +51,7 @@ Ana ekrandan "Sınavı Yükle" ile yüklenecek 8 soruluk, TYT biçiminde özgün
 | 4 | `yanlis_anahtar` (metin) | 4 × 9 = 36 (B); anahtar D (18) |
 | 5, 6 | temiz | 0 °C (C), 4 × 5 = 20 (D) |
 
-Beklenen: 4. soru (metin) yakalanır. 1–3'te öğrenciler şekli görmeden tahmin eder; Başöğretmen bunları "belirsiz / bilgi eksik" diye işaretleyebilir ama 2. sorudaki asıl anahtar hatasını görselsiz kanıtlayamaz. Görsel girişi yol haritasında.
+Beklenen: 2. soru (hatası yalnız şekle bakınca anlaşılır) ve 4. soru (metin) yakalanır, anahtarları düzeltilir (B → C, D → B); 1, 3, 5 ve 6'ya dokunulmaz. Canlı sitede PDF yüklenerek gerçek Claude ile denendi (10 öğrenci): üç görsel doğru sorulara bağlandı, iki hata da bulunup düzeltildi, diğer dört soru sağlam kaldı. Cevaplar canlı üretildiği için ayrıntılar çalışmadan çalışmaya değişebilir: o denemede 4. sorunun düzeltmesi doğruyken tekrar testte bir denetçi yeniden itiraz etti ve soru "şüpheli" etiketiyle hocaya bırakıldı. Sınır: yalnız PDF'e gömülü resimler bulunur; çizgi olarak çizilmiş (vektör) şekiller soruya bağlanmaz.
 
 ## Seviye denemeleri (10'ar soru, 4 şık)
 
