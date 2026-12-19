@@ -17,7 +17,10 @@ Seviye = Literal["guclu", "orta", "zayif"]
 GORSEL_EN_COK = 350_000
 _GORSEL_ONEK = re.compile(r"^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$")
 # Metni bir görsele dayanan soru (görsel yoksa Başöğretmen veri uydurmamalı).
-_GORSEL_IFADESI = re.compile(r"(grafi[kğ]|şekil|şekl|tablo|diyagram|görsel|resim|harita)", re.I)
+# "şekil" tek başına yetmez: "yan yana olacak şekilde" gibi ifadeler görsele dayanmaz.
+_GORSEL_IFADESI = re.compile(
+    r"(grafi[kğ]|tablo|diyagram|görsel|resim|harita|şekildeki|şekilde (verilen|gösterilen)|"
+    r"şekl[ie](ne)? göre|(aşağıdaki|yukarıdaki|verilen|yandaki) şekil)", re.I)
 
 
 class Soru(BaseModel):

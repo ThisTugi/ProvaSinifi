@@ -28,6 +28,15 @@ def test_gorsel_eksik_tespiti():
     assert Soru(**TEMEL).gorsel_eksik
     assert not Soru(**TEMEL, gorsel=PNG).gorsel_eksik
     assert not Soru(**{**TEMEL, "metin": "2 + 2 kaçtır?"}).gorsel_eksik
+    gorsele_dayanan = ["Aşağıdaki grafiğe göre fark kaçtır?", "Tabloya göre en çok satan hangisidir?",
+                       "Şekle göre x kaçtır?", "Yukarıdaki şekilde ABC bir üçgendir.",
+                       "Şekilde verilen dairenin alanı kaçtır?"]
+    dayanmayan = ["KALEM kelimesinin harfleri A ve E yan yana olacak şekilde kaç farklı dizilir?",
+                  "Bu şekilde devam eden dizinin onuncu terimi kaçtır?", "Ne şekilde çözülür?"]
+    for m in gorsele_dayanan:
+        assert Soru(**{**TEMEL, "metin": m}).gorsel_eksik, m
+    for m in dayanmayan:
+        assert not Soru(**{**TEMEL, "metin": m}).gorsel_eksik, m
 
 
 def test_icerik_gorselsizde_duz_metin_gorsellide_parcali():

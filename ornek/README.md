@@ -69,3 +69,7 @@ Diğer sorular temiz. Görselli denemelerde 2. sorunun hatası yalnız şekle ba
 ## Hatasız kontrol sınavı: `temiz_deneme.pdf`
 
 10 soru (1–2 görselli: daire alanı, daire grafiği), **hiç hata yok**. Sistemin hatasız sınavda yanlış alarm vermediğini gösterir. Gerçek Claude ile (8 öğrenci, 51 sn): 10/10 sağlam, düzeltme yok, öğrenci itirazı yok, ortalama 95,0 (tek tur). Başöğretmen: "10 sorudan 0 tanesinde sorun buldum… Bu sorular hatalı değil, yalnızca kolay." Kayıt `temiz` (`POST /api/kayitlar/temiz/oynat`).
+
+## Zor matematik (hatasız): `zor_matematik.pdf`
+
+10 AYT düzeyi matematik sorusu, 5 şık, **hiç hata yok**; her cevap sympy ile doğrulandı (log, kökler toplamı, içerme-dışarma, permütasyon, olasılık, sonsuz geometrik seri, birler basamağı, aritmetik dizi, bileşke fonksiyon, Heron). Gerçek Claude ile (10 öğrenci, 67 sn): 10/10 sağlam, düzeltme yok; puanlar 50–100 arası dağıldı, ortalama 82,0 (kolay `temiz_deneme`'de herkes 90–100 almıştı). Kayıt `zor-matematik`.

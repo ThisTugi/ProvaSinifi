@@ -7,6 +7,7 @@ Her sınavda bilerek konmuş hatalar ornek/README.md'de listelenir.
 """
 import math
 import subprocess
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -207,6 +208,20 @@ SINAVLAR = {
         ("Türkiye Cumhuriyeti hangi yıl ilan edilmiştir?", ["1919", "1920", "1922", "1923"], "D", None),
         ("Bir kilogram kaç gramdır?", ["10", "100", "1000", "10000"], "C", None),
     ]),
+    # Zor matematik (AYT düzeyi), hatasız: her cevap sympy ile doğrulandı. Beklenen: 10/10 sağlam,
+    # ama öğrenciler arasında puan farkı (temiz_deneme'deki gibi herkesin 100 alması beklenmez).
+    "zor_matematik": ("Zor Matematik Denemesi (hatasız)", "AYT düzeyi · Yalnız matematik · Bilerek hata konmamış", [
+        ("log₂ 8 + log₃ 81 − log₅ (1/25) ifadesinin değeri kaçtır?", ["5", "7", "9", "11", "13"], "C", None),
+        ("x² − 7x + 3 = 0 denkleminin kökleri x₁ ve x₂ olduğuna göre x₁² + x₂² toplamı kaçtır?", ["43", "37", "40", "46", "49"], "A", None),
+        ("1'den 100'e kadar (100 dahil) olan tam sayılardan kaç tanesi 3 ile veya 5 ile tam bölünür?", ["41", "45", "53", "47", "58"], "D", None),
+        ("KALEM kelimesinin harfleri kullanılarak A ve E harfleri yan yana olacak şekilde beş harfli kaç farklı dizilim yazılabilir?", ["24", "48", "72", "96", "120"], "B", None),
+        ("İki zar birlikte atıldığında üst yüzlere gelen sayıların toplamının sekiz olma olasılığı kaçtır?", ["1/6", "1/9", "7/36", "1/12", "5/36"], "E", None),
+        ("1 + 1/3 + 1/9 + 1/27 + … sonsuz geometrik dizisinin toplamı kaçtır?", ["3/2", "4/3", "2", "5/3", "9/4"], "A", None),
+        ("7 üzeri 2026 sayısının birler basamağındaki rakam kaçtır?", ["1", "3", "5", "9", "7"], "D", None),
+        ("Bir aritmetik dizide üçüncü terim 11, sekizinci terim 31 olduğuna göre yirminci terim kaçtır?", ["71", "75", "79", "83", "87"], "C", None),
+        ("f(x) = 2x + 3 ve g(x) = x² − 1 olduğuna göre (f∘g)(3) değeri kaçtır?", ["17", "19", "21", "23", "25"], "B", None),
+        ("Kenar uzunlukları 13 cm, 14 cm ve 15 cm olan bir üçgenin alanı kaç santimetrekaredir?", ["72", "78", "90", "96", "84"], "E", None),
+    ]),
 }
 
 CSS = """@page { size: A4; margin: 18mm 20mm; }
@@ -224,7 +239,7 @@ def html(baslik, alt, sorular):
         parca.append(f'<div class="soru"><p>{i}. {metin}</p>')
         if gorsel:
             parca.append(f'<img src="{gorsel}" alt="">')
-        parca += [f'<div class="sik">{h}) {s}</div>' for h, s in zip("ABCD", siklar)]
+        parca += [f'<div class="sik">{h}) {s}</div>' for h, s in zip("ABCDE", siklar)]
         parca.append("</div>")
     anahtar = " ".join(f"{i}-{a}" for i, (_, _, a, _) in enumerate(sorular, 1))
     parca.append(f'<div class="anahtar"><b>Cevap Anahtarı</b><br>{anahtar}</div></body></html>')
@@ -243,7 +258,10 @@ def main():
                  [("Matematik", 35), ("Fen Bilimleri", 25), ("Türkçe", 20), ("İngilizce", 20)])
     daire("daire.png", 5)
     cikti = KLASOR.parent
+    secilen = sys.argv[1:] or list(SINAVLAR)  # ör. `uret.py zor_matematik` yalnız onu basar
     for ad, (baslik, alt, sorular) in SINAVLAR.items():
+        if ad not in secilen:
+            continue
         h = KLASOR / f"{ad}.html"
         h.write_text(html(baslik, alt, sorular), encoding="utf-8")
         subprocess.run([EDGE, "--headless", "--disable-gpu", "--no-pdf-header-footer",
