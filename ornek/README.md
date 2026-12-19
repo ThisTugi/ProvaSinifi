@@ -52,3 +52,16 @@ Ana ekrandan "Sınavı Yükle" ile yüklenecek 8 soruluk, TYT biçiminde özgün
 | 5, 6 | temiz | 0 °C (C), 4 × 5 = 20 (D) |
 
 Beklenen: 4. soru (metin) yakalanır. 1–3'te öğrenciler şekli görmeden tahmin eder; Başöğretmen bunları "belirsiz / bilgi eksik" diye işaretleyebilir ama 2. sorudaki asıl anahtar hatasını görselsiz kanıtlayamaz. Görsel girişi yol haritasında.
+
+## Seviye denemeleri (10'ar soru, 4 şık)
+
+Üretici: `py -3 ornek/seviye/uret.py` (görseller PIL ile çizilir, Edge ile PDF'e basılır). Dördü de okuyucudan 10/10 soru ve anahtarla geçti; görselli ikisinde 4'er görsel var.
+
+| PDF | Bilerek konan hatalar | Doğrusu |
+|---|---|---|
+| `ilkokul_gorselsiz.pdf` | 3 `yanlis_anahtar` · 4 `iki_cevapli` · 9 `ipucu_veriyor` | 72÷8 = 9 (B), anahtar A · Yunus (A) da Yarasa (D) da memeli · B şıkkı belirgin uzun |
+| `ilkokul_gorselli.pdf` (1–4 görselli) | 2 `yanlis_anahtar` (görsel gerekli) · 7 `yanlis_anahtar` · 10 `iki_cevapli` | Saat 3'ü gösteriyor (A), anahtar D · 50÷2 = 25 (B), anahtar C · Elma (A) da Çilek (D) de meyve |
+| `ortaokul_gorselsiz.pdf` | 2 `yanlis_anahtar` · 6 `iki_cevapli` · 9 `ipucu_veriyor` | 2⁸ = 256 (C), anahtar D · paslanma (A) da yanma (C) da kimyasal · B şıkkı belirgin uzun |
+| `ortaokul_gorselli.pdf` (1–4 görselli) | 2 `yanlis_anahtar` (görsel gerekli) · 7 `yanlis_anahtar` · 9 `iki_cevapli` | Dik kenarlar 5 ve 12 → 13 (B), anahtar C · 0,25 = 1/4 (A), anahtar B · Limon suyu (A) da sirke (B) de asidik |
+
+Diğer sorular temiz. Görselli denemelerde 2. sorunun hatası yalnız şekle bakınca anlaşılır; sistemin görseli gerçekten okuduğunu bu soru gösterir.
