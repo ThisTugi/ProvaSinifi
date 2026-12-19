@@ -1,7 +1,7 @@
-import {Morning} from './Arrival'
+import {Academic} from './Academic'
 import React,{useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
-import {GraduationCap, ArrowRight, ArrowLeft, Plus, Minus, Users} from 'lucide-react'
+import {GraduationCap, ArrowRight, ArrowLeft} from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
 import {api} from './api'
@@ -46,7 +46,7 @@ function App(){
   }
 
   const running=run&&!events.some(e=>e.tip==='bitti'||e.son)
-  if(!step)return <Morning busy={busy} error={err} onFile={file=>perform(async()=>upload(await (await import('./pdf')).read(file)))} preview={()=>{set(sample);size(10);go(2)}}/>
+  if(step<2)return <Academic {...{exam,set,count,size,step,go}} busy={busy} error={err} onFile={file=>perform(async()=>upload(await (await import('./pdf')).read(file)))} preview={()=>{set(sample);size(10);go(2)}}/>
   return <>
     <header><div className="row">
       <strong><GraduationCap size={32}/> Prova Sınıfı</strong>
@@ -54,24 +54,6 @@ function App(){
     </div></header>
     <main className={step===1?'pick':''}>
       {step>0&&!running&&<button className="back" disabled={busy} onClick={()=>{history.replaceState(null,"",location.pathname);start(null);log([]);show(null);go(step-1)}}><ArrowLeft/> Geri</button>}
-      {step===1&&<section className="pickBoard counter">
-        <small>{exam.baslik} · {exam.sorular.length} soru</small>
-        <h1>Sınıf kaç kişi olsun?</h1>
-        <div className="row"><button aria-label="Azalt" disabled={count===4} onClick={()=>size(count-1)}><Minus/></button><strong>{count}</strong><button aria-label="Artır" disabled={count===20} onClick={()=>size(count+1)}><Plus/></button></div>
-        <input type="range" min="4" max="20" aria-label="Öğrenci sayısı" value={count} onChange={e=>size(+e.target.value)}/>
-        <div className="row"><small>4 öğrenci</small><small>20 öğrenci</small></div>
-        {!!exam.missing?.length&&<fieldset className="keys">
-          <legend>Eksik cevap anahtarı</legend>
-          {exam.sorular.filter(q=>exam.missing.includes(q.id)).map(q=>
-            <label key={q.id}>{q.id}. {q.metin}
-              <select value={q.anahtar} onChange={e=>set({...exam,sorular:exam.sorular.map(item=>item.id===q.id?{...item,anahtar:e.target.value}:item)})}>
-                <option value="">Doğru şıkkı seç</option>
-                {Object.entries(q.siklar).map(([k,v])=><option key={k} value={k}>{k}) {v}</option>)}
-              </select>
-            </label>)}
-        </fieldset>}
-        <button className="primary" disabled={exam.sorular.some(q=>!q.anahtar)} onClick={()=>go(2)}><Users/> Sınıfa geç</button>
-      </section>}
       {step===2&&<>
         <div className="board row"><div><h2>{exam.baslik}</h2>{count} öğrenci · {exam.sorular.length} soru</div>
         {!run?<button className="primary" disabled={busy} onClick={()=>perform(async()=>start(await api.start({baslik:exam.baslik,sorular:exam.sorular},count)))}>{next('Sınavı başlat')}</button>:running?'Prova sürüyor…':'Prova sona erdi'}</div>
