@@ -15,19 +15,21 @@ function App(){
   const [runCount,setRunCount]=useState(10)
   function size(n){setCount(n);change(null)}
   const [busy,wait]=useState(false), [err,error]=useState(''), [run,start]=useState(null)
-  const [events,log]=useState([]), [complete,finish]=useState(false)
+  const [events,log]=useState([]), [report,setReport]=useState(null)
   useEffect(()=>{window.scrollTo(0,0);error('')},[step])
   useEffect(()=>{
     if(!run)return
-    let active=true
+    let active=true, ended=false
     const close=api.stream(run,e=>{
-      if(!active)return
-      if(e.tip==='basladi'||e.tip==='ogrenci_cevapladi')log(old=>[e,...old])
-      if(['istatistik','duzeltildi','bitti'].includes(e.tip)||e.son){
-        active=false
+      if(!active||ended)return
+      log(old=>[e,...old])
+      if(e.tip==='bitti'||(e.tip==='hata'&&e.son===true)){
+        ended=true
         close()
         if(e.tip==='hata')error(e.mesaj)
-        finish(true)
+        else api.report(run).then(data=>{
+          if(active)setReport(data)
+        }).catch(err=>{if(active)error('Rapor alınamadı. '+err.message)})
       }
     })
     return ()=>{active=false;close()}
@@ -40,14 +42,24 @@ function App(){
     set({...data,missing:data.sorular.filter(q=>!q.anahtar).map(q=>q.id)})
     go(1)
   }
+  function begin(id,n){
+    setRunCount(n);log([]);setReport(null);start(id);go(2)
+  }
+  function replay(){
+    perform(async()=>{
+      const {sinav_id,calisma_id}=await api.replay()
+      const data=await api.exam(sinav_id)
+      set(data);change(null);begin(calisma_id,0)
+    })
+  }
   function analyze(){
     perform(async()=>{
       const id=await api.start({baslik:exam.baslik,sorular:exam.sorular},count)
-      setRunCount(count);log([]);finish(false);start(id);go(2)
+      begin(id,count)
     })
   }
-  if(step===2)return <Results {...{exam,runCount,events,complete,err,mix}} back={()=>{start(null);go(1)}}/>
-  return <Academic {...{exam,set,count,size,step,go,busy,analyze,mix,change}} error={err}
+  if(step===2)return <Results {...{exam,runCount,events,report,err,mix}} back={()=>{start(null);go(runCount?1:0)}}/>
+  return <Academic {...{exam,set,count,size,step,go,busy,analyze,mix,change,replay}} error={err}
     onFile={file=>perform(async()=>upload(await (await import('./pdf')).read(file)))}
     preview={()=>{set(sample);size(10);go(1)}}/>
 }

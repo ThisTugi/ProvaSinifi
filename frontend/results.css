@@ -8,8 +8,32 @@
 .metrics b{display:block;font-size:clamp(28px,3vw,42px);color:var(--green);margin-top:8px}
 .results details{border-top:1px solid #a3b7af;padding:18px 0}
 .results summary{cursor:pointer;font-weight:bold;line-height:1.5}
-.question{padding:16px;background:#f3efe6}
-.question span{display:inline-block;margin-right:20px}
-.bin{display:grid;grid-template-columns:80px 1fr 70px;align-items:center;gap:14px;margin:8px 0}
-.bin meter{width:100%;height:26px}
+.results main{overflow-wrap:anywhere}
+.results strong{display:inline;font-size:inherit;letter-spacing:normal}
+.results .examText strong{display:block}
+.analysisTitle span+span:before{content:'→ ';font-weight:400}
+.academic #hakkinda button+button{margin-top:14px}
+.decisionLog,.impact,.analysis,.studentCard,.results .finalExam{padding:20px;margin-top:16px;border:1px solid #c5d4c9;border-radius:10px;background:#fff}
+.decisionLog>b,.impact b,.finalExam summary{color:var(--green)}
+.decisionLog p,.reportSummary{white-space:pre-line}
+.decisionLog details[open]{max-height:360px;overflow:auto}
+.impact{background:#123955;color:white}
+.impact div{margin-top:12px}
+.impact b{font-size:1.45em;color:#b9f4d3}
+.analysisTitle{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.analysisTitle strong{margin-right:auto}
+.analysisTitle span,.timeout{background:#eef1f5;padding:6px 12px;border-radius:18px;font:600 14px 'Manrope Variable',sans-serif}
+.analysisTitle .supheli,.timeout{background:#fff0cd;color:#804000}
+.analysisTitle .saglam{background:#ddf3e6;color:#075235}
+.analysisTitle .fixed{background:#e2eefc;color:#193d68}
+.comparison,.studentGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.comparison>div,.finalExam section{background:#faf5ea;padding:16px;border-radius:6px}
+.comparison>div+div{background:#eef8f0}
+.examText,.revision,.studentCard,.decisionLog,.reportSummary{font-size:clamp(17px,1.5vw,19px);line-height:1.5}
+.examText strong,.timeout{display:block;margin-top:12px;width:fit-content}
+.examText mark{background:#ffdf9b;color:inherit}
+.comparison>div+div mark{background:#bdebc6}
+.studentCard blockquote{background:#edf3fa;padding:12px 16px;margin:16px 0;border-radius:2px 18px 18px 18px}
+.results :is(.studentCard,.analysis,.decisionLog) details{padding:12px 0 0;margin-top:14px}
+@media(max-width:720px){.comparison,.studentGrid{grid-template-columns:1fr}.analysisTitle strong{width:100%}.analysisTitle span{font-size:13px;padding:5px 8px}.analysis,.studentCard{padding:14px}}
 @media(max-width:650px){.metrics{grid-template-columns:1fr}.results nav .brand{font-size:24px}.results nav button{font-size:15px}.setup footer .green{font-size:17px}}

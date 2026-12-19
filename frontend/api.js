@@ -10,6 +10,7 @@ async function request(path, body) {
 }
 
 export const api = {
+  replay: () => request('kayitlar/zor2/oynat?hiz=4', {}),
   example: () => request('ornek-sinav'),
   exam: id => request('sinav/' + encodeURIComponent(id)),
   async start(exam, sinif_mevcudu) {
@@ -26,7 +27,15 @@ export const api = {
     source.onerror = () => { if (source.readyState === EventSource.CLOSED) receive({tip:'hata', son:true, mesaj:'Sınıf bağlantısı kesildi.'}) }
     return () => source.close()
   },
-  report: id => request('calisma/' + encodeURIComponent(id) + '/rapor')
+  async report(id) {
+    for(let i=0;i<5;i++){
+      const data=await request('calisma/' + encodeURIComponent(id) + '/rapor')
+      if(data.durum==='hata')throw Error(data.mesaj)
+      if(data.durum!=='calisiyor')return data
+      await new Promise(resolve=>setTimeout(resolve,500))
+    }
+    throw Error('Rapor henüz hazır değil.')
+  }
 }
 
 

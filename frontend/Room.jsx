@@ -5,6 +5,18 @@ import {Teacher,Seat,names} from './Students'
 import {levels,firstRound} from './levels'
 import './room.css'
 
+export function Decisions({events,running}){
+  const decisions=events.filter(e=>e.tip==='karar'||e.tip==='duzeltildi')
+  const line=e=>e.tip==='karar'?e.metin:e.soru+'. soru düzeltildi. '+e.aciklama
+  return <aside className="decisionLog">
+    <b>Başöğretmen · {running?'Canlı':'Karar geçmişi'}</b>
+    {running&&<p aria-live="polite">{decisions.length?line(decisions[0]):'Kararlar bekleniyor…'}</p>}
+    {decisions.length>0&&<details><summary>Tüm kararlar ({decisions.length})</summary>
+      {decisions.map((e,i)=><p key={decisions.length-i}>{line(e)}</p>)}
+    </details>}
+  </aside>
+}
+
 export default function Room({count,exam,events,running,started}){
   const students=firstRound(count,exam,events)
   const [elapsed,tick]=useState(0)
@@ -44,7 +56,6 @@ export default function Room({count,exam,events,running,started}){
   const speakingIndex=active?.i??chat?.i
   const talker=students.findLast(s=>s.level==='zayif')
   const person=students[selected]
-  const decisions=events.filter(e=>e.tip==='karar'||e.tip==='duzeltildi')
   const cols=count<=4?4:count<=6?3:count<=8?4:5
   return <div className="classroom">
     <div className="room">
@@ -82,10 +93,7 @@ export default function Room({count,exam,events,running,started}){
         <small>{person.correct} doğru · {person.answers.filter(Boolean).length}/{person.answers.length} cevap</small>
         {person.answers.map((a,j)=>a&&<p key={j}>S{a.soru} · {a.cevap??'Boş'} {a.gerekce}</p>)}
       </section>}
-      <aside className="paper"><b>Başöğretmen</b>
-        {!decisions.length&&<p>{running?'Kararlar bekleniyor…':'Öğrenciye tıklayarak ilk tur cevaplarını inceleyebilirsin.'}</p>}
-        {decisions.map((e,i)=><p key={i}>{e.metin||e.aciklama}</p>)}
-      </aside>
+      <Decisions events={events} running={running}/>
     </div>
   </div>
 }

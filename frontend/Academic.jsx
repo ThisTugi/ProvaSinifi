@@ -3,7 +3,7 @@ import {BookOpen,Upload,ArrowRight,ArrowLeft,FileText,Check,Plus,Minus} from 'lu
 import Distribution from './Distribution'
 import './academic.css'
 
-export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,analyze,mix,change}){
+export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,analyze,mix,change,replay}){
   const file=useRef(null)
   const home=()=>{history.replaceState(null,'',location.pathname);go(0);window.scrollTo(0,0)}
   const upload=()=>file.current.click()
@@ -51,6 +51,7 @@ export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,
             <a href="mailto:tugrahn7@gmail.com">tugrahn7@gmail.com</a>
           </div>
         </div>
+        <button disabled={busy} onClick={replay}>Kayıtlı sınav demosunu izle →</button>
         <button disabled={busy} onClick={home}>Başa dön ↑</button>
       </section>
     </main>:<Setup {...{exam,set,count,size,home,analyze,busy,mix,change}}/>}

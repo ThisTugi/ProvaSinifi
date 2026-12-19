@@ -5,6 +5,10 @@ function quota(n){
   return Math.max(2,n%2===0.5?Math.floor(n):Math.round(n))
 }
 
+export function warningStudent(e){
+  return e.ogrenci??e.mesaj?.match(/^Ogrenci-\d+/)?.[0]
+}
+
 export function firstRound(count,exam,events){
   const start=events.find(e=>e.tip==='basladi')
   const roster=start?.ogrenciler.filter(p=>p.rol==='sinif')
@@ -22,7 +26,9 @@ export function firstRound(count,exam,events){
     const correct=answers.filter((a,j)=>a&&a.cevap===questions[j].anahtar).length
     const score=answers.every(Boolean)?100*correct/questions.length:null
     const name=roster?.[i].isim||ad.replace('Ogrenci-','Öğrenci ')
-    return {i,ad,name,level,score,answers,correct}
+    const personality=roster?.[i].kisilik_ad
+    const timeout=events.some(e=>e.tip==='hata'&&e.son===false&&warningStudent(e)===ad)
+    return {i,ad,name,personality,timeout,level,score,answers,correct}
   })
 }
 

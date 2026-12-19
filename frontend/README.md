@@ -8,4 +8,6 @@ PDF okuyucu tek sütunlu metinlerde 1. Soru metni A) seçenek B) seçenek biçim
 
 Geliştirmede ekip sunucusuna bağlanmak için frontend/.env.local dosyasında PROVA_API_TARGET=https://group11.gdgoncampusyu.com ayarlanır. Bu durumda analiz başlatıldığında sorular ve cevap anahtarı ekip sunucusuna iletilir. Ayar yoksa Vite yerel 8000 portunu kullanır. Üretimde aynı kaynaktaki /api/ yolu kullanılır.
 
-Sonuçlarda öğrenci ve soru başına yalnız ilk yanıt kullanılır. İlk istatistikte akış kapatılır. Sunucu arka planda yeniden çözüm yapabilir. Özel dağılım tahmini, verisi tam öğrencilerin grup ortalamalarını ağırlıklandırır. Eksik gruba pozitif ağırlık verilirse tahmin gösterilmez. Sunucuya yalnız toplam mevcut gönderilir.
+Öğrenci puanlarında her sorunun yalnız ilk yanıtı kullanılır. İlk istatistikten sonra Başöğretmen kararları ve düzeltmeleri canlı izlenir. Akış bittiğinde rapor alınır. Önce ve sonra ortalamaları sunucudan gelir. Özel dağılım tahmini, verisi tam öğrencilerin grup ortalamalarını ağırlıklandırır. Eksik gruba pozitif ağırlık verilirse tahmin gösterilmez. Sunucuya yalnız toplam mevcut gönderilir.
+
+LLM kullanmadan denemek için Hakkında bölümünde “Kayıtlı sınav demosunu izle” seçilir. Bu işlem `POST /api/kayitlar/zor2/oynat?hiz=4` ile kaydı başlatır. 2, 3 ve 5. soruların düzeltmeleri ile 1, 4 ve 6. soruların sağlam olduğu Soru analizi bölümünde görünür.
