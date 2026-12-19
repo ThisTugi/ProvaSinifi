@@ -28,6 +28,10 @@ Testler (ağ yok, sahte sağlayıcı): `pip install -r requirements-dev.txt` ve 
 
 Gerçek sağlayıcı duman testi (3 kısa çağrı; `.env` gerekli): `python -m scripts.llm_deneme`
 
+Karşıt testi (HANDOFF "İlk test"; gerçek Zeki + Karşıt, 3 soru × 3 tekrar ≈ 18 çağrı): `python -m scripts.karsit_testi`
+Kendi sorularınızla: `--dosya sorular.json` (`{"iki_cevapli": Soru, "yanlis_anahtar": Soru, "temiz": Soru}`), tekrar sayısı `--tekrar 4`.
+Sonuç: `FİKİR KESİN` (çıkış 0), `B PLANI düşünülmeli` (1), `KARAR VERİLEMEDİ` (3, API hatası). Ölçüt: iki cevaplı ve yanlış anahtarlı soru ≥ 2/3 yakalanır, temiz soruda ≤ 1/3 yanlış alarm.
+
 ## Alt agent'lar (`app/ajanlar/`)
 
 - `kayit.py`: avcı kaydı `AVCILAR` (Zeki, Karsit, Mal). Yeni avcı = tek girdi. `avcilari_calistir(soru, llm, avcilar=[...])` seçilenleri paralel çalıştırır.
