@@ -79,3 +79,4 @@ Jüriye dürüst sayı: 1 ana agent + 5 alt agent; istatistik düz kod.
 _Her anlamlı adımdan sonra güncelle: tarih-saat · kim · ne bitti · ne yarım · sıradaki adım._
 
 - 2026-12-19 12:25 · kurulum · Repo iskeleti: CLAUDE.md, HANDOFF.md, GOREVLER.md, API.md, .gitignore, .env.example. Kod yok. **Sıradaki:** LLM sağlayıcısını öğren; Kişi 3 sunucu + Karşıt testi, Kişi 1 backend iskeleti, Kişi 2 frontend iskeleti (mock verilerle).
+- 2026-12-19 12:40 · Kişi 1 · Backend adım 1: `backend/` FastAPI iskeleti, `GET /api/health` (anahtarı değil yalnız `llm_ayarli` döner), ayarlar repo kökündeki `.env`'den (pydantic-settings), CORS `CORS_ORIGINS` ile. PostgreSQL bağlantısı henüz yok. **Sıradaki:** LLM istemcisi (paralel sınır, 429 tekrar, JSON doğrulama).

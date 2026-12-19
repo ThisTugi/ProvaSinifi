@@ -1,0 +1,40 @@
+"""Ayarlar: ortam değişkenlerinden ve repo kökündeki .env dosyasından okunur.
+
+API anahtarı yalnız .env / ortamda durur; koda ya da loglara yazılmaz.
+"""
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+REPO_KOKU = Path(__file__).resolve().parents[2]
+
+
+class Ayarlar(BaseSettings):
+    model_config = SettingsConfigDict(
+        # Önce backend/.env, sonra repo kökündeki .env (ikisi de .gitignore'da).
+        env_file=(REPO_KOKU / ".env", REPO_KOKU / "backend" / ".env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    llm_api_key: SecretStr = Field(default=SecretStr(""))
+    llm_model_guclu: str = ""
+    llm_model_ucuz: str = ""
+    database_url: str = "postgresql://prova:prova@db:5432/prova"
+    max_paralel_cagri: int = Field(default=4, ge=1, le=16)
+    cors_origins: str = "http://localhost:5173"
+
+    @property
+    def llm_ayarli(self) -> bool:
+        return bool(self.llm_api_key.get_secret_value() and self.llm_model_guclu)
+
+    @property
+    def cors_listesi(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+
+@lru_cache
+def ayarlar() -> Ayarlar:
+    return Ayarlar()
