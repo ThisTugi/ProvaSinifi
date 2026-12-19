@@ -1,0 +1,20 @@
+.splash{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;padding:24px;text-align:center;background:#0c2041;color:#fffcf7;font-family:Georgia,serif;animation:splash-lift .75s cubic-bezier(.76,0,.24,1) 1.95s both}
+.splash svg{width:clamp(64px,9vw,104px);height:auto;color:#93be9c}
+.splash svg path{stroke-dasharray:100;stroke-dashoffset:100;animation:splash-draw 1s ease-out .15s forwards}
+.splash b{font-size:clamp(40px,7vw,84px);letter-spacing:-.045em;line-height:1.1;margin-top:14px;animation:splash-rise .7s ease-out .55s both}
+.splash i{width:100%;height:3px;margin:14px 0 18px;background:#93be9c;transform-origin:left;animation:splash-rule .6s cubic-bezier(.65,0,.35,1) 1s both}
+.splash p{margin:0;font-size:clamp(17px,2vw,26px);font-style:italic;color:#d9dfe8;animation:splash-rise .6s ease-out 1.25s both}
+.opening .academic nav{animation:splash-fade .6s ease-out 2.25s both}
+.opening .intro>div>*,.opening .intro img{animation:splash-rise .7s ease-out 2.3s both}
+.opening .intro>div>:nth-child(2){animation-delay:2.4s}
+.opening .intro>div>:nth-child(n+3){animation-delay:2.5s}
+.opening .intro img{animation-delay:2.45s}
+@keyframes splash-draw{to{stroke-dashoffset:0}}
+@keyframes splash-rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes splash-fade{from{opacity:0}}
+@keyframes splash-rule{from{transform:scaleX(0)}}
+@keyframes splash-lift{to{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){
+.splash{display:none}
+.opening .academic nav,.opening .intro>div>*,.opening .intro img{animation:none}
+}

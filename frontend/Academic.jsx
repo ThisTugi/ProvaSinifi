@@ -40,9 +40,6 @@ export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,
       <section id="hakkinda"><h2>Prova Sınıfı hakkında</h2>
         <p>Prova Sınıfı, öğretmenlerin çoktan seçmeli sınavlarını uygulamadan önce değerlendirmelerine yardımcı olur. Farklı düzeylerdeki sanal öğrencilerin hangi sorularda zorlandığını ve hangi seçeneklerde yoğunlaştığını görebilirsiniz.</p>
         <div className="about-info">
-          <div><h3>PDF nasıl hazırlanır?</h3>
-            <p>Metin tabanlı bir PDF kullanın. Soruları numaralandırın ve seçenekleri A), B) şeklinde yazın. Dosyanın sonuna “Cevap Anahtarı 1-B 2-A” satırını ekleyebilir veya eksik cevapları yükleme sonrasında seçebilirsiniz.</p>
-          </div>
           <div><h3>Sonuçlar ne anlatır?</h3>
             <p>Her sanal öğrencinin her soruya verdiği ilk yanıt puanlanır. Sınıf ortalamasını ve soru bazındaki yanıtları sınavınızı gözden geçirmek için kullanabilirsiniz. Gerçek sınıfınızın sonuçları farklı olabilir.</p>
           </div>

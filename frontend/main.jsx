@@ -5,6 +5,7 @@ import '@fontsource-variable/manrope'
 import './style.css'
 import {Academic} from './Academic'
 import Results from './Results'
+import Splash from './Splash'
 import {api} from './api'
 import sample from './example.json'
 
@@ -53,4 +54,4 @@ function App(){
     onFile={file=>perform(async()=>upload(await (await import('./pdf')).read(file)))}
     preview={()=>{set(sample);size(10);go(1)}}/>
 }
-createRoot(document.getElementById('root')).render(<App/>)
+createRoot(document.getElementById('root')).render(<><Splash/><App/></>)
