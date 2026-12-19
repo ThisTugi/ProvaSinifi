@@ -1,0 +1,9 @@
+{"baslik": "Zor deneme: YKS düzeyi (3 bilinen hata)",
+ "sorular": [
+  {"id": 1, "metin": "x² − 5x + 6 = 0 denkleminin kökleri x₁ ve x₂ olduğuna göre, x₁³ + x₂³ toplamı kaçtır?", "siklar": {"A": "27", "B": "35", "C": "45", "D": "63", "E": "91"}, "anahtar": "B"},
+  {"id": 2, "metin": "log₂(x) + log₄(x) = 6 olduğuna göre, x kaçtır?", "siklar": {"A": "8", "B": "16", "C": "32", "D": "64", "E": "4"}, "anahtar": "C"},
+  {"id": 3, "metin": "Ardışık üç tam sayının toplamı aşağıdakilerden hangisi olabilir?", "siklar": {"A": "31", "B": "45", "C": "52", "D": "51", "E": "73"}, "anahtar": "B"},
+  {"id": 4, "metin": "Durgun hâlden serbest düşmeye bırakılan bir cisim, hareketinin 3. saniyesi içinde kaç metre yol alır? (g = 10 m/s², hava direnci önemsizdir.)", "siklar": {"A": "15", "B": "20", "C": "25", "D": "30", "E": "45"}, "anahtar": "C"},
+  {"id": 5, "metin": "5 öğrenci arasından seçilen 3 öğrenci, bir sıraya kaç farklı şekilde dizilebilir?", "siklar": {"A": "10", "B": "20", "C": "60", "D": "120", "E": "125"}, "anahtar": "A"},
+  {"id": 6, "metin": "İki hilesiz zar birlikte atılıyor. Üst yüze gelen sayıların toplamının 7 olduğu bilindiğine göre, zarlardan birinin 3 olma olasılığı kaçtır?", "siklar": {"A": "1/6", "B": "1/3", "C": "1/2", "D": "2/3", "E": "1/12"}, "anahtar": "B"}
+ ]}

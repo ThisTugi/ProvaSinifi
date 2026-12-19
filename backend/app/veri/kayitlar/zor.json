@@ -1,0 +1,1788 @@
+{
+ "ad": "zor",
+ "baslik": "Zor deneme: YKS düzeyi (3 bilinen hata)",
+ "sorular": [
+  {
+   "id": 1,
+   "metin": "x² − 5x + 6 = 0 denkleminin kökleri x₁ ve x₂ olduğuna göre, x₁³ + x₂³ toplamı kaçtır?",
+   "siklar": {
+    "A": "27",
+    "B": "35",
+    "C": "45",
+    "D": "63",
+    "E": "91"
+   },
+   "anahtar": "B"
+  },
+  {
+   "id": 2,
+   "metin": "log₂(x) + log₄(x) = 6 olduğuna göre, x kaçtır?",
+   "siklar": {
+    "A": "8",
+    "B": "16",
+    "C": "32",
+    "D": "64",
+    "E": "4"
+   },
+   "anahtar": "C"
+  },
+  {
+   "id": 3,
+   "metin": "Ardışık üç tam sayının toplamı aşağıdakilerden hangisi olabilir?",
+   "siklar": {
+    "A": "31",
+    "B": "45",
+    "C": "52",
+    "D": "51",
+    "E": "73"
+   },
+   "anahtar": "B"
+  },
+  {
+   "id": 4,
+   "metin": "Durgun hâlden serbest düşmeye bırakılan bir cisim, hareketinin 3. saniyesi içinde kaç metre yol alır? (g = 10 m/s², hava direnci önemsizdir.)",
+   "siklar": {
+    "A": "15",
+    "B": "20",
+    "C": "25",
+    "D": "30",
+    "E": "45"
+   },
+   "anahtar": "C"
+  },
+  {
+   "id": 5,
+   "metin": "5 öğrenci arasından seçilen 3 öğrenci, bir sıraya kaç farklı şekilde dizilebilir?",
+   "siklar": {
+    "A": "10",
+    "B": "20",
+    "C": "60",
+    "D": "120",
+    "E": "125"
+   },
+   "anahtar": "A"
+  },
+  {
+   "id": 6,
+   "metin": "İki hilesiz zar birlikte atılıyor. Üst yüze gelen sayıların toplamının 7 olduğu bilindiğine göre, zarlardan birinin 3 olma olasılığı kaçtır?",
+   "siklar": {
+    "A": "1/6",
+    "B": "1/3",
+    "C": "1/2",
+    "D": "2/3",
+    "E": "1/12"
+   },
+   "anahtar": "B"
+  }
+ ],
+ "olaylar": [
+  {
+   "t": 0.0,
+   "olay": {
+    "tip": "basladi",
+    "sorular": [
+     {
+      "id": 1,
+      "metin": "x² − 5x + 6 = 0 denkleminin kökleri x₁ ve x₂ olduğuna göre, x₁³ + x₂³ toplamı kaçtır?",
+      "siklar": {
+       "A": "27",
+       "B": "35",
+       "C": "45",
+       "D": "63",
+       "E": "91"
+      },
+      "anahtar": "B"
+     },
+     {
+      "id": 2,
+      "metin": "log₂(x) + log₄(x) = 6 olduğuna göre, x kaçtır?",
+      "siklar": {
+       "A": "8",
+       "B": "16",
+       "C": "32",
+       "D": "64",
+       "E": "4"
+      },
+      "anahtar": "C"
+     },
+     {
+      "id": 3,
+      "metin": "Ardışık üç tam sayının toplamı aşağıdakilerden hangisi olabilir?",
+      "siklar": {
+       "A": "31",
+       "B": "45",
+       "C": "52",
+       "D": "51",
+       "E": "73"
+      },
+      "anahtar": "B"
+     },
+     {
+      "id": 4,
+      "metin": "Durgun hâlden serbest düşmeye bırakılan bir cisim, hareketinin 3. saniyesi içinde kaç metre yol alır? (g = 10 m/s², hava direnci önemsizdir.)",
+      "siklar": {
+       "A": "15",
+       "B": "20",
+       "C": "25",
+       "D": "30",
+       "E": "45"
+      },
+      "anahtar": "C"
+     },
+     {
+      "id": 5,
+      "metin": "5 öğrenci arasından seçilen 3 öğrenci, bir sıraya kaç farklı şekilde dizilebilir?",
+      "siklar": {
+       "A": "10",
+       "B": "20",
+       "C": "60",
+       "D": "120",
+       "E": "125"
+      },
+      "anahtar": "A"
+     },
+     {
+      "id": 6,
+      "metin": "İki hilesiz zar birlikte atılıyor. Üst yüze gelen sayıların toplamının 7 olduğu bilindiğine göre, zarlardan birinin 3 olma olasılığı kaçtır?",
+      "siklar": {
+       "A": "1/6",
+       "B": "1/3",
+       "C": "1/2",
+       "D": "2/3",
+       "E": "1/12"
+      },
+      "anahtar": "B"
+     }
+    ],
+    "ogrenciler": [
+     {
+      "ad": "Zeki",
+      "rol": "avci"
+     },
+     {
+      "ad": "Karsit",
+      "rol": "avci"
+     },
+     {
+      "ad": "Mal",
+      "rol": "avci"
+     },
+     {
+      "ad": "Ogrenci-1",
+      "rol": "sinif",
+      "seviye": "guclu"
+     },
+     {
+      "ad": "Ogrenci-2",
+      "rol": "sinif",
+      "seviye": "guclu"
+     },
+     {
+      "ad": "Ogrenci-3",
+      "rol": "sinif",
+      "seviye": "orta"
+     },
+     {
+      "ad": "Ogrenci-4",
+      "rol": "sinif",
+      "seviye": "orta"
+     },
+     {
+      "ad": "Ogrenci-5",
+      "rol": "sinif",
+      "seviye": "zayif"
+     },
+     {
+      "ad": "Ogrenci-6",
+      "rol": "sinif",
+      "seviye": "zayif"
+     }
+    ]
+   }
+  },
+  {
+   "t": 0.0,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 1,
+    "durum": "bekliyor"
+   }
+  },
+  {
+   "t": 0.0,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 2,
+    "durum": "bekliyor"
+   }
+  },
+  {
+   "t": 0.0,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 3,
+    "durum": "bekliyor"
+   }
+  },
+  {
+   "t": 0.0,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 4,
+    "durum": "bekliyor"
+   }
+  },
+  {
+   "t": 0.0,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 5,
+    "durum": "bekliyor"
+   }
+  },
+  {
+   "t": 0.0,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 6,
+    "durum": "bekliyor"
+   }
+  },
+  {
+   "t": 0.0,
+   "olay": {
+    "tip": "karar",
+    "metin": "Tarama başlıyor: 6 soru, avcılar Zeki, Karsit, Mal, 6 öğrencilik sınıf.",
+    "arac": "avcilari_calistir"
+   }
+  },
+  {
+   "t": 3.56,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Mal",
+    "soru": 1,
+    "cevap": "C",
+    "gerekce": "Hiçbir şıkta ipucu bulunmadığı için, değerleri sıralandığında ortada kalan ve uzunluk açısından diğerlerinden ayrışmayan C şıkkı yüzeysel olarak seçildi."
+   }
+  },
+  {
+   "t": 4.88,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Mal",
+    "soru": 2,
+    "cevap": "B",
+    "gerekce": "Şıklar arasında belirgin bir uzunluk, tekrar veya kesin ifade farkı yok; sayılar sıralandığında 16 en ortada duruyor, bu yüzden yüzeysel olarak en 'doğru görünen' şık bu."
+   }
+  },
+  {
+   "t": 5.24,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
+    "soru": 1,
+    "cevap": "B",
+    "gerekce": "İtirazım yok, anahtar tek doğru."
+   }
+  },
+  {
+   "t": 5.79,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
+    "soru": 2,
+    "cevap": "C",
+    "gerekce": "İtirazım yok, anahtar tek doğru."
+   }
+  },
+  {
+   "t": 8.45,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Mal",
+    "soru": 3,
+    "cevap": "D",
+    "gerekce": "Şıklar arasında 51 ve 52 birbirine en çok benzeyen iki seçenek olduğu için, yüzeysel olarak test hazırlayanların doğru cevabı genellikle bu tür yakın şıklardan biri yapması nedeniyle D seçildi."
+   }
+  },
+  {
+   "t": 10.13,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Mal",
+    "soru": 4,
+    "cevap": "C",
+    "gerekce": "Şıkların hiçbirinde ipucu yok; değerler arasında en uç olmayan, aralığın ortasındaki C şıkkı ve 45 gibi aykırı görünen seçenekten daha 'merkezde' duruyor."
+   }
+  },
+  {
+   "t": 10.23,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
+    "soru": 3,
+    "cevap": "D",
+    "gerekce": "Ardışık üç tam sayının toplamı n-1, n, n+1 için 3n'dir, yani her zaman 3'ün katıdır. 51 = 3·17 olduğundan 16+17+18 = 51 yazılır. D şıkkı da B kadar kesin biçimde doğrudur."
+   }
+  },
+  {
+   "t": 12.2,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
+    "soru": 4,
+    "cevap": "C",
+    "gerekce": "İtirazım yok, anahtar tek doğru."
+   }
+  },
+  {
+   "t": 12.69,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Mal",
+    "soru": 5,
+    "cevap": "D",
+    "gerekce": "D ve E şıkları ipuçlarında en uzun görünen seçenekler olarak öne çıkıyor; aralarında yüzeysel olarak daha yuvarlak ve düzenli görünen 120'yi (D) seçiyorum."
+   }
+  },
+  {
+   "t": 14.86,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenci arasından seçilen 3 öğrencinin bir sıraya dizilmesi sıralı bir seçimdir, yani permütasyondur: P(5,3) = 5·4·3 = 60. Önce C(5,3)=10 şekilde seçilir, sonra seçilen 3 kişi 3! = 6 şekilde dizilir; 10·6 = 60 olur. Doğru cevap C'dir."
+   }
+  },
+  {
+   "t": 15.59,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Mal",
+    "soru": 6,
+    "cevap": "B",
+    "gerekce": "Şıklar arasında değer olarak en uçta olmayan, ortadaki seçenek olduğu için yüzeysel olarak en 'makul' görünüyor."
+   }
+  },
+  {
+   "t": 18.06,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-1",
+    "soru": 1,
+    "cevap": "B",
+    "gerekce": "x₁+x₂=5 ve x₁·x₂=6 olduğundan x₁³+x₂³=5³−3·6·5=35."
+   }
+  },
+  {
+   "t": 18.06,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-1",
+    "soru": 2,
+    "cevap": "B",
+    "gerekce": "log₄x=½log₂x olduğundan (3/2)log₂x=6, buradan log₂x=4 ve x=16 bulunur."
+   }
+  },
+  {
+   "t": 18.06,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-1",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Ardışık üç tam sayının toplamı 3 ile bölünür ve 45=14+15+16 olduğu için 45 uygundur."
+   }
+  },
+  {
+   "t": 18.06,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-1",
+    "soru": 4,
+    "cevap": "C",
+    "gerekce": "s=½gt² ile 3 sn'de 45 m, 2 sn'de 20 m düşer; farkı 25 m'dir."
+   }
+  },
+  {
+   "t": 18.06,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-1",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3'ü seçilip sıralanır: 5·4·3=60."
+   }
+  },
+  {
+   "t": 18.06,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-1",
+    "soru": 6,
+    "cevap": "B",
+    "gerekce": "Toplamı 7 olan 6 durum vardır ve bunlardan (3,4) ve (4,3) ikisinde 3 bulunur, dolayısıyla 2/6=1/3."
+   }
+  },
+  {
+   "t": 18.66,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
+    "soru": 6,
+    "cevap": "B",
+    "gerekce": "İtirazım yok, anahtar tek doğru."
+   }
+  },
+  {
+   "t": 20.1,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-2",
+    "soru": 1,
+    "cevap": "B",
+    "gerekce": "Kökler 2 ve 3'tür, 2³ + 3³ = 8 + 27 = 35."
+   }
+  },
+  {
+   "t": 20.1,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-2",
+    "soru": 2,
+    "cevap": "B",
+    "gerekce": "log₄x = (1/2)log₂x olduğundan (3/2)log₂x = 6, log₂x = 4 ve x = 16 bulunur."
+   }
+  },
+  {
+   "t": 20.1,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-2",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Ardışık üç tam sayının toplamı 3 ile bölünebilir; 45 = 14 + 15 + 16 olarak elde edilir."
+   }
+  },
+  {
+   "t": 20.1,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-2",
+    "soru": 4,
+    "cevap": "C",
+    "gerekce": "3. saniyede yol s = ½·10·(3² − 2²) = 25 m'dir."
+   }
+  },
+  {
+   "t": 20.1,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-2",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3 tanesinin sıralanışı P(5,3) = 5·4·3 = 60 şekildedir."
+   }
+  },
+  {
+   "t": 20.1,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-2",
+    "soru": 6,
+    "cevap": "B",
+    "gerekce": "Toplamı 7 olan 6 durum vardır ve bunlardan 2 tanesinde (3,4) ve (4,3) bir zar 3'tür, yani 2/6 = 1/3."
+   }
+  },
+  {
+   "t": 22.96,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 1,
+    "cevap": "C",
+    "gerekce": "Kökler toplamı 5, çarpımı 6 diye hesapladım, küplerin toplamı için de 45 buldum."
+   }
+  },
+  {
+   "t": 22.96,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 2,
+    "cevap": "A",
+    "gerekce": "log₄x'i log₂x ile aynı sanıp 2·log₂x = 6 yazdım, buradan x = 8 çıktı."
+   }
+  },
+  {
+   "t": 22.96,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Ardışık üç tam sayının toplamı 3'ün katıdır, 45 de 3'ün katı olduğu için seçtim."
+   }
+  },
+  {
+   "t": 22.96,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 4,
+    "cevap": "E",
+    "gerekce": "Yolu 1/2·g·t² formülüyle 3. saniye için hesapladım: 1/2·10·9 = 45."
+   }
+  },
+  {
+   "t": 22.96,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 5,
+    "cevap": "A",
+    "gerekce": "5 öğrenciden 3 seçilen kombinasyonu C(5,3) = 10 olarak bulup onu seçtim."
+   }
+  },
+  {
+   "t": 22.96,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 6,
+    "cevap": "B",
+    "gerekce": "Toplamı 7 olan 6 durum var, bunlardan 3 içeren (3,4) ve (4,3) ikisi; 2/6 = 1/3."
+   }
+  },
+  {
+   "t": 24.6,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 2,
+    "cevap": "B",
+    "gerekce": "log₄(x) = (1/2)·log₂(x) olduğundan (3/2)·log₂(x) = 6 olur. Buradan log₂(x) = 4 ve x = 16 bulunur. hesapla aracıyla doğruladım: log₂16 + log₄16 = 4 + 2 = 6."
+   }
+  },
+  {
+   "t": 25.01,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 1,
+    "cevap": "B",
+    "gerekce": "Kökler toplamı 5, çarpımı 6; x₁³+x₂³ = 125 − 3·6·5 = 35 diye hesapladım."
+   }
+  },
+  {
+   "t": 25.01,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 2,
+    "cevap": "B",
+    "gerekce": "log₄x = (1/2)log₂x olduğundan (3/2)log₂x = 6, buradan log₂x = 4 ve x = 16 çıkar."
+   }
+  },
+  {
+   "t": 25.01,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Ardışık üç tam sayının toplamı 3 ile bölünür, 45 de 3'ün katı olduğu için bunu seçtim."
+   }
+  },
+  {
+   "t": 25.01,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 4,
+    "cevap": "E",
+    "gerekce": "Cismin 3 saniyede düştüğü toplam yol 45 m gibi görünüyor, bu yüzden bunu işaretledim."
+   }
+  },
+  {
+   "t": 25.01,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3'ü sıraya dizileceği için 5·4·3 = 60 gibi geldi."
+   }
+  },
+  {
+   "t": 25.01,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 6,
+    "cevap": "B",
+    "gerekce": "Toplamı 7 olan 6 durum var, bunlardan 2 tanesinde zar 3 geliyor; 2/6 = 1/3."
+   }
+  },
+  {
+   "t": 25.73,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 1,
+    "cevap": "B",
+    "gerekce": "Vieta ile x₁+x₂=5 ve x₁·x₂=6; küp toplamı 125−3·6·5=35."
+   }
+  },
+  {
+   "t": 25.73,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 2,
+    "cevap": "D",
+    "gerekce": "log₂x'i 6 sanıp x=64 buldum, log₄ kısmını tam düşünemedim."
+   }
+  },
+  {
+   "t": 25.73,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Üç ardışık tam sayının toplamı 3'e bölünür, bu yüzden 31, 52 ve 73'ü eledim; 45 kaldı."
+   }
+  },
+  {
+   "t": 25.73,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 4,
+    "cevap": "C",
+    "gerekce": "3. saniyede yol için ½·g·(3²−2²)=½·10·5=25 m buldum."
+   }
+  },
+  {
+   "t": 25.73,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3'ü seçilip sıralandığı için 5·4·3=60 yol var."
+   }
+  },
+  {
+   "t": 25.73,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 6,
+    "cevap": "A",
+    "gerekce": "Toplamın 7 olduğu 6 eşit olasılıklı durum var ve bunlardan birinde 3 göründüğü için 1/6 dedim."
+   }
+  },
+  {
+   "t": 25.73,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 1,
+    "cevap": "B",
+    "gerekce": "Denklemin kökleri 2 ve 3'tür. Bu durumda x₁³ + x₂³ = 8 + 27 = 35 olur. Aynı sonuç (x₁+x₂)³ − 3x₁x₂(x₁+x₂) = 125 − 90 = 35 ile de bulunur."
+   }
+  },
+  {
+   "t": 27.26,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 4,
+    "cevap": "C",
+    "gerekce": "3. saniyede alınan yol, 3 saniyede alınan yol ile 2 saniyede alınan yolun farkıdır: ½·10·3² − ½·10·2² = 45 − 20 = 25 m."
+   }
+  },
+  {
+   "t": 27.27,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 1,
+    "cevap": "B",
+    "gerekce": "Kökler 2 ve 3 çıktı, 2³ + 3³ = 35 olduğunu hesapladım."
+   }
+  },
+  {
+   "t": 27.27,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 2,
+    "cevap": "A",
+    "gerekce": "log₄x'i log₂x ile aynı sanıp 2·log₂x = 6 yazdım, buradan x = 8 çıktı."
+   }
+  },
+  {
+   "t": 27.27,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 3,
+    "cevap": "D",
+    "gerekce": "Ardışık üç tam sayının toplamı 3'ün katıdır, 51 de 3'ün katı olduğu için seçtim."
+   }
+  },
+  {
+   "t": 27.27,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 4,
+    "cevap": "E",
+    "gerekce": "Üç saniyede düşülen toplam yolun 45 m olduğunu hatırladım, o yüzden onu seçtim."
+   }
+  },
+  {
+   "t": 27.27,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3 seçip sıralamak için 5·4·3 = 60 hesabını yaptım."
+   }
+  },
+  {
+   "t": 27.27,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 6,
+    "cevap": "A",
+    "gerekce": "Toplamı 7 olan 6 durum var, bunlardan birinin 3 olması için sanki 1/6 olasılık var gibi geldi."
+   }
+  },
+  {
+   "t": 27.27,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3'ü seçilip sıraya dizilirse P(5,3) = C(5,3)·3! = 10·6 = 60 farklı dizilim elde edilir. Bu sonucu hesapla aracıyla doğruladım."
+   }
+  },
+  {
+   "t": 28.8,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Ardışık üç tam sayının toplamı n-1, n, n+1 için 3n olur, yani 3'ün katı olmalıdır. 45 (14+15+16) ve 51 (16+17+18) bu koşulu sağlıyor, bu yüzden soruda iki doğru şık var. Birini seçmem gerekti ve B'yi seçtim."
+   }
+  },
+  {
+   "t": 29.57,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 6,
+    "cevap": "B",
+    "gerekce": "Toplamı 7 olan 6 eşit olasılıklı durumdan 2'sinde (3,4 ve 4,3) zarlardan biri 3'tür. Bu da 2/6 = 1/3 eder."
+   }
+  },
+  {
+   "t": 29.57,
+   "olay": {
+    "tip": "istatistik",
+    "tur": 1,
+    "ortalama": 50.0,
+    "aralik": [
+     30,
+     70
+    ]
+   }
+  },
+  {
+   "t": 29.57,
+   "olay": {
+    "tip": "karar",
+    "metin": "İstatistik hesaplandı: tahmini ortalama 50.0 (aralık 30–70), 6 öğrenci.",
+    "arac": "istatistik_hesapla"
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "karar",
+    "metin": "1. soru sağlam: Kökler 2 ve 3, 8+27=35 (B). Tüm avcılar doğrulıyor; ölü çeldirici tek başına sorun değil.",
+    "arac": "saglam_say"
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 1,
+    "durum": "saglam"
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "karar",
+    "metin": "4. soru sağlam: 45−20=25 (C) doğru; D=1.0 ile ayırt edici. Mal'ın doğru bulması şans/orta şık etkisi, metinde ipucu yok.",
+    "arac": "saglam_say"
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 4,
+    "durum": "saglam"
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "karar",
+    "metin": "6. soru sağlam: Toplamı 7 olan 6 durumdan 2'si (3,4 ve 4,3) uygun: 1/3 (B). Anahtar doğru, D=0.5.",
+    "arac": "saglam_say"
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 6,
+    "durum": "saglam"
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "karar",
+    "metin": "2. soruyu işaretledim: Doğru cevap x=16 (4+2=6), anahtar C (32) yanlış. Zeki ve Karsit B buldu; güçlülerin 2/2'si B seçti, p=0.",
+    "arac": "isaretle"
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 2,
+    "durum": "supheli",
+    "sebepler": [
+     "yanlis_anahtar"
+    ]
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "karar",
+    "metin": "3. soruyu işaretledim: 45 ve 51'in ikisi de 3'ün katı (14+15+16, 16+17+18); iki doğru şık var.",
+    "arac": "isaretle"
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 3,
+    "durum": "supheli",
+    "sebepler": [
+     "iki_cevapli"
+    ]
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "karar",
+    "metin": "5. soruyu işaretledim: Seçip sıraya dizmek P(5,3)=60'tır (C); anahtar A (10) yalnızca seçimi sayar. Zeki ve Karsit C buldu, güçlülerin 2/2'si C seçti.",
+    "arac": "isaretle"
+   }
+  },
+  {
+   "t": 40.34,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 5,
+    "durum": "supheli",
+    "sebepler": [
+     "yanlis_anahtar"
+    ]
+   }
+  },
+  {
+   "t": 45.14,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 2,
+    "durum": "duzeltiliyor"
+   }
+  },
+  {
+   "t": 45.14,
+   "olay": {
+    "tip": "karar",
+    "metin": "2. soruyu düzelttim: Doğru çözüm x=16 (log₂16+log₄16=4+2=6); anahtar C'den B'ye çevrildi.",
+    "arac": "soruyu_duzelt"
+   }
+  },
+  {
+   "t": 45.14,
+   "olay": {
+    "tip": "duzeltildi",
+    "soru": 2,
+    "eski": {
+     "id": 2,
+     "metin": "log₂(x) + log₄(x) = 6 olduğuna göre, x kaçtır?",
+     "siklar": {
+      "A": "8",
+      "B": "16",
+      "C": "32",
+      "D": "64",
+      "E": "4"
+     },
+     "anahtar": "C"
+    },
+    "yeni": {
+     "id": 2,
+     "metin": "log₂(x) + log₄(x) = 6 olduğuna göre, x kaçtır?",
+     "siklar": {
+      "A": "8",
+      "B": "16",
+      "C": "32",
+      "D": "64",
+      "E": "4"
+     },
+     "anahtar": "B"
+    },
+    "aciklama": "Doğru çözüm x=16 (log₂16+log₄16=4+2=6); anahtar C'den B'ye çevrildi."
+   }
+  },
+  {
+   "t": 45.14,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 3,
+    "durum": "duzeltiliyor"
+   }
+  },
+  {
+   "t": 45.14,
+   "olay": {
+    "tip": "karar",
+    "metin": "3. soruyu düzelttim: D şıkkı 51'den 50'ye çevrildi; böylece 3'ün katı olan tek şık 45 (B) kaldı.",
+    "arac": "soruyu_duzelt"
+   }
+  },
+  {
+   "t": 45.14,
+   "olay": {
+    "tip": "duzeltildi",
+    "soru": 3,
+    "eski": {
+     "id": 3,
+     "metin": "Ardışık üç tam sayının toplamı aşağıdakilerden hangisi olabilir?",
+     "siklar": {
+      "A": "31",
+      "B": "45",
+      "C": "52",
+      "D": "51",
+      "E": "73"
+     },
+     "anahtar": "B"
+    },
+    "yeni": {
+     "id": 3,
+     "metin": "Ardışık üç tam sayının toplamı aşağıdakilerden hangisi olabilir?",
+     "siklar": {
+      "A": "31",
+      "B": "45",
+      "C": "52",
+      "D": "50",
+      "E": "73"
+     },
+     "anahtar": "B"
+    },
+    "aciklama": "D şıkkı 51'den 50'ye çevrildi; böylece 3'ün katı olan tek şık 45 (B) kaldı."
+   }
+  },
+  {
+   "t": 45.14,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 5,
+    "durum": "duzeltiliyor"
+   }
+  },
+  {
+   "t": 45.14,
+   "olay": {
+    "tip": "karar",
+    "metin": "5. soruyu düzelttim: P(5,3)=60 olduğundan anahtar A'dan C'ye çevrildi.",
+    "arac": "soruyu_duzelt"
+   }
+  },
+  {
+   "t": 45.14,
+   "olay": {
+    "tip": "duzeltildi",
+    "soru": 5,
+    "eski": {
+     "id": 5,
+     "metin": "5 öğrenci arasından seçilen 3 öğrenci, bir sıraya kaç farklı şekilde dizilebilir?",
+     "siklar": {
+      "A": "10",
+      "B": "20",
+      "C": "60",
+      "D": "120",
+      "E": "125"
+     },
+     "anahtar": "A"
+    },
+    "yeni": {
+     "id": 5,
+     "metin": "5 öğrenci arasından seçilen 3 öğrenci, bir sıraya kaç farklı şekilde dizilebilir?",
+     "siklar": {
+      "A": "10",
+      "B": "20",
+      "C": "60",
+      "D": "120",
+      "E": "125"
+     },
+     "anahtar": "C"
+    },
+    "aciklama": "P(5,3)=60 olduğundan anahtar A'dan C'ye çevrildi."
+   }
+  },
+  {
+   "t": 48.33,
+   "olay": {
+    "tip": "karar",
+    "metin": "2. soruyu yeniden test ediyorum (Zeki + sınıf): Anahtar düzeltmesini doğrulamak için.",
+    "arac": "tekrar_test_et"
+   }
+  },
+  {
+   "t": 50.94,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-1",
+    "soru": 2,
+    "cevap": "B",
+    "gerekce": "log₄x = (1/2)log₂x olduğundan (3/2)log₂x = 6, buradan log₂x = 4 ve x = 16 bulunur."
+   }
+  },
+  {
+   "t": 51.1,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-2",
+    "soru": 2,
+    "cevap": "B",
+    "gerekce": "log₄x = ½·log₂x olduğundan 3/2·log₂x = 6, buradan log₂x = 4 ve x = 16 bulunur."
+   }
+  },
+  {
+   "t": 52.5,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 2,
+    "cevap": "A",
+    "gerekce": "log₄(x)'i log₂(x)/4 sanıp toplamı 5/4·log₂(x) = 6 gibi düşündüm, log₂(x) yaklaşık 3 ve x = 8 çıktı."
+   }
+  },
+  {
+   "t": 53.08,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 2,
+    "cevap": "A",
+    "gerekce": "log₄(x)'i log₂(x) gibi düşündüm, 2·log₂(x)=6 olur, log₂(x)=3 ve x=8 buldum."
+   }
+  },
+  {
+   "t": 53.52,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 2,
+    "cevap": "D",
+    "gerekce": "Sanki log₂x = 6 gibi düşündüm, bu yüzden x = 2⁶ = 64 olduğunu sandım."
+   }
+  },
+  {
+   "t": 53.68,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 2,
+    "cevap": "E",
+    "gerekce": "log₄x'i 2·log₂x sanıp toplamı 3·log₂x = 6 yaptım, buradan x = 4 buldum."
+   }
+  },
+  {
+   "t": 54.11,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 2,
+    "cevap": "B",
+    "gerekce": "log₄(x) = (1/2)·log₂(x) olduğundan denklem (3/2)·log₂(x) = 6 olur. Buradan log₂(x) = 4 ve x = 16 çıkar. x = 16 için log₂16 + log₄16 = 4 + 2 = 6 olduğunu araçla doğruladım."
+   }
+  },
+  {
+   "t": 54.11,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 2,
+    "durum": "saglam"
+   }
+  },
+  {
+   "t": 54.11,
+   "olay": {
+    "tip": "karar",
+    "metin": "3. soruyu yeniden test ediyorum (Karsit + sınıf): İkinci doğru şıkkın kalkıp kalkmadığını kontrol etmek için.",
+    "arac": "tekrar_test_et"
+   }
+  },
+  {
+   "t": 55.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-1",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Ardışık üç tam sayının toplamı 3 ile bölünür, yalnızca 45 bu koşulu sağlar."
+   }
+  },
+  {
+   "t": 55.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-2",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Ardışık üç tam sayının toplamı 3 ile bölünebilir olmalı; 45 bu koşulu sağlar (45 = 14 + 15 + 16)."
+   }
+  },
+  {
+   "t": 56.45,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Ardışık üç tam sayının toplamı 3 ile bölünür, 45 de 3'ün katıdır."
+   }
+  },
+  {
+   "t": 57.88,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Sanırım bu toplam 3'e bölünmeli, 45 de 3'e bölünüyor."
+   }
+  },
+  {
+   "t": 58.19,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "İtirazım yok, anahtar tek doğru."
+   }
+  },
+  {
+   "t": 58.19,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Ardışık üç tam sayının toplamı 3(n+1) biçiminde olduğundan 3'ün katıdır; 45 bu koşulu sağlar."
+   }
+  },
+  {
+   "t": 59.31,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 3,
+    "cevap": "D",
+    "gerekce": "Ardışık sayıların toplamı genelde ortalamaya yakın bir sayı gibi düşünülebilir, 50 da makul görünüyor."
+   }
+  },
+  {
+   "t": 59.31,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 3,
+    "durum": "saglam"
+   }
+  },
+  {
+   "t": 59.31,
+   "olay": {
+    "tip": "karar",
+    "metin": "5. soruyu yeniden test ediyorum (Zeki, Karsit + sınıf): Anahtar düzeltmesini doğrulamak için.",
+    "arac": "tekrar_test_et"
+   }
+  },
+  {
+   "t": 60.35,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-2",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3'ü sıralandığında 5 × 4 × 3 = 60 farklı dizilim oluşur."
+   }
+  },
+  {
+   "t": 60.64,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-1",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3'ü sıraya dizilirse 5·4·3 = 60 farklı şekilde yapılır."
+   }
+  },
+  {
+   "t": 62.99,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 5,
+    "cevap": "A",
+    "gerekce": "Seçim sayısını kombinasyonla 5C3 = 10 olarak hesapladım, sıralama önemli olsa da bunu ezberlediğim formülle buldum."
+   }
+  },
+  {
+   "t": 63.08,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3 seçilip sıralandığında P(5,3) = 5·4·3 = 60 farklı dizilim oluşur."
+   }
+  },
+  {
+   "t": 63.56,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 5,
+    "cevap": "A",
+    "gerekce": "Seçim işi gibi düşündüm, 5 öğrenciden 3 seçmek 10 eder sanırım."
+   }
+  },
+  {
+   "t": 64.07,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3'ü seçilip sıralanıyor. Bu P(5,3) = C(5,3)·3! = 10·6 = 60 eder."
+   }
+  },
+  {
+   "t": 65.25,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 5,
+    "cevap": "A",
+    "gerekce": "Seçim yapıldığını düşündüm, bu yüzden 5 öğrenciden 3 kişi seçmeyi hesapladım; sıralamayı tam düşünmedim."
+   }
+  },
+  {
+   "t": 65.94,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "Soru kökü 'seçilen 3 öğrenci' ile 'dizilme'yi birlikte anlatıyor. Seçilip dizilmeleri isteniyorsa P(5,3)=60 olur. Seçim zaten yapılmışsa ve yalnızca dizilişler soruluyorsa 3!=6 olur, ama bu değer şıklarda yok. Şıklar P(5,3)'ü desteklediğin…"
+   }
+  },
+  {
+   "t": 65.94,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 5,
+    "durum": "supheli",
+    "sebepler": [
+     "belirsiz"
+    ]
+   }
+  },
+  {
+   "t": 69.45,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 5,
+    "durum": "duzeltiliyor"
+   }
+  },
+  {
+   "t": 69.45,
+   "olay": {
+    "tip": "karar",
+    "metin": "5. soruyu düzelttim: Karsit'in belirsizlik itirazı üzerine soru kökü netleştirildi (seçim + dizilim); şıklar ve anahtar (C=60) aynı.",
+    "arac": "soruyu_duzelt"
+   }
+  },
+  {
+   "t": 69.45,
+   "olay": {
+    "tip": "duzeltildi",
+    "soru": 5,
+    "eski": {
+     "id": 5,
+     "metin": "5 öğrenci arasından seçilen 3 öğrenci, bir sıraya kaç farklı şekilde dizilebilir?",
+     "siklar": {
+      "A": "10",
+      "B": "20",
+      "C": "60",
+      "D": "120",
+      "E": "125"
+     },
+     "anahtar": "C"
+    },
+    "yeni": {
+     "id": 5,
+     "metin": "5 öğrenci arasından 3 öğrenci seçilip bir sıraya dizilecektir. Hem seçim hem dizilişe göre kaç farklı sıralama oluşturulabilir?",
+     "siklar": {
+      "A": "10",
+      "B": "20",
+      "C": "60",
+      "D": "120",
+      "E": "125"
+     },
+     "anahtar": "C"
+    },
+    "aciklama": "Karsit'in belirsizlik itirazı üzerine soru kökü netleştirildi (seçim + dizilim); şıklar ve anahtar (C=60) aynı."
+   }
+  },
+  {
+   "t": 71.48,
+   "olay": {
+    "tip": "karar",
+    "metin": "5. soruyu yeniden test ediyorum (Karsit + sınıf): Belirsizlik giderildi mi kontrol.",
+    "arac": "tekrar_test_et"
+   }
+  },
+  {
+   "t": 72.99,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-1",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3 seçip sıraya dizmek P(5,3) = 5·4·3 = 60 yolla yapılır."
+   }
+  },
+  {
+   "t": 73.14,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-2",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "5 öğrenciden 3 seçip sıraya dizmek P(5,3) = 5·4·3 = 60 yolla yapılır."
+   }
+  },
+  {
+   "t": 75.1,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 5,
+    "cevap": "A",
+    "gerekce": "Seçimi kombinasyonla hesapladım: 5C3 = 10, bu yüzden sıralama sayısını da 10 sandım."
+   }
+  },
+  {
+   "t": 75.45,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 5,
+    "cevap": "D",
+    "gerekce": "5 öğrencinin tamamını sıraya dizmek gibi geldi, o yüzden 120 bence doğru."
+   }
+  },
+  {
+   "t": 75.56,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "İtirazım yok, anahtar tek doğru."
+   }
+  },
+  {
+   "t": 75.64,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 5,
+    "cevap": "A",
+    "gerekce": "5 öğrenciden 3 seçmenin 10 yolu olduğunu buldum, dizilişi ayrıca hesaplamayı unuttum."
+   }
+  },
+  {
+   "t": 77.85,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 5,
+    "cevap": "D",
+    "gerekce": "Beş öğrencinin tamamını sıraya dizme gibi düşündüm, bu yüzden 5! = 120 buldum."
+   }
+  },
+  {
+   "t": 77.85,
+   "olay": {
+    "tip": "soru_durumu",
+    "soru": 5,
+    "durum": "saglam"
+   }
+  },
+  {
+   "t": 82.46,
+   "olay": {
+    "tip": "istatistik",
+    "tur": 2,
+    "ortalama": 58.3,
+    "aralik": [
+     22,
+     95
+    ]
+   }
+  },
+  {
+   "t": 82.46,
+   "olay": {
+    "tip": "karar",
+    "metin": "6 sorudan 3'ü sağlam çıktı (1, 4, 6). 3 soruyu düzelttim. Soru 2 ve 5'te anahtar yanlıştı: 2. soruda doğru cevap x=16 (B), 5. soruda P(5,3)=60 (C). Soru 3'te hem 45 hem 51 doğruydu. 51 şıkkını 50 yaptım, böylece tek doğru B (45) kaldı. Soru 5'in metnini de \"seçim + dizilim\" olacak şekilde netleştirdim. Yeniden testlerde üçü de sağlam çıktı. Sınıf ortalaması önce 50.0'dı. Düzeltilmiş sorularla yeniden hesaplanmış genel ortalama bende yok. Hocanın şunlara bakması gerekir: 5. soruyu yeni metniyle gözden geçirmek (düzeltme hakkım bitti), ayrıca 1, 3 ve 6. sorulardaki ölü çeldiricilere bakmak (bunlar tek başına sorun değil). Sınıfta yalnızca 6 öğrenci var, bu yüzden p ve D değerleri çok kaba.",
+    "arac": "bitir"
+   }
+  }
+ ],
+ "rapor": {
+  "sinav_id": "kayit",
+  "turlar": [
+   {
+    "tur": 1,
+    "ortalama": 50.0,
+    "aralik": [
+     30,
+     70
+    ],
+    "gecme_orani": 0.83
+   },
+   {
+    "tur": 2,
+    "ortalama": 58.3,
+    "aralik": [
+     22,
+     95
+    ],
+    "gecme_orani": 0.67
+   }
+  ],
+  "sorular": [
+   {
+    "id": 1,
+    "durum": "saglam",
+    "zorluk_p": 0.83,
+    "ayirt_edicilik_d": 0.0,
+    "sik_dagilimi": {
+     "A": 0,
+     "B": 5,
+     "C": 1,
+     "D": 0,
+     "E": 0,
+     "bos": 0
+    },
+    "bulgular": [
+     {
+      "kim": "Istatistik",
+      "sebep": "olu_celdirici",
+      "aciklama": "Hiç seçilmeyen şık: A, D, E."
+     }
+    ],
+    "duzeltme": null
+   },
+   {
+    "id": 2,
+    "durum": "saglam",
+    "zorluk_p": 0.33,
+    "ayirt_edicilik_d": 1.0,
+    "sik_dagilimi": {
+     "A": 2,
+     "B": 2,
+     "C": 0,
+     "D": 1,
+     "E": 1,
+     "bos": 0
+    },
+    "bulgular": [
+     {
+      "kim": "Zeki",
+      "sebep": "yanlis_anahtar",
+      "aciklama": "Zeki B buldu (eminlik 99%), anahtar C. log₄(x) = (1/2)·log₂(x) olduğundan (3/2)·log₂(x) = 6 olur. Buradan log₂(x) = 4 ve x = 16 bulunur. hesapla aracıyla doğruladım: log₂16 + log₄16 = 4 + 2 = 6."
+     },
+     {
+      "kim": "Karsit",
+      "sebep": "yanlis_anahtar",
+      "aciklama": "Anahtar (C: 32) yanlış. log₄(x) = log₂(x)/log₂(4) = (1/2)·log₂(x) olduğundan denklem log₂x + (1/2)log₂x = (3/2)log₂x = 6 olur. Buradan log₂x = 4 ve x = 16 bulunur (şık B). Kontrol: log₂16 = 4, log₄16 = 2, toplam 6. x = 32 için toplam 5 + 2…"
+     },
+     {
+      "kim": "Istatistik",
+      "sebep": "olu_celdirici",
+      "aciklama": "Hiç seçilmeyen şık: E."
+     },
+     {
+      "kim": "Istatistik",
+      "sebep": "iki_cevapli",
+      "aciklama": "Güçlü öğrencilerin 2/2'i B şıkkını seçti (anahtar C)."
+     }
+    ],
+    "duzeltme": {
+     "eski": {
+      "id": 2,
+      "metin": "log₂(x) + log₄(x) = 6 olduğuna göre, x kaçtır?",
+      "siklar": {
+       "A": "8",
+       "B": "16",
+       "C": "32",
+       "D": "64",
+       "E": "4"
+      },
+      "anahtar": "C"
+     },
+     "yeni": {
+      "id": 2,
+      "metin": "log₂(x) + log₄(x) = 6 olduğuna göre, x kaçtır?",
+      "siklar": {
+       "A": "8",
+       "B": "16",
+       "C": "32",
+       "D": "64",
+       "E": "4"
+      },
+      "anahtar": "B"
+     },
+     "aciklama": "Doğru çözüm x=16 (log₂16+log₄16=4+2=6); anahtar C'den B'ye çevrildi.",
+     "tekrar_test": "temiz"
+    }
+   },
+   {
+    "id": 3,
+    "durum": "saglam",
+    "zorluk_p": 0.83,
+    "ayirt_edicilik_d": 0.5,
+    "sik_dagilimi": {
+     "A": 0,
+     "B": 5,
+     "C": 0,
+     "D": 1,
+     "E": 0,
+     "bos": 0
+    },
+    "bulgular": [
+     {
+      "kim": "Karsit",
+      "sebep": "iki_cevapli",
+      "aciklama": "D şıkkı da savunulabilir (guclu): Ardışık üç tam sayının toplamı n-1, n, n+1 için 3n'dir, yani her zaman 3'ün katıdır. 51 = 3·17 olduğundan 16+17+18 = 51 yazılır. D şıkkı da B kadar kesin biçimde doğrudur."
+     },
+     {
+      "kim": "Istatistik",
+      "sebep": "olu_celdirici",
+      "aciklama": "Hiç seçilmeyen şık: A, C, E."
+     }
+    ],
+    "duzeltme": {
+     "eski": {
+      "id": 3,
+      "metin": "Ardışık üç tam sayının toplamı aşağıdakilerden hangisi olabilir?",
+      "siklar": {
+       "A": "31",
+       "B": "45",
+       "C": "52",
+       "D": "51",
+       "E": "73"
+      },
+      "anahtar": "B"
+     },
+     "yeni": {
+      "id": 3,
+      "metin": "Ardışık üç tam sayının toplamı aşağıdakilerden hangisi olabilir?",
+      "siklar": {
+       "A": "31",
+       "B": "45",
+       "C": "52",
+       "D": "50",
+       "E": "73"
+      },
+      "anahtar": "B"
+     },
+     "aciklama": "D şıkkı 51'den 50'ye çevrildi; böylece 3'ün katı olan tek şık 45 (B) kaldı.",
+     "tekrar_test": "temiz"
+    }
+   },
+   {
+    "id": 4,
+    "durum": "saglam",
+    "zorluk_p": 0.5,
+    "ayirt_edicilik_d": 1.0,
+    "sik_dagilimi": {
+     "A": 0,
+     "B": 0,
+     "C": 3,
+     "D": 0,
+     "E": 3,
+     "bos": 0
+    },
+    "bulgular": [
+     {
+      "kim": "Mal",
+      "sebep": "ipucu_veriyor",
+      "aciklama": "Konuyu bilmeyen Mal doğru buldu (Şıkların hiçbirinde ipucu yok; değerler arasında en uç olmayan, aralığın ortasındaki C şıkkı ve 45 gibi aykırı görünen seçenekten daha 'merkezde' duruyor.)."
+     },
+     {
+      "kim": "Istatistik",
+      "sebep": "olu_celdirici",
+      "aciklama": "Hiç seçilmeyen şık: A, B, D."
+     }
+    ],
+    "duzeltme": null
+   },
+   {
+    "id": 5,
+    "durum": "saglam",
+    "zorluk_p": 0.33,
+    "ayirt_edicilik_d": 1.0,
+    "sik_dagilimi": {
+     "A": 2,
+     "B": 0,
+     "C": 2,
+     "D": 2,
+     "E": 0,
+     "bos": 0
+    },
+    "bulgular": [
+     {
+      "kim": "Zeki",
+      "sebep": "yanlis_anahtar",
+      "aciklama": "Zeki C buldu (eminlik 97%), anahtar A. 5 öğrenciden 3'ü seçilip sıraya dizilirse P(5,3) = C(5,3)·3! = 10·6 = 60 farklı dizilim elde edilir. Bu sonucu hesapla aracıyla doğruladım."
+     },
+     {
+      "kim": "Karsit",
+      "sebep": "iki_cevapli",
+      "aciklama": "C şıkkı da savunulabilir (guclu): 5 öğrenci arasından seçilen 3 öğrencinin bir sıraya dizilmesi sıralı bir seçimdir, yani permütasyondur: P(5,3) = 5·4·3 = 60. Önce C(5,3)=10 şekilde seçilir, sonra seçilen 3 kişi 3! = 6 şekilde dizilir; 10·6 = 60 olur. Doğru cevap C'dir."
+     },
+     {
+      "kim": "Karsit",
+      "sebep": "yanlis_anahtar",
+      "aciklama": "A şıkkındaki 10, C(5,3) değeridir ve yalnızca seçimi sayar. Soru 'bir sıraya dizilme' dediği için sıralama da hesaba katılmalıdır ve sonuç 60'tır. Anahtar büyük olasılıkla kombinasyon ile permütasyonu karıştırmıştır."
+     },
+     {
+      "kim": "Istatistik",
+      "sebep": "olu_celdirici",
+      "aciklama": "Hiç seçilmeyen şık: B, D, E."
+     },
+     {
+      "kim": "Istatistik",
+      "sebep": "iki_cevapli",
+      "aciklama": "Güçlü öğrencilerin 2/2'i C şıkkını seçti (anahtar A)."
+     }
+    ],
+    "duzeltme": {
+     "eski": {
+      "id": 5,
+      "metin": "5 öğrenci arasından seçilen 3 öğrenci, bir sıraya kaç farklı şekilde dizilebilir?",
+      "siklar": {
+       "A": "10",
+       "B": "20",
+       "C": "60",
+       "D": "120",
+       "E": "125"
+      },
+      "anahtar": "A"
+     },
+     "yeni": {
+      "id": 5,
+      "metin": "5 öğrenci arasından 3 öğrenci seçilip bir sıraya dizilecektir. Hem seçim hem dizilişe göre kaç farklı sıralama oluşturulabilir?",
+      "siklar": {
+       "A": "10",
+       "B": "20",
+       "C": "60",
+       "D": "120",
+       "E": "125"
+      },
+      "anahtar": "C"
+     },
+     "aciklama": "P(5,3)=60 olduğundan anahtar A'dan C'ye çevrildi. / Karsit'in belirsizlik itirazı üzerine soru kökü netleştirildi (seçim + dizilim); şıklar ve anahtar (C=60) aynı.",
+     "tekrar_test": "temiz"
+    }
+   },
+   {
+    "id": 6,
+    "durum": "saglam",
+    "zorluk_p": 0.67,
+    "ayirt_edicilik_d": 0.5,
+    "sik_dagilimi": {
+     "A": 2,
+     "B": 4,
+     "C": 0,
+     "D": 0,
+     "E": 0,
+     "bos": 0
+    },
+    "bulgular": [
+     {
+      "kim": "Mal",
+      "sebep": "ipucu_veriyor",
+      "aciklama": "Konuyu bilmeyen Mal doğru buldu (Şıklar arasında değer olarak en uçta olmayan, ortadaki seçenek olduğu için yüzeysel olarak en 'makul' görünüyor.)."
+     },
+     {
+      "kim": "Istatistik",
+      "sebep": "olu_celdirici",
+      "aciklama": "Hiç seçilmeyen şık: C, D, E."
+     }
+    ],
+    "duzeltme": null
+   }
+  ],
+  "ozet": "6 sorudan 3'ü sağlam çıktı (1, 4, 6). 3 soruyu düzelttim. Soru 2 ve 5'te anahtar yanlıştı: 2. soruda doğru cevap x=16 (B), 5. soruda P(5,3)=60 (C). Soru 3'te hem 45 hem 51 doğruydu. 51 şıkkını 50 yaptım, böylece tek doğru B (45) kaldı. Soru 5'in metnini de \"seçim + dizilim\" olacak şekilde netleştirdim. Yeniden testlerde üçü de sağlam çıktı. Sınıf ortalaması önce 50.0'dı. Düzeltilmiş sorularla yeniden hesaplanmış genel ortalama bende yok. Hocanın şunlara bakması gerekir: 5. soruyu yeni metniyle gözden geçirmek (düzeltme hakkım bitti), ayrıca 1, 3 ve 6. sorulardaki ölü çeldiricilere bakmak (bunlar tek başına sorun değil). Sınıfta yalnızca 6 öğrenci var, bu yüzden p ve D değerleri çok kaba."
+ },
+ "kaydedildi": "2026-12-19T12:28:19+00:00",
+ "modeller": {
+  "guclu": "claude-sonnet-5-5",
+  "ucuz": "claude-haiku-5-5"
+ }
+}
