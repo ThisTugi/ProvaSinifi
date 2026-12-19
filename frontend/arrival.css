@@ -9,13 +9,10 @@
 .create:hover{background:#ffdf85}
 .example{color:#f9f5cc;font-size:clamp(13px,1.4vw,18px);padding:8px}
 .example:hover{text-decoration:underline}
-.morning .windows{top:51%}
 .morning .clock{width:clamp(34px,6vw,76px);height:auto;aspect-ratio:1}
 .clock:before{content:"";position:absolute;width:2px;height:42%;left:50%;bottom:50%;background:#dd4123;transform-origin:bottom;animation:seconds 60s steps(60) infinite}
 .morning .shelf{height:110px;background:repeating-linear-gradient(0deg,transparent 0 28px,#73412a 28px 35px),repeating-linear-gradient(90deg,#bf5740 0 10px,#ffd883 10px 14px,#2c7272 14px 22px,#f0ad60 22px 29px)}
 .morning .shelf:after{display:none}
-.morning .windows i:after{animation:shine 5s ease-in-out infinite alternate;width:800%}
-.morning .windows i:before{content:"";position:absolute;background:repeating-linear-gradient(90deg,#fff9dc 0 5px,#efcc9c 5px 9px);height:9%;width:135%;transform-origin:left;animation:breeze 3s ease-in-out infinite alternate}
 .morning .teacher .instructor{animation:enter 2s steps(24) both}
 .morning .teacher svg{overflow:visible}.morning .instructor{transform-box:view-box}.morning .hands{animation:sit .2s 2s backwards}
 .morning .vacant{opacity:1;pointer-events:none}
@@ -55,3 +52,27 @@
 @media(prefers-reduced-motion:reduce){.walker{display:none}}
 
 
+.morning .wall{position:relative}
+.morning .chalk{position:relative}
+.morning .teacher{margin:13px auto 18px;border-bottom:8px solid #844328;box-shadow:0 4px #553025}
+.panes{position:absolute;left:0;top:0;height:100%;width:10%;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;pointer-events:none}
+.morning .room{container-type:inline-size}
+.panes{top:46%;height:54%;width:9%}
+.panes svg{width:95%;height:45%;overflow:visible;z-index:1}
+.panes:before,.panes:after{content:"";position:absolute;left:78%;width:320%;height:25%;background:linear-gradient(90deg,#fff6bb99,transparent);transform:skewY(13deg);animation:shine 4s ease-in-out infinite alternate}
+.panes:before{top:25%}
+.panes:after{bottom:0}
+.curtain{animation:breeze 3.5s ease-in-out infinite alternate;transform-origin:top}
+.plant,.globe{position:absolute;width:clamp(24px,5%,60px);filter:drop-shadow(2px 4px #63372155)}
+.plant{bottom:5%;right:1%}
+.globe{right:6%;top:calc(24% - 55px - 5cqw)}
+.eraser{position:absolute;width:6%;height:8px;right:8%;bottom:1px;background:#f5b55a;border-bottom:3px solid #55352c;box-shadow:-34px 2px 0 -2px ivory}
+.seat .walker svg{width:100%;max-width:none;display:block}
+.classroom .room{overflow:clip}
+@media(max-width:640px){.morning .vacant{width:32%}.morning .seats{margin-inline:9%}.globe{top:calc(22% - 45px);right:4%}}
+@media(prefers-reduced-motion:reduce){.panes:before,.panes:after{animation:none}}
+.morning .floor{position:relative;display:flow-root}
+.floor .panes{top:0;height:100%}
+.morning .door{top:0}
+.morning .shelf{position:relative}
+.morning .shelf .globe{width:min(70%,60px);top:auto;bottom:calc(100% + 5px);right:15%}

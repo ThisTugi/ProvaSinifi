@@ -1,7 +1,7 @@
 import {Morning} from './Arrival'
 import React,{useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
-import {GraduationCap, ArrowRight, ArrowLeft, FileUp, PencilLine, BookOpen, Trash2, Plus, Minus, Users} from 'lucide-react'
+import {GraduationCap, ArrowRight, ArrowLeft, FileUp, PencilLine, Trash2, Plus, Minus, Users} from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
 import {api} from './api'
@@ -82,11 +82,11 @@ function App(){
       <strong><GraduationCap size={32}/> Prova Sınıfı</strong>
       {step>0&&<small>{['','01 · Sorular','01 · Sorular','02 · Mevcut','03 · Sınıf'][step]}</small>}
     </div></header>
-    <main>
+    <main className={step===1?'pick':''}>
       {step>0&&!running&&<button className="back" disabled={busy} onClick={()=>{history.replaceState(null,"",location.pathname);start(null);log([]);show(null);go(step-1)}}><ArrowLeft/> Geri</button>}
       {step===1&&<>
-        <h1>Soruları nasıl ekleyelim?</h1>
-        <p>Her yöntemde soruları ve cevap anahtarını düzenleyebilirsin.</p>
+        <div className="pickBoard"><h1>Soruları nasıl ekleyelim?</h1>
+        <p>Her yöntemde soruları ve cevap anahtarını düzenleyebilirsin.</p></div>
         <div className="methods">
           <label className="method"><FileUp/><b>PDF yükle</b><span>Numaralı sorular ve A) B) biçiminde şıklar içeren metin tabanlı PDF seç.</span><ArrowRight/>
             <input type="file" accept=".pdf" disabled={busy} onChange={e=>{
@@ -95,7 +95,7 @@ function App(){
             }}/>
           </label>
           <button className="method" disabled={busy} onClick={()=>edit({baslik:'',sorular:[blank()]})}><PencilLine/><b>Elle oluştur</b><span>Soruları tek tek yaz ve doğru şıkları işaretle.</span><ArrowRight/></button>
-          <button className="method" disabled={busy} onClick={()=>perform(async()=>edit(await api.example().catch(()=>sample)))}><BookOpen/><b>Örnek sınavı yükle</b><span>Hazır sorularla sınıfın nasıl çalıştığını gör.</span><ArrowRight/></button>
+
         </div>
         {exam&&<button onClick={()=>go(2)} disabled={busy}>Taslağa dön <ArrowRight/></button>}
       </>}
@@ -126,6 +126,7 @@ function App(){
   </>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
 
 
 

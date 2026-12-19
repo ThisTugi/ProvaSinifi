@@ -1,3 +1,4 @@
+import {Decorations,Windows,Globe} from './Decor'
 import React from 'react'
 import {Seat,Teacher} from './Students'
 import './arrival.css'
@@ -8,17 +9,18 @@ export function Morning({create,preview}){
       <div className="wall">
         <span className="clock" aria-hidden="true"/>
         <div className="chalk">
-          <h1>PROVA SINIFI</h1>
+          <span className="eraser" aria-hidden="true"/><h1>PROVA SINIFI</h1>
           <button className="create" onClick={create}>Sınav Oluştur</button>
           <button className="example" onClick={preview}>Örnek sınıfı gör</button>
         </div>
-        <span className="shelf" aria-hidden="true"/>
+        <span className="shelf" aria-hidden="true"><Globe/></span>
       </div>
-      <div className="windows" aria-hidden="true"><i/><i/><i/></div>
+      <div className="floor"><Windows/><Decorations/>
       <div className="door"/>
-      <Teacher/>
+      <Teacher hideLabel/>
       <div className="seats" style={{'--cols':4}} aria-hidden="true">
         {Array.from({length:8},(_,i)=><Seat key={i} empty student={{i}}/>)}
+      </div>
       </div>
     </section>
   </main>
@@ -37,3 +39,6 @@ export function chatter(students){
   ]
   return lines.filter(([student])=>student).map(([student,text])=>({i:student.i,text}))
 }
+
+
+

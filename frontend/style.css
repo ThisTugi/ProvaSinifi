@@ -66,3 +66,17 @@ header small{font-size:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(max-width:820px){.methods{grid-template-columns:minmax(0,1fr);gap:24px}}
 
+body:has(.pick){background:repeating-linear-gradient(90deg,transparent 0 145px,#72371e22 145px 147px),repeating-linear-gradient(#efbb7f 0 35px,#d99a5c 35px 38px,#f5c38b 38px 73px,#df9d59 73px 76px)}
+body:has(.pick) header{background:#9ec1ad;border-bottom:6px solid #74442b}
+.pick{max-width:870px;padding-top:20px}
+.pick .back,.pick>button{background:#ffefc5;border:2px solid #4c3025;padding:6px 15px;box-shadow:2px 3px #67422e}
+.pickBoard{background:#195247;border:10px ridge #c1854a;outline:3px solid #51362a;box-shadow:0 8px #723b2855,inset 0 0 25px #133b32;color:#fffae5;text-align:center;padding:24px 15px}
+.pickBoard h1{font:bold clamp(22px,3.5vw,39px) monospace;letter-spacing:-.05em;margin:0}
+.pickBoard p{color:#e3f0df;margin:10px 0 0}
+.pick .methods{grid-template-columns:1fr 1fr;gap:32px;margin:38px 3%}
+.pick .method{background:repeating-linear-gradient(transparent 0 28px,#adad9126 28px 29px),#fffae5;border:3px solid #523420;border-radius:2px;box-shadow:3px 4px #f3d39b,6px 7px #68422d;gap:12px}
+.pick .method b{font:bold 22px monospace}
+.pick .method svg:first-child{border-radius:0;border:2px solid #4f3526;box-shadow:3px 3px #67422e}
+.pick .method:hover{transform:translateY(-4px)}
+.pick [role=alert]{background:#fff8df;padding:12px}
+@media(max-width:640px){.pick .methods{grid-template-columns:1fr;gap:22px;margin:24px 0}.pickBoard{padding:15px}.pickBoard p,.pick .method span{font-size:14px}.pick .method{display:grid;grid-template-columns:auto 1fr auto;align-items:center}.pick .method span{grid-column:1/-1}.pick .method svg:last-of-type{grid-area:1/3}.pick .method svg:first-child{width:40px;height:40px;padding:7px}.pick .method b{font-size:18px}}
