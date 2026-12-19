@@ -28,6 +28,8 @@ T = TypeVar("T", bound=BaseModel)
 ModelSinifi = Literal["guclu", "ucuz"]
 
 TEKRAR_DURUM_KODLARI = {429, 500, 502, 503, 504}
+# 429 ama tekrar denemekle düzelmeyen durumlar (bakiye / paket / kota bitti). Z.ai: kod 1113.
+KALICI_429 = ("insufficient balance", "no resource package", "insufficient_quota", "\"1113\"", "recharge")
 
 
 class LLMHatasi(Exception):
@@ -140,6 +142,8 @@ class LLMIstemcisi:
                     except (KeyError, IndexError, TypeError) as e:
                         raise LLMHatasi("Beklenmeyen cevap biçimi.") from e
                 son_hata = f"HTTP {yanit.status_code}"
+                if yanit.status_code == 429 and any(k in yanit.text.lower() for k in KALICI_429):
+                    raise LLMHatasi("LLM hesabında bakiye/paket yok (HTTP 429, kalıcı); tekrar denenmedi.")
                 if yanit.status_code not in TEKRAR_DURUM_KODLARI:
                     # 400/401/403/404: tekrar denemenin anlamı yok. Gövdeyi kısaltıp ver (anahtar içermez).
                     raise LLMHatasi(f"{son_hata}: {yanit.text[:300]}")

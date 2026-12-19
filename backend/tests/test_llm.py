@@ -184,3 +184,23 @@ def test_bos_base_url_cagri_yapmaz():
 def test_base_url_https_olmali():
     with pytest.raises(ValueError):
         _ayar(llm_base_url="http://kotu.example.com/v1")
+
+
+def test_bakiye_yok_429_tekrar_denenmez():
+    sayac = 0
+
+    def isleyici(istek):
+        nonlocal sayac
+        sayac += 1
+        return httpx.Response(429, text='{"error":{"code":"1113","message":"Insufficient balance or no resource package. Please recharge."}}')
+
+    async def calis():
+        c = _istemci(isleyici)
+        try:
+            await c.sohbet([{"role": "user", "content": "x"}])
+        finally:
+            await c.kapat()
+
+    with pytest.raises(LLMHatasi, match="bakiye"):
+        asyncio.run(calis())
+    assert sayac == 1
