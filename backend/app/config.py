@@ -22,8 +22,9 @@ class Ayarlar(BaseSettings):
     llm_api_key: SecretStr = Field(default=SecretStr(""))
     llm_model_guclu: str = ""
     llm_model_ucuz: str = ""
-    # OpenAI uyumlu uç nokta (…/v1). Sağlayıcı değişirse yalnız bu değişir.
-    llm_base_url: str = "https://api.openai.com/v1"
+    # OpenAI uyumlu uç nokta (…/v1). Varsayılan YOK: boşsa hiçbir çağrı yapılmaz
+    # (anahtar yanlışlıkla başka bir sağlayıcıya gitmesin).
+    llm_base_url: str = ""
     # Sağlayıcı response_format=json_object desteklemiyorsa false yapın.
     llm_json_modu: bool = True
     llm_timeout_sn: float = 90.0
@@ -37,14 +38,17 @@ class Ayarlar(BaseSettings):
     # Demo sınavı; boşsa backend/app/veri/ornek_sinav.json.
     ornek_sinav_yolu: str = ""
 
-    @field_validator("llm_base_url", mode="before")
+    @field_validator("llm_base_url")
     @classmethod
-    def _bos_url(cls, v: object) -> object:
-        return v if v else "https://api.openai.com/v1"
+    def _url(cls, v: str) -> str:
+        v = (v or "").strip().rstrip("/")
+        if v and not v.startswith("https://") and not v.startswith("http://localhost"):
+            raise ValueError("LLM_BASE_URL https:// ile başlamalı")
+        return v
 
     @property
     def llm_ayarli(self) -> bool:
-        return bool(self.llm_api_key.get_secret_value() and self.llm_model_guclu)
+        return bool(self.llm_api_key.get_secret_value() and self.llm_model_guclu and self.llm_base_url)
 
     @property
     def cors_listesi(self) -> list[str]:

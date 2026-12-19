@@ -12,7 +12,7 @@ from app.llm import JSONHatasi, LLMHatasi, LLMIstemcisi, _json_ayikla
 
 def _ayar(**kw) -> Ayarlar:
     temel = dict(llm_api_key="test-anahtar", llm_model_guclu="guclu-m", llm_model_ucuz="ucuz-m",
-                 llm_base_url="http://sahte/v1", max_paralel_cagri=2)
+                 llm_base_url="https://sahte/v1", max_paralel_cagri=2)
     temel.update(kw)
     return Ayarlar(_env_file=None, **temel)
 
@@ -162,5 +162,25 @@ def test_anahtarsiz_cagri_reddedilir():
         asyncio.run(calis())
 
 
-def test_bos_base_url_varsayilana_doner():
-    assert _ayar(llm_base_url="").llm_base_url == "https://api.openai.com/v1"
+def test_bos_base_url_cagri_yapmaz():
+    """Adres boşsa anahtar hiçbir sağlayıcıya gönderilmez (varsayılan adres yok)."""
+    a = _ayar(llm_base_url="")
+    assert a.llm_base_url == "" and not a.llm_ayarli
+    istekler = []
+
+    async def calis():
+        c = LLMIstemcisi(a, transport=httpx.MockTransport(lambda r: istekler.append(r) or _cevap("{}")))
+        try:
+            with pytest.raises(LLMHatasi, match="LLM_BASE_URL"):
+                await c.sohbet([{"role": "user", "content": "x"}])
+            assert await c.modelleri_listele() is None
+        finally:
+            await c.kapat()
+
+    asyncio.run(calis())
+    assert istekler == []
+
+
+def test_base_url_https_olmali():
+    with pytest.raises(ValueError):
+        _ayar(llm_base_url="http://kotu.example.com/v1")

@@ -9,7 +9,7 @@ from app.llm import LLMIstemcisi
 
 def ayar(**kw) -> Ayarlar:
     temel = dict(llm_api_key="test-anahtar", llm_model_guclu="guclu-m", llm_model_ucuz="ucuz-m",
-                 llm_base_url="http://sahte/v1", max_paralel_cagri=3)
+                 llm_base_url="https://sahte/v1", max_paralel_cagri=3)
     temel.update(kw)
     return Ayarlar(_env_file=None, **temel)
 

@@ -107,11 +107,13 @@ class LLMIstemcisi:
         json_modu: bool = False,
         sicaklik: float | None = None,
         en_cok_token: int | None = None,
+        model: str | None = None,
     ) -> dict[str, Any]:
-        """Tek bir chat completion çağrısı; ilk `choices[0].message` sözlüğünü döner."""
+        """Tek bir chat completion çağrısı; ilk `choices[0].message` sözlüğünü döner.
+        `model` verilirse `sinif`ın yerine o model kullanılır (model yoklama için)."""
         if not self.a.llm_ayarli:
-            raise LLMHatasi("LLM ayarlı değil: .env içinde LLM_API_KEY ve LLM_MODEL_GUCLU gerekli.")
-        govde: dict[str, Any] = {"model": self.model_adi(sinif), "messages": mesajlar}
+            raise LLMHatasi("LLM ayarlı değil: .env içinde LLM_API_KEY, LLM_BASE_URL ve LLM_MODEL_GUCLU gerekli.")
+        govde: dict[str, Any] = {"model": model or self.model_adi(sinif), "messages": mesajlar}
         if araclar:
             govde["tools"] = araclar
         if json_modu and self.a.llm_json_modu:
@@ -147,6 +149,20 @@ class LLMIstemcisi:
                             son_hata, bekle, deneme + 1, self._en_cok_deneme)
                 await asyncio.sleep(bekle)
         raise LLMHatasi(f"{self._en_cok_deneme} denemeden sonra başarısız: {son_hata}")
+
+    async def modelleri_listele(self) -> list[str] | None:
+        """GET {base}/models; sağlayıcı desteklemiyorsa ya da hata verirse None."""
+        if not (self.a.llm_base_url and self.a.llm_api_key.get_secret_value()):
+            return None
+        try:
+            yanit = await self._http.get(
+                "/models", headers={"Authorization": f"Bearer {self.a.llm_api_key.get_secret_value()}"})
+            if yanit.status_code != 200:
+                return None
+            veri = yanit.json().get("data", [])
+            return sorted({m["id"] for m in veri if isinstance(m, dict) and m.get("id")}) or None
+        except (httpx.HTTPError, ValueError, AttributeError):
+            return None
 
     async def json_cagir(
         self,
