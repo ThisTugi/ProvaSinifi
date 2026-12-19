@@ -73,3 +73,7 @@ Diğer sorular temiz. Görselli denemelerde 2. sorunun hatası yalnız şekle ba
 ## Zor matematik (hatasız): `zor_matematik.pdf`
 
 10 AYT düzeyi matematik sorusu, 5 şık, **hiç hata yok**; her cevap sympy ile doğrulandı (log, kökler toplamı, içerme-dışarma, permütasyon, olasılık, sonsuz geometrik seri, birler basamağı, aritmetik dizi, bileşke fonksiyon, Heron). Gerçek Claude ile (10 öğrenci, 67 sn): 10/10 sağlam, düzeltme yok; puanlar 50–100 arası dağıldı, ortalama 82,0 (kolay `temiz_deneme`'de herkes 90–100 almıştı). Kayıt `zor-matematik`.
+
+## Türev grafiği sorusu: `turev_sorusu.pdf`
+
+Tek soru (AYT, özgün), f' grafiği görselde; **hatasız**. Grafikten f'(0) = −2, f'(4) = 3 ve f' işareti (0,2)'de negatif, (2,4]'te pozitif okunur → f(0) = 2, f(2) = −2, f(4) = 3; f önce azalır sonra artar → [0,4]'te 2 kök (C). Eğri ve değerler sympy ile tutarlı (∫₀² f' = −4, ∫₂⁴ f' = 5). Görsel okunmadan çözülemez.
