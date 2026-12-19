@@ -200,3 +200,17 @@ certbot certonly --webroot -w /var/www/certbot -d group11.gdgoncampusyu.com \
 echo "NGINX_CONF=nginx-https.conf" >> .env
 docker compose up -d nginx
 ```
+
+## www adresi
+
+`www.group11.gdgoncampusyu.com` da aynı sunucuya çözülür. Sertifikaya eklenir, sonra ana adrese yönlendirilir (CORS ve bağlantılar tek adreste kalsın diye):
+
+```bash
+certbot certonly --nginx --cert-name group11.gdgoncampusyu.com --expand \
+  -d group11.gdgoncampusyu.com -d www.group11.gdgoncampusyu.com
+cp /opt/ProvaSinifi/deploy/sunucu-nginx.conf /etc/nginx/sites-available/prova
+nginx -t && systemctl reload nginx
+curl -sI https://www.group11.gdgoncampusyu.com | head -3   # 301 -> https://group11...
+```
+
+Sıra önemli: önce sertifika, sonra `cp`. Tersi yapılırsa www adresi sertifika uyarısı verir.
