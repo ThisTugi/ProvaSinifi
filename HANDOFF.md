@@ -1,0 +1,81 @@
+# HANDOFF: Prova Sınıfı
+
+GDG On Campus Yaşar Üniversitesi Agentic Hackathon, 2026-12-19. Tema eğitim. Repo: https://github.com/ThisTugi/ProvaSinifi (19:00'da public olmalı). Canlı adres: `http://groupX.gdgoncampusyu.com` (takım numarası: **doldurulacak**).
+
+## Tek cümle
+
+Sınavınızı öğrencilerden önce kişilikli yapay bir sınıf çözsün; hatalı soruyu sınavdan sonra değil, önce bulun.
+
+## Sorun
+
+Hatalı, iki cevaplı, ipucu veren ya da belirsiz sınav soruları ancak öğrenciler çözdükten sonra fark ediliyor (iptal, itiraz, haksız not). Soruları önceden gerçek öğrencilerle denemek pahalı ve yavaş. Akademide "LLM ile simüle öğrenci" çalışmaları var (Generative Students 2024, QG-SMS 2025, Gorgun 2026), ama hocanın kullanabileceği hazır bir ürün bulunamadı.
+
+## Çözüm ve kapsam
+
+- Hoca çoktan seçmeli sınavı ve cevap anahtarını girer (form ya da sabit metin biçimi; PDF ilk sürümde yok).
+- İki katman çalışır:
+  - **Hata avcıları** (kişilikli, her biri ayrı bir hata türü avlar).
+  - **Sınıf simülasyonu** (seviyelere dağılmış 10 sıradan öğrenci; istatistik için).
+- Kod istatistik hesaplar, Başöğretmen şüpheli soruları seçer, düzeltir, yeniden test eder (en çok 2 tur).
+- Çıktı: soru soru sağlık raporu, tahmini ortalama (önce/sonra, aralıkla), düzeltilmiş sınav.
+- **Kapsam dışı:** açık uçlu sorular, PDF okuma, giriş ekranı, konu bazlı analiz, gerçek sonuçlarla kıyas (sunumda "sonraki adım").
+
+## Agent'lar
+
+| Ad | Tür | Ne yapar | Yakaladığı hata | Model |
+|---|---|---|---|---|
+| **Başöğretmen** | Ana agent (tool-calling) | Araçları çağırır, şüpheli soruları seçer, düzeltir, tekrar test eder | Döngüyü yönetir | Güçlü |
+| **Zeki** | Alt agent | Çözer, `hesapla` ile doğrular | Yanlış cevap anahtarı | Güçlü |
+| **Karşıt** | Alt agent | Çözmez; "başka bir şık da savunulabilir mi?" diye ikinci doğruyu arar | İki cevaplı / belirsiz soru | Güçlü |
+| **Mal** | Yarı kod, yarı LLM | Konuyu bilmez, yüzeysel ipucuyla tahmin eder (en uzun şık, sorudaki kelimeyi tekrarlayan şık, "hepsi/hiçbiri"). Rastgele tahmin etmez. | Cevabı ele veren soru | Ucuz |
+| **Acele** (zaman kalırsa) | Alt agent | Soruyu yarım okur | Gözden kaçan "değildir" gibi tuzaklar | Ucuz |
+| **Sınıf** | Tek şablon × 10 çalıştırma | Seviyeye göre (2 güçlü, 5 orta, 3 zayıf) tüm sınavı tek çağrıda çözer | Ortalama, zorluk, ayırt edicilik verisi | Ucuz |
+
+Jüriye dürüst sayı: 1 ana agent + 5 alt agent; istatistik düz kod.
+
+## Başöğretmen araçları
+
+- `avcilari_calistir(soru_id)`: Zeki, Karşıt, Mal paralel.
+- `sinifi_calistir(sinav_id)`: 10 öğrenci, her biri tek çağrı.
+- `istatistik_hesapla(sinav_id)`: kod; ortalama, dağılım, soru zorluğu p, ayırt edicilik D = p(güçlü) − p(zayıf), çeldirici seçilme oranı.
+- `hesapla(ifade)`: sympy, `eval` yok.
+- `soruyu_duzelt(soru_id, sorun)`: yalnız işaretli sorular.
+- `tekrar_test_et(soru_id)`: düzeltilen soruyu avcılara ve sınıfa yeniden çözdürür.
+
+## Şüpheli soru sinyalleri
+
+- Zeki'nin cevabı ≠ anahtar → anahtar hatalı olabilir.
+- Karşıt ikinci bir savunulabilir şık buldu / güçlü öğrenciler iki şıkka bölündü → iki cevaplı/belirsiz.
+- Mal doğru yaptı → ipucu veriyor.
+- D < 0 (zayıflar güçlülerden çok doğru) → soru hatalı.
+- Hiç seçilmeyen şık → ölü çeldirici (bilgi amaçlı).
+
+## Teknoloji (öneri; sağlayıcı belli olunca kesinleşir)
+
+- Backend: Python + FastAPI, sponsor LLM SDK'sı. Canlı akış SSE.
+- Frontend: React (Vite).
+- Veritabanı: PostgreSQL.
+- Deploy: VM'de Docker Compose + Nginx. SSE için `proxy_buffering off;` ve yüksek `proxy_read_timeout`.
+- LLM: sponsor Learnrithm anahtarı, **sağlayıcı ve model: doldurulacak**.
+
+## Riskler ve önlemler
+
+- **Aynı modelin kopyaları aynı hatayı yapar** (anlaşmazlık çıkmaz): Karşıt'ın görevi açıkça "ikinci doğruyu bul". Önce 15 dk test (aşağıda).
+- **API limiti (429):** aynı anda en çok 4–5 çağrı, hata alınca bekleyip tekrar.
+- **Bozuk JSON:** yapılandırılmış çıktı/araç şeması, doğrula, bir kez yeniden dene.
+- **Süre:** tam çalıştırma 30–60 sn; SSE şart, demo sınavı 5–6 soru.
+- **Her çalıştırmada farklı sonuç:** demo soruları 3–4 kez çalıştırılıp tutarlı yakalandığı doğrulanır.
+- **Sağlam soruyu bozmak:** yalnız işaretli soru düzeltilir, en çok 2 tur.
+- **Ortalama tahmini kaba:** "tahmini" ve aralıkla sunulur; asıl değer önce/sonra karşılaştırması.
+- **Anahtar sızması:** `.env` ilk commit'ten önce `.gitignore`'da.
+- **B planı:** Karşıt testi geçmezse "Öğretmen Sensin" (öğrenci 4 agent'lı yapay sınıfa konu anlatır); aynı agent iskeleti.
+
+## İlk test (13:00'a kadar, Kişi 3)
+
+Üç soru yaz: (1) bilerek iki cevaplı, (2) bilerek yanlış anahtarlı, (3) temiz. Zeki ve Karşıt prompt'larıyla 3'er kez çalıştır. 1 ve 2 yakalanıp 3 temiz geçerse fikir kesinleşir.
+
+## Durum
+
+_Her anlamlı adımdan sonra güncelle: tarih-saat · kim · ne bitti · ne yarım · sıradaki adım._
+
+- 2026-12-19 12:25 · kurulum · Repo iskeleti: CLAUDE.md, HANDOFF.md, GOREVLER.md, API.md, .gitignore, .env.example. Kod yok. **Sıradaki:** LLM sağlayıcısını öğren; Kişi 3 sunucu + Karşıt testi, Kişi 1 backend iskeleti, Kişi 2 frontend iskeleti (mock verilerle).
