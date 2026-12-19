@@ -38,3 +38,17 @@ Ana ekrandan "Sınavı Yükle" ile yüklenecek 8 soruluk, TYT biçiminde özgün
 | 6 | `ipucu_veriyor` | Doğru şık (B) diğerlerinden çok uzun |
 
 1, 3, 5, 7, 8 temiz. Beklenen sonuç: Başöğretmen 2, 4, 6'yı işaretleyip düzeltir, diğerlerine dokunmaz.
+
+## Görselli deneme: `gorselli_deneme.pdf`
+
+6 soru; 1–3 grafik/şekil (PNG, kaynak `gorselli/`), 4–6 yalnız metin. Okuyucu 6/6 soruyu ve anahtarı okuyor; **görseller okunmuyor** (PDF'ten yalnız metin alınır, `Soru` modelinde görsel alanı yok). Bu deneme o sınırı göstermek için:
+
+| Soru | Durum | Ayrıntı |
+|---|---|---|
+| 1 | temiz (görsel gerekli) | En çok Mart 55, en az Şubat 25 → 30 (C) |
+| 2 | `yanlis_anahtar` (görsel gerekli) | Açılar 50° ve 60° → x = 70 (C); anahtar B (60) |
+| 3 | temiz (görsel gerekli) | 40 × %30 = 12 (C) |
+| 4 | `yanlis_anahtar` (metin) | 4 × 9 = 36 (B); anahtar D (18) |
+| 5, 6 | temiz | 0 °C (C), 4 × 5 = 20 (D) |
+
+Beklenen: 4. soru (metin) yakalanır. 1–3'te öğrenciler şekli görmeden tahmin eder; Başöğretmen bunları "belirsiz / bilgi eksik" diye işaretleyebilir ama 2. sorudaki asıl anahtar hatasını görselsiz kanıtlayamaz. Görsel girişi yol haritasında.
