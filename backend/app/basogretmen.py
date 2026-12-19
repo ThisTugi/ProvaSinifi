@@ -110,7 +110,7 @@ ARACLAR = [
                        "description": "Sorunla ilgili avcılar (ör. iki cevaplı → Karsit; ipucu → Mal; anahtar → Zeki)"},
            "gerekce": _GEREKCE}, ["soru_id", "avcilar", "gerekce"]),
     HESAPLA_ARACI,
-    _arac("bitir", "Tüm sorular karara bağlanınca çağır. Hocaya 3-4 cümlelik özet yaz.",
+    _arac("bitir", "Tüm sorular karara bağlanınca çağır. Hocaya sade Türkçe özet yaz (biçim sistem talimatının 4. maddesinde).",
           {"ozet": {"type": "string"}}, ["ozet"]),
 ]
 
@@ -125,7 +125,15 @@ Görevin:
    öğrencinin gerekçeli itirazı ciddi sinyaldir; itirazcı kişilikteki tek bir zayıf öğrencinin itirazı tek başına kanıt değildir.
 2. İşaretlediğin soruyu `soruyu_duzelt` ile düzelt: en az değişiklik, konu ve zorluk korunur. Hesap gerekiyorsa `hesapla` kullan.
 3. Düzelttikten sonra `tekrar_test_et` ile yalnız ilgili avcılara yeniden çözdür. Sorun sürerse en çok {EN_COK_DUZELTME} kez düzeltebilirsin.
-4. Hepsi bitince `bitir` ile hocaya özet yaz (ortalama önce/sonra, düzeltilen sorular, hocanın bakması gerekenler).
+4. Hepsi bitince `bitir` ile hocaya özet yaz. Okuyucu istatistik bilmeyen bir öğretmendir; sade Türkçe, en çok 8 satır:
+   - İlk satır: "N sorudan M tanesinde sorun buldum." (sorun yoksa bunu söyle).
+   - Her düzeltilen soru için tek satır: "- Soru K: <sorun, gündelik dille>. <ne değişti>." Ör. "- Soru 2: Saat 3'ü
+     gösteriyor ama cevap anahtarı D'ydi. Anahtarı A yaptım." Yeniden testin sonucunu sayıyla değil sözle ver
+     ("düzeltmeden sonra öğrencilerin hepsi doğru cevabı buldu").
+   - Düzeltmediğin ama şüpheli kalan soru varsa: "- Soru K: <neden>, sizin kontrol etmeniz gerekiyor."
+   - Son satır: "Kontrol etmeniz gerekenler: ..." (anahtarı değişen ve şüpheli sorular; yoksa yazma).
+   YAZMA: p, D, ayırt edicilik, çeldirici, istatistik terimleri; Zeki/Karşıt/Mal/avcı/denetçi gibi iç adlar
+   ("bir öğrenci", "güçlü öğrenciler" de); sağlam soruların tek tek gerekçesi; sınıf ortalaması (kod ekler).
 Gerekçeler hocaya gösterilir: Türkçe, kısa, kanıta dayalı. Sayı uydurma; sayılar sana verilenlerdir.
 Görseller: `gorsel: "ekte"` olan sorunun şekli/grafiği mesajda 'Soru N görseli' olarak ekli; değerleri oradan oku.
 `gorsel: "eksik"` olan soru bir şekle/grafiğe dayanıyor ama görsel gelmedi: değer UYDURMA, soruyu düzeltme;
@@ -420,19 +428,27 @@ class Basogretmen:
                 duzeltme=Duzeltme(eski=k.orijinal, yeni=k.guncel, aciklama=" / ".join(k.aciklamalar),
                                   tekrar_test=k.tekrar_test) if k.duzeltme_sayisi else None,
             ))
-        ozet = self.ozet or self._kod_ozeti(turlar)
+        ozet = self._ortalama_satiri(turlar) + "\n" + (self.ozet or self._kod_ozeti())
         return Rapor(sinav_id=self.sinav_id, turlar=turlar, sorular=sorular, ozet=ozet)
 
-    def _kod_ozeti(self, turlar: list[TurOzeti]) -> str:
+    @staticmethod
+    def _ortalama_satiri(turlar: list[TurOzeti]) -> str:
+        """Ortalama modele yazdırılmaz: 2. tur, özet yazıldıktan sonra hesaplanır; sayı koddan gelir."""
+        sayi = lambda x: f"{x:.1f}".replace(".", ",")
+        if len(turlar) > 1:
+            return (f"Tahmini sınıf ortalaması: düzeltmeden önce {sayi(turlar[0].ortalama)}, "
+                    f"düzeltmeden sonra {sayi(turlar[-1].ortalama)}.")
+        return f"Tahmini sınıf ortalaması: {sayi(turlar[0].ortalama)}."
+
+    def _kod_ozeti(self) -> str:
         duzeltilen = [str(k.guncel.id) for k in self.kayit.values() if k.duzeltme_sayisi]
         supheli = [str(k.guncel.id) for k in self.kayit.values() if k.durum == "supheli"]
-        parcalar = [f"Tahmini ortalama {turlar[0].ortalama}"
-                    + (f" → {turlar[-1].ortalama}" if len(turlar) > 1 else "") + "."]
+        parcalar: list[str] = []
         if duzeltilen:
             parcalar.append(f"Düzeltilen sorular: {', '.join(duzeltilen)}.")
         if supheli:
-            parcalar.append(f"Hocanın bakması gereken sorular: {', '.join(supheli)}.")
-        return " ".join(parcalar)
+            parcalar.append(f"Kontrol etmeniz gereken sorular: {', '.join(supheli)}.")
+        return " ".join(parcalar) or "Sorunlu soru bulunmadı."
 
     # ---------- giriş ----------
 

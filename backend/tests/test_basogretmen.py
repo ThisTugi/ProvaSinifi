@@ -100,7 +100,10 @@ def test_mutlu_yol_isaretle_duzelt_tekrar_test_rapor():
     assert s2_durumlar == ["bekliyor", "supheli", "duzeltiliyor", "saglam"]
     assert next(o for o in olaylar if o["tip"] == "soru_durumu" and o["durum"] == "supheli")["sebepler"] == ["iki_cevapli"]
 
-    assert rapor.ozet == "2. soru düzeltildi, sınav hazır."
+    # Ortalama satırı koddan (gerçek 1. ve 2. tur), ardından Başöğretmen'in özeti.
+    t1, t2 = (f"{t.ortalama:.1f}".replace(".", ",") for t in rapor.turlar)
+    assert rapor.ozet == (f"Tahmini sınıf ortalaması: düzeltmeden önce {t1}, düzeltmeden sonra {t2}.\n"
+                          "2. soru düzeltildi, sınav hazır.")
     assert [t.tur for t in rapor.turlar] == [1, 2]
     r2 = next(s for s in rapor.sorular if s.id == 2)
     assert r2.durum == "saglam" and r2.duzeltme.yeni.siklar["C"] == "Serçe" and r2.duzeltme.tekrar_test == "temiz"
@@ -144,7 +147,8 @@ def test_korumalar_isaretsizi_duzeltemez_hak_siniri_ve_test_zorunlu():
     assert r2.duzeltme is not None and r2.duzeltme.tekrar_test is not None
     assert r2.durum in ("saglam", "supheli")
     assert next(s for s in rapor.sorular if s.id == 1).durum == "saglam"
-    assert rapor.ozet.startswith("Tahmini ortalama")  # LLM özeti yok → kod özeti
+    assert rapor.ozet.startswith("Tahmini sınıf ortalaması:")  # LLM özeti yok → kod özeti
+    assert "Düzeltilen sorular: 2." in rapor.ozet
 
 
 def test_duzeltme_hakki_siniri():
