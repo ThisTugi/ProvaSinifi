@@ -27,6 +27,8 @@ class Ayarlar(BaseSettings):
     # Sağlayıcı response_format=json_object desteklemiyorsa false yapın.
     llm_json_modu: bool = True
     llm_timeout_sn: float = 90.0
+    # Bazı modeller temperature kabul etmez (400 verir); öyleyse false yapın.
+    llm_sicaklik: bool = True
     database_url: str = "postgresql://prova:prova@db:5432/prova"
     max_paralel_cagri: int = Field(default=4, ge=1, le=16)
     cors_origins: str = "http://localhost:5173"

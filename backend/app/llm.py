@@ -116,7 +116,7 @@ class LLMIstemcisi:
             govde["tools"] = araclar
         if json_modu and self.a.llm_json_modu:
             govde["response_format"] = {"type": "json_object"}
-        if sicaklik is not None:
+        if sicaklik is not None and self.a.llm_sicaklik:
             govde["temperature"] = sicaklik
         if en_cok_token is not None:
             govde["max_tokens"] = en_cok_token
