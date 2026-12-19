@@ -1,6 +1,8 @@
 """Bellek içi depo: sınavlar ve çalışmalar (olay günlüğü + rapor).
 
-Süreç yeniden başlarsa veriler gider; demo için yeterli. Sınırlar aşılınca en eski kayıt silinir.
+Canlı akış bellekte yürür. PostgreSQL açıksa (kalici.py) sınavlar oluşturulunca, çalışmalar bitince
+yazılır; bellekte olmayan kayıt (ör. yeniden başlatmadan sonra) veritabanından yüklenir.
+Sınırlar aşılınca bellekten en eski kayıt silinir (veritabanındaki kalır).
 SSE akışı olay günlüğünü baştan (ya da Last-Event-ID'den) oynatır, sonra yenileri bekler.
 """
 from __future__ import annotations
@@ -11,6 +13,7 @@ from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Any
 
+from . import kalici
 from .modeller import Soru
 
 EN_COK_SINAV = 200
@@ -53,6 +56,7 @@ class Calisma:
         async with self.kosul:
             self.durum = durum
             self.kosul.notify_all()
+        await kalici.calisma_yaz(self.id, self.sinav_id, self.durum, self.olaylar, self.rapor, self.mesaj)
 
 
 class Depo:
@@ -78,6 +82,35 @@ class Depo:
             if self.calismalar[eski_id].bitti_mi:
                 del self.calismalar[eski_id]
         return c
+
+    async def sinav_olustur(self, baslik: str, sorular: list[Soru]) -> Sinav:
+        s = self.sinav_ekle(baslik, sorular)
+        await kalici.sinav_yaz(s.id, s.baslik, [q.model_dump() for q in s.sorular])
+        return s
+
+    async def sinav_bul(self, sinav_id: str) -> Sinav | None:
+        s = self.sinavlar.get(sinav_id)
+        if s is not None or not kalici.acik_mi():
+            return s
+        v = await kalici.sinav_oku(sinav_id)
+        if v is None:
+            return None
+        s = Sinav(id=v["id"], baslik=v["baslik"], sorular=[Soru.model_validate(q) for q in v["sorular"]],
+                  son_calisma_id=v["son_calisma_id"])
+        self.sinavlar.setdefault(s.id, s)
+        return self.sinavlar[s.id]
+
+    async def calisma_bul(self, calisma_id: str) -> Calisma | None:
+        c = self.calismalar.get(calisma_id)
+        if c is not None or not kalici.acik_mi():
+            return c
+        v = await kalici.calisma_oku(calisma_id)
+        if v is None:
+            return None
+        c = Calisma(id=v["id"], sinav_id=v["sinav_id"], durum=v["durum"], olaylar=v["olaylar"],
+                    rapor=v["rapor"], mesaj=v["mesaj"])
+        self.calismalar.setdefault(c.id, c)
+        return self.calismalar[c.id]
 
     def suren_sayisi(self) -> int:
         return sum(1 for c in self.calismalar.values() if not c.bitti_mi)

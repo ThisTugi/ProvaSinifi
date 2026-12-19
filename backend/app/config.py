@@ -36,7 +36,8 @@ class Ayarlar(BaseSettings):
     llm_timeout_sn: float = 90.0
     # Bazı modeller temperature kabul etmez (400 verir); öyleyse false yapın.
     llm_sicaklik: bool = True
-    database_url: str = "postgresql://prova:prova@db:5432/prova"
+    # Boşsa kalıcılık kapalı (bellek içi). docker-compose bunu POSTGRES_PASSWORD'dan kurar.
+    database_url: str = ""
     max_paralel_cagri: int = Field(default=4, ge=1, le=16)
     cors_origins: str = "http://localhost:5173"
     # Aynı anda en çok kaç sınav çalışması (LLM kotası için).

@@ -4,14 +4,16 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import llm
+from . import kalici, llm
 from .api import router as api_rotalari
 from .config import ayarlar
 
 
 @asynccontextmanager
 async def omur(_app: FastAPI):
+    await kalici.baslat(ayarlar().database_url)
     yield
+    await kalici.kapat()
     if llm._istemci is not None:
         await llm._istemci.kapat()
 
@@ -39,6 +41,7 @@ def health() -> dict:
         "model_ucuz": a.llm_model_ucuz or None,
         "ucuz_ayri_saglayici": a.llm_ucuz_ayri,
         "max_paralel_cagri": a.max_paralel_cagri,
+        "veritabani": kalici.acik_mi(),
     }
 
 

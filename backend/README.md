@@ -66,7 +66,7 @@ Puan = doğru/soru × 100 (boş = yanlış, hata alan öğrenci hariç); ortalam
 
 ## Uç noktalar ve SSE (`app/api.py`, `app/depo.py`)
 
-API.md'deki tüm uç noktalar. Depo bellek içi (süreç yeniden başlarsa sınavlar gider; PostgreSQL bağlı değil). `/calistir` arka planda Başöğretmen'i başlatır; olaylar çalışmanın günlüğüne yazılır, `/akis` baştan (ya da `Last-Event-ID`'den) oynatır ve 15 sn'de bir `: canli` gönderir. LLM ayarlı değilse 503, aynı anda `ES_ZAMANLI_CALISMA` (varsayılan 2) çalışma varsa 429. Sınıftan hiç öğrenci cevap veremezse çalışma `hata` (`son: true`) ile biter, sıfırlı rapor üretilmez.
+API.md'deki tüm uç noktalar. Canlı akış bellek içi depoda; `DATABASE_URL` doluysa sınavlar ve biten çalışmalar (olaylar + rapor) PostgreSQL'e de yazılır (`app/kalici.py`, tablolar açılışta kurulur), bellekte olmayan kayıt veritabanından yüklenir. Bağlantı kurulamazsa bellek içi devam eder; `/api/health` → `veritabani`. `/calistir` arka planda Başöğretmen'i başlatır; olaylar çalışmanın günlüğüne yazılır, `/akis` baştan (ya da `Last-Event-ID`'den) oynatır ve 15 sn'de bir `: canli` gönderir. LLM ayarlı değilse 503, aynı anda `ES_ZAMANLI_CALISMA` (varsayılan 2) çalışma varsa 429. Sınıftan hiç öğrenci cevap veremezse çalışma `hata` (`son: true`) ile biter, sıfırlı rapor üretilmez.
 
 Demo sınavı `app/veri/ornek_sinav.json` (yanlış anahtarlı, iki cevaplı, ipucu veren ve temiz sorular); `.env`'de `ORNEK_SINAV_YOLU` ile değiştirilebilir.
 

@@ -61,15 +61,15 @@ class CalistirIstegi(BaseModel):
 
 # ---------- yardımcılar ----------
 
-def _sinav_al(sinav_id: str) -> Sinav:
-    s = depo.sinavlar.get(sinav_id)
+async def _sinav_al(sinav_id: str) -> Sinav:
+    s = await depo.sinav_bul(sinav_id)
     if s is None:
         raise HTTPException(404, "Sınav bulunamadı")
     return s
 
 
-def _calisma_al(calisma_id: str) -> Calisma:
-    c = depo.calismalar.get(calisma_id)
+async def _calisma_al(calisma_id: str) -> Calisma:
+    c = await depo.calisma_bul(calisma_id)
     if c is None:
         raise HTTPException(404, "Çalışma bulunamadı")
     return c
@@ -149,22 +149,22 @@ def ornek_sinav() -> dict:
 
 
 @router.post("/sinav")
-def sinav_olustur(istek: SinavIstegi) -> dict:
-    s = depo.sinav_ekle(istek.baslik, istek.sorular)
+async def sinav_olustur(istek: SinavIstegi) -> dict:
+    s = await depo.sinav_olustur(istek.baslik, istek.sorular)
     return {"sinav_id": s.id}
 
 
 @router.get("/sinav/{sinav_id}")
-def sinav_getir(sinav_id: str) -> dict:
-    s = _sinav_al(sinav_id)
-    son = depo.calismalar.get(s.son_calisma_id) if s.son_calisma_id else None
+async def sinav_getir(sinav_id: str) -> dict:
+    s = await _sinav_al(sinav_id)
+    son = await depo.calisma_bul(s.son_calisma_id) if s.son_calisma_id else None
     return {"sinav_id": s.id, "baslik": s.baslik, "sorular": [q.model_dump() for q in s.sorular],
             "son_calisma_id": s.son_calisma_id, "son_rapor": son.rapor if son else None}
 
 
 @router.post("/sinav/{sinav_id}/calistir")
 async def calistir(sinav_id: str, istek: CalistirIstegi | None = None) -> dict:
-    s = _sinav_al(sinav_id)
+    s = await _sinav_al(sinav_id)
     istek = istek or CalistirIstegi()
     if not llm_modulu.istemci().a.llm_ayarli:
         raise HTTPException(503, "LLM ayarlı değil (LLM_API_KEY / LLM_MODEL_GUCLU).")
@@ -178,7 +178,7 @@ async def calistir(sinav_id: str, istek: CalistirIstegi | None = None) -> dict:
 @router.get("/calisma/{calisma_id}/akis")
 async def akis(calisma_id: str, request: Request,
                last_event_id: str | None = Header(default=None)) -> StreamingResponse:
-    c = _calisma_al(calisma_id)
+    c = await _calisma_al(calisma_id)
     try:
         baslangic = int(last_event_id) + 1 if last_event_id is not None else 0
     except ValueError:
@@ -190,8 +190,8 @@ async def akis(calisma_id: str, request: Request,
 
 
 @router.get("/calisma/{calisma_id}/rapor")
-def rapor(calisma_id: str):
-    c = _calisma_al(calisma_id)
+async def rapor(calisma_id: str):
+    c = await _calisma_al(calisma_id)
     if c.durum == "calisiyor":
         return JSONResponse({"durum": "calisiyor"}, status_code=202)
     if c.durum == "hata":
@@ -217,7 +217,7 @@ async def kayit_oynat(ad: str, hiz: float = 1.0) -> dict:
         kayit = None
     if kayit is None:
         raise HTTPException(404, "Kayıt bulunamadı")
-    s = depo.sinav_ekle(kayit.get("baslik", ""), kayit["sorular"])
+    s = await depo.sinav_olustur(kayit.get("baslik", ""), kayit["sorular"])
     c = depo.calisma_ekle(s)
     c.gorev = asyncio.create_task(kayitlar.oynat(c, kayit, s.id, hiz))
     return {"sinav_id": s.id, "calisma_id": c.id, "tekrar_oynatma": True}
