@@ -65,3 +65,7 @@ Beklenen: 4. soru (metin) yakalanır. 1–3'te öğrenciler şekli görmeden tah
 | `ortaokul_gorselli.pdf` (1–4 görselli) | 2 `yanlis_anahtar` (görsel gerekli) · 7 `yanlis_anahtar` · 9 `iki_cevapli` | Dik kenarlar 5 ve 12 → 13 (B), anahtar C · 0,25 = 1/4 (A), anahtar B · Limon suyu (A) da sirke (B) de asidik |
 
 Diğer sorular temiz. Görselli denemelerde 2. sorunun hatası yalnız şekle bakınca anlaşılır; sistemin görseli gerçekten okuduğunu bu soru gösterir.
+
+## Hatasız kontrol sınavı: `temiz_deneme.pdf`
+
+10 soru (1–2 görselli: daire alanı, daire grafiği), **hiç hata yok**. Sistemin hatasız sınavda yanlış alarm vermediğini gösterir. Gerçek Claude ile (8 öğrenci, 51 sn): 10/10 sağlam, düzeltme yok, öğrenci itirazı yok, ortalama 95,0 (tek tur). Başöğretmen: "10 sorudan 0 tanesinde sorun buldum… Bu sorular hatalı değil, yalnızca kolay." Kayıt `temiz` (`POST /api/kayitlar/temiz/oynat`).

@@ -194,6 +194,19 @@ SINAVLAR = {
         ("Aşağıdakilerden hangisi asidik bir maddedir?", ["Limon suyu", "Sirke", "Sabun", "Çamaşır suyu"], "A", None),
         ("2x + 3 < 11 eşitsizliğini sağlayan en büyük tam sayı kaçtır?", ["3", "4", "5", "2"], "A", None),
     ]),
+    # Kontrol sınavı: hiçbir hata yok. Beklenen: 10/10 sağlam, düzeltme yok, ortalama değişmez.
+    "temiz_deneme": ("Temiz Deneme (hatasız kontrol)", "Ortaokul düzeyi · Bilerek hata konmamış kontrol sınavı", [
+        ("Şekildeki dairenin alanı kaç santimetrekaredir? (π yerine 3 alınız)", ["30", "45", "75", "150"], "C", "daire.png"),
+        ("Daire grafiğinde bir okuldaki 200 öğrencinin en sevdiği ders gösterilmiştir. Matematik dersini seçen öğrenci sayısı kaçtır?", ["50", "60", "70", "80"], "C", "ders.png"),
+        ("15 × 4 işleminin sonucu kaçtır?", ["45", "50", "55", "60"], "D", None),
+        ("3x + 4 = 19 denkleminin çözümü kaçtır?", ["3", "4", "5", "6"], "C", None),
+        ("Bir üçgenin iç açılarının toplamı kaç derecedir?", ["90", "180", "270", "360"], "B", None),
+        ("Suyun kimyasal formülü hangisidir?", ["CO₂", "H₂O", "O₂", "NaCl"], "B", None),
+        ("Güneş sistemindeki en büyük gezegen hangisidir?", ["Mars", "Venüs", "Jüpiter", "Merkür"], "C", None),
+        ("\"Hızlı\" kelimesinin zıt anlamlısı hangisidir?", ["Yavaş", "Çabuk", "Seri", "Süratli"], "A", None),
+        ("Türkiye Cumhuriyeti hangi yıl ilan edilmiştir?", ["1919", "1920", "1922", "1923"], "D", None),
+        ("Bir kilogram kaç gramdır?", ["10", "100", "1000", "10000"], "C", None),
+    ]),
 }
 
 CSS = """@page { size: A4; margin: 18mm 20mm; }
