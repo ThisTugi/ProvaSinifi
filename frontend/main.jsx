@@ -82,7 +82,7 @@ function App(){
       <strong><GraduationCap size={32}/> Prova Sınıfı</strong>
       {step>0&&<small>{['','01 · Sorular','01 · Sorular','02 · Mevcut','03 · Sınıf'][step]}</small>}
     </div></header>
-    <main className={step===1?'pick':''}>
+    <main className={(step===1||step===3)?'pick':''}>
       {step>0&&!running&&<button className="back" disabled={busy} onClick={()=>{history.replaceState(null,"",location.pathname);start(null);log([]);show(null);go(step-1)}}><ArrowLeft/> Geri</button>}
       {step===1&&<>
         <div className="pickBoard"><h1>Soruları nasıl ekleyelim?</h1>
@@ -104,7 +104,7 @@ function App(){
         if(exam.sorular.some(q=>!q.metin.trim()||q.metin.length>2000||Object.values(q.siklar).some(v=>v.length>500)))return error('Soru metinlerini ve şık uzunluklarını kontrol et.')
         set({...exam,sorular:exam.sorular.map((q,i)=>({...q,id:i+1}))});go(3)
       }}/>}
-      {step===3&&<section className="paper counter">
+      {step===3&&<section className="pickBoard counter">
         <small>{exam.baslik} · {exam.sorular.length} soru</small>
         <h1>Sınıf kaç kişi olsun?</h1>
         <div className="row"><button aria-label="Azalt" disabled={count===4} onClick={()=>size(count-1)}><Minus/></button><strong>{count}</strong><button aria-label="Artır" disabled={count===20} onClick={()=>size(count+1)}><Plus/></button></div>
@@ -126,8 +126,3 @@ function App(){
   </>
 }
 createRoot(document.getElementById('root')).render(<App/>)
-
-
-
-
-

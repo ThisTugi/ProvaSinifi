@@ -37,3 +37,6 @@
 @media(max-width:640px){.seat{width:33.333%}.seat span{font-size:12px}.chalk{font-size:14px;width:70%}.chalk div{font-size:12px}.clock{width:29px;height:29px;border-width:3px}.shelf{height:37px}.shelf:after{margin-top:10px}.wall{padding-inline:1px}.side{display:block}.teacher{width:78px}.seats{row-gap:14px}}
 @media(max-width:355px){.seat{width:50%}}
 @media(prefers-reduced-motion:reduce){.active .head{animation:none}}
+.chalk .talkers{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 8px;font:italic bold 15px Georgia}
+.talkers .current{color:#ffdf78;text-decoration:underline}
+@media(max-width:640px){.classroom .chalk>span{max-width:38%}.chalk .talkers{font-size:12px;gap:2px 5px}.classroom .chalk div{padding-left:4%}}

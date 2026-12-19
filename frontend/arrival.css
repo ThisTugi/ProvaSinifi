@@ -3,8 +3,8 @@
 .morning .wall{padding:clamp(16px,3vh,35px) 0;background:repeating-linear-gradient(90deg,#9fc1ab 0 34px,#91b39f 34px 36px)}
 .morning .chalk{flex-direction:column;gap:12px;width:65%;padding:clamp(16px,3vh,32px) 0;border:9px ridge #d49557;box-shadow:inset 0 0 30px #0b352e,0 8px #4d372f4d}
 .morning h1{margin:0 0 7px;font:bold clamp(22px,5vw,72px)/1.15 monospace;letter-spacing:.04em;color:#fffce4;text-shadow:3px 3px #112e2b;animation:write 1.65s steps(12) .45s backwards}
-.create,.example{font:bold clamp(15px,1.7vw,23px) monospace;letter-spacing:-.03em}
-.create{padding:10px 24px;color:#412534;background:#ffcf56;border:3px solid #3c2429;box-shadow:inset 0 4px #fff19a,0 5px #ac5a31,0 8px #3c2429}
+.create,.example{font:bold clamp(17px,2vw,27px) monospace;letter-spacing:-.03em}
+.create{padding:14px 34px;color:#412534;background:#ffcf56;border:3px solid #3c2429;box-shadow:inset 0 4px #fff19a,0 5px #ac5a31,0 8px #3c2429}
 .create:before{content:'▶';animation:blink 1.3s steps(2) infinite}
 .create:hover{background:#ffdf85}
 .example{color:#f9f5cc;font-size:clamp(13px,1.4vw,18px);padding:8px}
@@ -44,7 +44,7 @@
   .morning .chalk{width:72%;border-width:5px}
   .morning .shelf{height:72px;width:10%}
   .morning .vacant:nth-child(n+7){display:none}
-  .morning .create{padding:10px}
+  .morning .create{padding:12px clamp(6px,3vw,18px)}
   .whisper{font-size:11px;max-width:120%}
 }
 @media(max-height:520px){.morning .room{width:95%}.morning{align-items:start}}

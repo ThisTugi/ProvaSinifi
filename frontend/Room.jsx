@@ -41,6 +41,8 @@ export default function Room({count,exam,events,running,started}){
     return ()=>clearTimeout(timer)
   },[last,running])
   const active=students.find(s=>s.ad===speaker?.ogrenci)
+  const speakingIndex=active?.i??chat?.i
+  const talkers=[...new Set([speakingIndex,0,2,3])].filter(i=>students[i]).slice(0,3)
   const person=students[selected]
   const decisions=events.filter(e=>e.tip==='karar'||e.tip==='duzeltildi')
   const cols=count<=4?4:count<=6?3:count<=8?4:5
@@ -48,7 +50,7 @@ export default function Room({count,exam,events,running,started}){
     <div className="room">
       <div className="wall">
         <span className="clock" aria-hidden="true"/>
-        <div className="chalk"><span>Sessiz lütfen!</span><div>Konuşanlar<small>{active?names[active.i]:chat?names[chat.i]:'—'}</small></div></div>
+        <div className="chalk"><span>Sessiz lütfen!</span><div>Konuşanlar<small className="talkers">{talkers.map(i=><span key={i} className={i===speakingIndex?"current":""}>{names[i]}</span>)}</small></div></div>
         <span className="shelf" aria-hidden="true"/>
       </div>
       <Sunlight/>
