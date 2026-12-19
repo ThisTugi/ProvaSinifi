@@ -5,7 +5,7 @@ API anahtarı yalnız .env / ortamda durur; koda ya da loglara yazılmaz.
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_KOKU = Path(__file__).resolve().parents[2]
@@ -22,9 +22,19 @@ class Ayarlar(BaseSettings):
     llm_api_key: SecretStr = Field(default=SecretStr(""))
     llm_model_guclu: str = ""
     llm_model_ucuz: str = ""
+    # OpenAI uyumlu uç nokta (…/v1). Sağlayıcı değişirse yalnız bu değişir.
+    llm_base_url: str = "https://api.openai.com/v1"
+    # Sağlayıcı response_format=json_object desteklemiyorsa false yapın.
+    llm_json_modu: bool = True
+    llm_timeout_sn: float = 90.0
     database_url: str = "postgresql://prova:prova@db:5432/prova"
     max_paralel_cagri: int = Field(default=4, ge=1, le=16)
     cors_origins: str = "http://localhost:5173"
+
+    @field_validator("llm_base_url", mode="before")
+    @classmethod
+    def _bos_url(cls, v: object) -> object:
+        return v if v else "https://api.openai.com/v1"
 
     @property
     def llm_ayarli(self) -> bool:

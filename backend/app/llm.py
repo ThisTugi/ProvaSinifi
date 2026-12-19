@@ -1,0 +1,189 @@
+"""LLM istemcisi: OpenAI uyumlu Chat Completions (POST {LLM_BASE_URL}/chat/completions).
+
+- Aynı anda en çok MAX_PARALEL_CAGRI çağrı (süreç genelinde tek semaphore).
+- 429 ve 5xx/ağ hatalarında bekle-tekrar dene (Retry-After varsa ona uyar, yoksa üstel bekleme).
+- json_cagir: cevabı JSON olarak ayrıştırır, pydantic modeliyle doğrular; bozuksa
+  hatayı modele söyleyip bir kez yeniden dener.
+- sohbet: ham mesaj + isteğe bağlı araç (tool) tanımları; Başöğretmen döngüsü bunu kullanır.
+
+Anahtar yalnız Authorization başlığına girer; loglara ve hata mesajlarına yazılmaz.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import random
+import re
+from typing import Any, Literal, TypeVar
+
+import httpx
+from pydantic import BaseModel, ValidationError
+
+from .config import Ayarlar, ayarlar
+
+log = logging.getLogger("prova.llm")
+
+T = TypeVar("T", bound=BaseModel)
+ModelSinifi = Literal["guclu", "ucuz"]
+
+TEKRAR_DURUM_KODLARI = {429, 500, 502, 503, 504}
+
+
+class LLMHatasi(Exception):
+    """Tekrar denemelerden sonra da başarısız olan çağrı."""
+
+
+class JSONHatasi(LLMHatasi):
+    """Model iki denemede de geçerli JSON / şemaya uyan çıktı vermedi."""
+
+
+def _json_ayikla(metin: str) -> Any:
+    """Cevaptan JSON çıkarır: düz JSON, ```json blokları ya da ilk {...} / [...] parçası."""
+    metin = metin.strip()
+    try:
+        return json.loads(metin)
+    except json.JSONDecodeError:
+        pass
+    blok = re.search(r"```(?:json)?\s*(.*?)```", metin, re.DOTALL)
+    if blok:
+        try:
+            return json.loads(blok.group(1).strip())
+        except json.JSONDecodeError:
+            pass
+    for ac, kapa in (("{", "}"), ("[", "]")):
+        bas, son = metin.find(ac), metin.rfind(kapa)
+        if bas != -1 and son > bas:
+            try:
+                return json.loads(metin[bas : son + 1])
+            except json.JSONDecodeError:
+                continue
+    raise ValueError("Cevapta ayrıştırılabilir JSON yok.")
+
+
+class LLMIstemcisi:
+    def __init__(
+        self,
+        a: Ayarlar | None = None,
+        transport: httpx.AsyncBaseTransport | None = None,
+        en_cok_deneme: int = 5,
+        taban_bekleme: float = 1.0,
+        tavan_bekleme: float = 20.0,
+    ) -> None:
+        self.a = a or ayarlar()
+        self._sinir = asyncio.Semaphore(self.a.max_paralel_cagri)
+        self._en_cok_deneme = en_cok_deneme
+        self._taban = taban_bekleme
+        self._tavan = tavan_bekleme
+        self._http = httpx.AsyncClient(
+            base_url=self.a.llm_base_url.rstrip("/"),
+            timeout=httpx.Timeout(self.a.llm_timeout_sn, connect=10.0),
+            transport=transport,
+        )
+
+    async def kapat(self) -> None:
+        await self._http.aclose()
+
+    def model_adi(self, sinif: ModelSinifi) -> str:
+        if sinif == "ucuz":
+            return self.a.llm_model_ucuz or self.a.llm_model_guclu
+        return self.a.llm_model_guclu
+
+    def _bekleme(self, deneme: int, yanit: httpx.Response | None) -> float:
+        if yanit is not None:
+            ra = yanit.headers.get("retry-after")
+            if ra:
+                try:
+                    return min(float(ra), self._tavan)
+                except ValueError:
+                    pass
+        return min(self._taban * (2**deneme), self._tavan) * (0.5 + random.random() / 2)
+
+    async def sohbet(
+        self,
+        mesajlar: list[dict[str, Any]],
+        sinif: ModelSinifi = "guclu",
+        araclar: list[dict[str, Any]] | None = None,
+        json_modu: bool = False,
+        sicaklik: float | None = None,
+        en_cok_token: int | None = None,
+    ) -> dict[str, Any]:
+        """Tek bir chat completion çağrısı; ilk `choices[0].message` sözlüğünü döner."""
+        if not self.a.llm_ayarli:
+            raise LLMHatasi("LLM ayarlı değil: .env içinde LLM_API_KEY ve LLM_MODEL_GUCLU gerekli.")
+        govde: dict[str, Any] = {"model": self.model_adi(sinif), "messages": mesajlar}
+        if araclar:
+            govde["tools"] = araclar
+        if json_modu and self.a.llm_json_modu:
+            govde["response_format"] = {"type": "json_object"}
+        if sicaklik is not None:
+            govde["temperature"] = sicaklik
+        if en_cok_token is not None:
+            govde["max_tokens"] = en_cok_token
+        basliklar = {"Authorization": f"Bearer {self.a.llm_api_key.get_secret_value()}"}
+
+        son_hata = ""
+        for deneme in range(self._en_cok_deneme):
+            yanit: httpx.Response | None = None
+            async with self._sinir:
+                try:
+                    yanit = await self._http.post("/chat/completions", json=govde, headers=basliklar)
+                except httpx.TransportError as e:
+                    son_hata = f"ağ hatası: {type(e).__name__}"
+            if yanit is not None:
+                if yanit.status_code == 200:
+                    veri = yanit.json()
+                    try:
+                        return veri["choices"][0]["message"]
+                    except (KeyError, IndexError, TypeError) as e:
+                        raise LLMHatasi("Beklenmeyen cevap biçimi.") from e
+                son_hata = f"HTTP {yanit.status_code}"
+                if yanit.status_code not in TEKRAR_DURUM_KODLARI:
+                    # 400/401/403/404: tekrar denemenin anlamı yok. Gövdeyi kısaltıp ver (anahtar içermez).
+                    raise LLMHatasi(f"{son_hata}: {yanit.text[:300]}")
+            if deneme < self._en_cok_deneme - 1:
+                bekle = self._bekleme(deneme, yanit)
+                log.warning("LLM çağrısı başarısız (%s), %.1f sn sonra tekrar (%d/%d)",
+                            son_hata, bekle, deneme + 1, self._en_cok_deneme)
+                await asyncio.sleep(bekle)
+        raise LLMHatasi(f"{self._en_cok_deneme} denemeden sonra başarısız: {son_hata}")
+
+    async def json_cagir(
+        self,
+        sistem: str,
+        kullanici: str,
+        sema: type[T],
+        sinif: ModelSinifi = "guclu",
+        sicaklik: float | None = None,
+    ) -> T:
+        """JSON cevap ister, `sema` ile doğrular; geçersizse hatayı söyleyip bir kez yeniden dener."""
+        sema_metni = json.dumps(sema.model_json_schema(), ensure_ascii=False)
+        mesajlar: list[dict[str, Any]] = [
+            {"role": "system", "content": f"{sistem}\n\nYalnız şu JSON şemasına uyan tek bir JSON nesnesi döndür, başka metin yazma:\n{sema_metni}"},
+            {"role": "user", "content": kullanici},
+        ]
+        son_hata = ""
+        for deneme in range(2):
+            mesaj = await self.sohbet(mesajlar, sinif=sinif, json_modu=True, sicaklik=sicaklik)
+            icerik = mesaj.get("content") or ""
+            try:
+                return sema.model_validate(_json_ayikla(icerik))
+            except (ValueError, ValidationError) as e:
+                son_hata = str(e)[:500]
+                log.warning("Geçersiz JSON (deneme %d): %s", deneme + 1, son_hata)
+                mesajlar += [
+                    {"role": "assistant", "content": icerik},
+                    {"role": "user", "content": f"Cevabın geçersizdi: {son_hata}\nŞemaya uyan geçerli JSON'u yeniden döndür."},
+                ]
+        raise JSONHatasi(f"İki denemede de geçerli JSON gelmedi: {son_hata}")
+
+
+_istemci: LLMIstemcisi | None = None
+
+
+def istemci() -> LLMIstemcisi:
+    """Süreç genelinde tek istemci (paralel sınır herkes için ortak olsun diye)."""
+    global _istemci
+    if _istemci is None:
+        _istemci = LLMIstemcisi()
+    return _istemci

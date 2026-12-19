@@ -1,10 +1,21 @@
 """Prova Sınıfı backend'i. Uç noktalar API.md'deki sözleşmeye uyar; hepsi /api altında."""
+from contextlib import asynccontextmanager
+
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from . import llm
 from .config import ayarlar
 
-app = FastAPI(title="Prova Sınıfı", version="0.1.0")
+
+@asynccontextmanager
+async def omur(_app: FastAPI):
+    yield
+    if llm._istemci is not None:
+        await llm._istemci.kapat()
+
+
+app = FastAPI(title="Prova Sınıfı", version="0.1.0", lifespan=omur)
 
 app.add_middleware(
     CORSMiddleware,
