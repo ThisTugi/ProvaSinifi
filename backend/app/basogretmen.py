@@ -24,7 +24,7 @@ from .ajanlar.sinif import VARSAYILAN_MEVCUT, ogrenci_listesi, sinifi_calistir
 from .hesapla import HESAPLA_ARACI, HesapHatasi, hesapla
 from .istatistik import SinavIstatistigi, sinav_istatistigi, soru_istatistigi
 from .llm import LLMHatasi, LLMIstemcisi
-from .modeller import AvciSonucu, Bulgu, OgrenciSonucu, Soru
+from .modeller import AvciSonucu, Bulgu, OgrenciSonucu, Soru, icerik
 
 EN_COK_DUZELTME = 2
 EN_COK_LLM_TURU = 16
@@ -126,7 +126,10 @@ Görevin:
 2. İşaretlediğin soruyu `soruyu_duzelt` ile düzelt: en az değişiklik, konu ve zorluk korunur. Hesap gerekiyorsa `hesapla` kullan.
 3. Düzelttikten sonra `tekrar_test_et` ile yalnız ilgili avcılara yeniden çözdür. Sorun sürerse en çok {EN_COK_DUZELTME} kez düzeltebilirsin.
 4. Hepsi bitince `bitir` ile hocaya özet yaz (ortalama önce/sonra, düzeltilen sorular, hocanın bakması gerekenler).
-Gerekçeler hocaya gösterilir: Türkçe, kısa, kanıta dayalı. Sayı uydurma; sayılar sana verilenlerdir."""
+Gerekçeler hocaya gösterilir: Türkçe, kısa, kanıta dayalı. Sayı uydurma; sayılar sana verilenlerdir.
+Görseller: `gorsel: "ekte"` olan sorunun şekli/grafiği mesajda 'Soru N görseli' olarak ekli; değerleri oradan oku.
+`gorsel: "eksik"` olan soru bir şekle/grafiğe dayanıyor ama görsel gelmedi: değer UYDURMA, soruyu düzeltme;
+`isaretle` ile `belirsiz` sebebiyle işaretle ve gerekçeye "görsel eksik, hoca şekli kontrol etmeli" yaz."""
 
 
 class Basogretmen:
@@ -199,6 +202,7 @@ class Basogretmen:
             si = self.ist1.sorular[k.orijinal.id]
             sorular.append({
                 "id": k.orijinal.id, "metin": k.orijinal.metin, "siklar": k.orijinal.siklar, "anahtar": k.orijinal.anahtar,
+                "gorsel": "ekte" if k.orijinal.gorsel else ("eksik" if k.orijinal.gorsel_eksik else None),
                 "avcilar": [{"kim": a.kim, "cevap": a.cevap, "gerekce": kisalt(a.gerekce, 200),
                              "bulgular": [f"{b.sebep}: {b.aciklama}" for b in a.bulgular]} for a in k.avci_sonuclari],
                 "istatistik": {"p": si.zorluk_p, "D": si.ayirt_edicilik_d, "sik_dagilimi": si.sik_dagilimi,
@@ -252,6 +256,9 @@ class Basogretmen:
             return {"hata": "Önceki düzeltme henüz test edilmedi; önce tekrar_test_et."}
         if k.duzeltme_sayisi >= EN_COK_DUZELTME:
             return {"hata": f"Bu soru için {EN_COK_DUZELTME} düzeltme hakkı doldu; sağlam say ya da şüpheli bırak."}
+        if k.guncel.gorsel_eksik:
+            return {"hata": "Bu soru bir şekle/grafiğe dayanıyor ama görsel gelmedi; değer uydurarak düzeltilemez. "
+                            "Şüpheli bırak, gerekçede hocadan şekli kontrol etmesini iste."}
         veri = k.guncel.model_dump()
         for alan in ("metin", "siklar", "anahtar"):
             if a.get(alan):
@@ -337,7 +344,8 @@ class Basogretmen:
 
     async def _dongu(self) -> None:
         mesajlar: list[dict] = [{"role": "system", "content": SISTEM},
-                                {"role": "user", "content": self._durum_ozeti()}]
+                                {"role": "user", "content": icerik(self._durum_ozeti(),
+                                                                   [k.orijinal for k in self.kayit.values()])}]
         durtme = 0
         for _ in range(EN_COK_LLM_TURU):
             m = await self.llm.sohbet(mesajlar, sinif="guclu", araclar=ARACLAR, sicaklik=0.2)

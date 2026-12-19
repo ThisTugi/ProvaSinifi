@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, ValidationError
 from ..hesapla import HESAPLA_ARACI, HesapHatasi, hesapla
 from ..llm import LLMHatasi, LLMIstemcisi, _json_ayikla
 from ..modeller import AvciSonucu, Bulgu, Soru
+from ..modeller import icerik as mesaj_icerigi
 from .ortak import Yayinci, gecerli_sik, kisalt, yayinla
 
 AD = "Zeki"
@@ -38,7 +39,7 @@ def _arac_calistir(arguman_metni: str) -> str:
 async def zeki(soru: Soru, llm: LLMIstemcisi, yayinci: Yayinci = None) -> AvciSonucu:
     mesajlar: list[dict] = [
         {"role": "system", "content": SISTEM},
-        {"role": "user", "content": soru.ogrenci_metni()},
+        {"role": "user", "content": mesaj_icerigi(soru.ogrenci_metni(), [soru])},
     ]
     hesaplar: list[dict] = []
     duzeltme_istendi = False

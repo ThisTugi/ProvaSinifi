@@ -203,7 +203,7 @@ class LLMIstemcisi:
     async def json_cagir(
         self,
         sistem: str,
-        kullanici: str,
+        kullanici: str | list[dict[str, Any]],
         sema: type[T],
         sinif: ModelSinifi = "guclu",
         sicaklik: float | None = None,

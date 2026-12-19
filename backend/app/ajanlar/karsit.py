@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from ..llm import LLMIstemcisi
-from ..modeller import AvciSonucu, Bulgu, Soru
+from ..modeller import AvciSonucu, Bulgu, Soru, icerik
 from .ortak import Yayinci, gecerli_sik, kisalt, yayinla
 
 AD = "Karsit"
@@ -35,7 +35,7 @@ class KarsitCevap(BaseModel):
 
 
 async def karsit(soru: Soru, llm: LLMIstemcisi, yayinci: Yayinci = None) -> AvciSonucu:
-    kullanici = f"{soru.ogrenci_metni()}\n\nHocanın anahtarı: {soru.anahtar}"
+    kullanici = icerik(f"{soru.ogrenci_metni()}\n\nHocanın anahtarı: {soru.anahtar}", [soru])
     c = await llm.json_cagir(SISTEM, kullanici, KarsitCevap, sinif="guclu", sicaklik=0.3)
 
     bulgular: list[Bulgu] = []

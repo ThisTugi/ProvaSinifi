@@ -11,6 +11,8 @@ Backend ile frontend arasındaki tek doğru kaynak. Değiştiren kişi diğerler
 
 Soru kuralları: `id` sınav içinde tekil tam sayı; `metin` 1–2000 karakter; 2–6 şık, harfler tek büyük harf (`A`…`F`), şık metni 1–500 karakter; `anahtar` şıklardan biri. Sınavda 1–30 soru, `baslik` en çok 200 karakter.
 
+İsteğe bağlı `gorsel` (2026-12-19, yalnız ekleme): sorunun şekli/grafiği, `data:image/jpeg|png|webp;base64,…`, en çok 350.000 karakter (~250 KB). Tüm istek gövdesi 1 MB'ı geçemez (Nginx), bu yüzden frontend görseli en çok ~800 px genişliğe küçültüp JPEG (kalite ~0,8) gönderir. Görsel tüm agent'lara (Zeki, Karşıt, Mal, Sınıf, Başöğretmen) gider; `basladi.sorular`, `duzeltildi.eski/yeni` ve raporda da aynen döner. Metni "şekil/grafik/tablo…" diyen ama görseli olmayan soruyu Başöğretmen düzeltmez, "görsel eksik" diye şüpheli bırakır (veri uydurmaz). Görselli kayıt: `POST /api/kayitlar/gorselli/oynat`.
+
 Hata cevapları: `{ "detail": "…" }` (FastAPI). 404 bulunamadı, 422 geçersiz gövde, 429 aynı anda çok fazla çalışma, 503 LLM ayarlı değil.
 
 ## Uç noktalar

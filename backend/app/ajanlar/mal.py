@@ -13,7 +13,7 @@ import statistics
 from pydantic import BaseModel
 
 from ..llm import LLMHatasi, LLMIstemcisi
-from ..modeller import AvciSonucu, Bulgu, Soru
+from ..modeller import AvciSonucu, Bulgu, Soru, icerik
 from .ortak import Yayinci, gecerli_sik, kisalt, yayinla
 
 AD = "Mal"
@@ -92,7 +92,7 @@ async def mal(soru: Soru, llm: LLMIstemcisi, yayinci: Yayinci = None) -> AvciSon
     else:
         ozet = "\n".join(f"{k}: puan {v['puan']}, ipuçları: {', '.join(v['nedenler']) or 'yok'}" for k, v in ip.items())
         try:
-            c = await llm.json_cagir(SISTEM, f"{soru.ogrenci_metni()}\n\nKodun bulduğu ipuçları:\n{ozet}",
+            c = await llm.json_cagir(SISTEM, icerik(f"{soru.ogrenci_metni()}\n\nKodun bulduğu ipuçları:\n{ozet}", [soru]),
                                      MalCevap, sinif="ucuz", sicaklik=0.3)
             cevap, gerekce, yontem = gecerli_sik(c.cevap, soru.siklar), c.gerekce, "llm"
         except LLMHatasi:

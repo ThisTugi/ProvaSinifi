@@ -13,7 +13,7 @@ import asyncio
 from pydantic import BaseModel
 
 from ..llm import LLMHatasi, LLMIstemcisi
-from ..modeller import OgrenciSonucu, Seviye, Soru
+from ..modeller import OgrenciSonucu, Seviye, Soru, icerik
 from .ortak import Yayinci, gecerli_sik, kisalt, yayinla
 
 EN_AZ_MEVCUT, EN_COK_MEVCUT, VARSAYILAN_MEVCUT = 4, 20, 10
@@ -126,7 +126,7 @@ async def ogrenci_coz(ad: str, seviye: Seviye, sira: int, sorular: list[Soru],
               f"{ZAYIF_ITIRAZ if seviye == 'zayif' and p['kisilik'] != 'itirazci' else ''}")
     metin = "\n\n".join(s.ogrenci_metni() for s in sorular)
     try:
-        c = await llm.json_cagir(sistem, metin, SinavCevabi, sinif="ucuz", sicaklik=0.9)
+        c = await llm.json_cagir(sistem, icerik(metin, sorular), SinavCevabi, sinif="ucuz", sicaklik=0.9)
     except LLMHatasi as e:
         await yayinla(yayinci, {"tip": "hata", "mesaj": f"{ad} cevap veremedi: {str(e)[:160]}", "son": False})
         return OgrenciSonucu(ad=ad, seviye=seviye, cevaplar={s.id: None for s in sorular}, hata=str(e)[:200])
