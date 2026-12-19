@@ -7,11 +7,9 @@ export default function Distribution({count,mix,change,busy}){
   const values=mix??defaults(count)
   return <section className="mix">
     <h2>Seviye dağılımı</h2>
-    <div className="distribution">{Object.keys(levels).map(key=>
-      <i key={key} style={{width:values[key]/count*100+'%'}}/>)}</div>
     {Object.entries(levels).map(([key,label])=>
       <div className="group" key={key}>
-        <i/>{label}
+        <div className="levelLabel">{label}<div className="scale" aria-hidden="true"><i style={{width:values[key]*5+'%'}}/></div></div>
         <div className="adjust">
           <button aria-label={label+' azalt'} disabled={busy||count<=4||!values[key]} onClick={()=>change(adjust(values,key,-1))}><Minus/></button>
           <output>{values[key]}</output>
@@ -19,7 +17,7 @@ export default function Distribution({count,mix,change,busy}){
         </div>
       </div>)}
     <p aria-live="polite">Toplam {count} öğrenci · 4–20 kişi</p>
-    <p>Seçtiğiniz dağılım ilk tur tahmininde kullanılır. Sunucu kendi dağılımıyla çalışır.</p>
+    <p>Sunucu seviyeleri otomatik atar. Dağılımı değiştirirseniz sonuçlarda seçiminize göre ağırlıklı bir tahmin de görürsünüz.</p>
     <button className="resetMix" disabled={busy||!mix} onClick={()=>change(null)}>Varsayılana dön</button>
   </section>
 }

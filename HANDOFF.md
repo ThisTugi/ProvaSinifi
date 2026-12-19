@@ -106,3 +106,5 @@ _Her anlamlı adımdan sonra güncelle: tarih-saat · kim · ne bitti · ne yar�
 - 2026-12-19 15:14 · Kişi 2 · Modern akademik dalında hazırlıktan Sonuçları getir ile doğrudan analize geçiliyor. Ortalama, aralık, geçme oranı, dağılım ve soru kartları ekip kaydıyla test edildi. Yerel /api/health 500, canlı test bekliyor.
 - 2026-12-19 15:19 · Kişi 2 · Akademik dalda seviye ağırlıkları ve ilk tur tahmini eklendi. Vite PROVA_API_TARGET ile ayarlanıyor. Yerel kayıtla proxy ve SSE testi geçti. Ekip adresi bu ağda 5.5.5.5, HTTPS zaman aşımı. Mobil veriyle canlı bağlantı doğrulanmalı.
 - 2026-12-19 15:21 · Kişi 2 · Seviye düğmeleri yalnız seçilen grubu ve toplam mevcudu değiştiriyor. Raporda ilk analiz mevcudu korunuyor. Mobil ve masaüstü testleri geçti.
+- 2026-12-19 15:24 · Kişi 2 · Seviye grafikleri bağımsız. Açık sekmede Orta 5→6, toplam 10→11, İleri ve Temel sabit doğrulandı.
+- 2026-12-19 16:39 · Kişi 2 · Hakkında ve iletişim güncellendi. Sonuçlarda yalnız ilk yanıtlar hesaplanıyor. Sunucunun tekrar testi değişmedi. Kayıtlı sınav mobil ve masaüstünde 65/100 verdi.

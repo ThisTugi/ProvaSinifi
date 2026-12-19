@@ -15,11 +15,14 @@ test('İlk tur sunucudaki seviyeyi kullanır, eksik öğrenciyi ve tekrar testi 
   const events=[
     {tip:'basladi',sorular,ogrenciler:[{ad:'X',rol:'sinif',seviye:'orta'},{ad:'Y',rol:'sinif',seviye:'guclu'}]},
     answer('X',1,'A'),answer('X',2,null),answer('Y',1,'A'),
+    answer('X',1,'B'),answer('X',2,'B'),
     {tip:'istatistik',tur:1},answer('X',2,'B')
   ]
   const [x,y]=firstRound(4,{sorular},events.reverse())
   assert.equal(x.level,'orta')
   assert.equal(x.score,50)
+  assert.equal(x.answers[0].cevap,'A')
+  assert.equal(x.answers[1].cevap,null)
   assert.equal(y.score,null)
 })
 

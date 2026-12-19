@@ -15,27 +15,22 @@ function App(){
   const [runCount,setRunCount]=useState(10)
   function size(n){setCount(n);change(null)}
   const [busy,wait]=useState(false), [err,error]=useState(''), [run,start]=useState(null)
-  const [events,log]=useState([]), [report,show]=useState(null)
+  const [events,log]=useState([]), [complete,finish]=useState(false)
   useEffect(()=>{window.scrollTo(0,0);error('')},[step])
   useEffect(()=>{
     if(!run)return
-    let active=true,timer
-    async function load(){
-      try{
-        const r=await api.report(run)
-        if(!active)return
-        if(r.durum==='calisiyor'){timer=setTimeout(load,2000);return}
-        if(!r.turlar?.length)throw Error(r.mesaj||'Rapor alınamadı.')
-        show(r)
-      }catch(e){if(active)error(e.message)}
-    }
+    let active=true
     const close=api.stream(run,e=>{
       if(!active)return
-      log(old=>[e,...old])
-      if(e.tip==='hata'&&e.son){close();error(e.mesaj)}
-      if(e.tip==='bitti'){close();load()}
+      if(e.tip==='basladi'||e.tip==='ogrenci_cevapladi')log(old=>[e,...old])
+      if(['istatistik','duzeltildi','bitti'].includes(e.tip)||e.son){
+        active=false
+        close()
+        if(e.tip==='hata')error(e.mesaj)
+        finish(true)
+      }
     })
-    return ()=>{active=false;clearTimeout(timer);close()}
+    return ()=>{active=false;close()}
   },[run])
   async function perform(task){
     wait(true);error('')
@@ -48,10 +43,10 @@ function App(){
   function analyze(){
     perform(async()=>{
       const id=await api.start({baslik:exam.baslik,sorular:exam.sorular},count)
-      setRunCount(count);log([]);show(null);start(id);go(2)
+      setRunCount(count);log([]);finish(false);start(id);go(2)
     })
   }
-  if(step===2)return <Results {...{exam,count,runCount,events,report,err,mix,change}} back={()=>{start(null);go(1)}}/>
+  if(step===2)return <Results {...{exam,runCount,events,complete,err,mix}} back={()=>{start(null);go(1)}}/>
   return <Academic {...{exam,set,count,size,step,go,busy,analyze,mix,change}} error={err}
     onFile={file=>perform(async()=>upload(await (await import('./pdf')).read(file)))}
     preview={()=>{set(sample);size(10);go(1)}}/>

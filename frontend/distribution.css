@@ -11,3 +11,9 @@
 .results .projection h2{margin:0}
 .projection output.estimate{display:block;font-size:44px;color:#086943;font-weight:bold;margin-top:20px}
 @media(max-width:760px){.results .projection{grid-template-columns:1fr;gap:22px}}
+.mix .levelLabel{flex:1;min-width:0}
+.mix .group{padding:10px 0}
+.mix .scale{margin-top:6px;background:#e9e9df;border-radius:4px;overflow:hidden}
+.mix .scale i{display:block;height:9px;background:#086943}
+.mix .group:nth-child(3) .scale i{background:#75a987}
+.mix .group:nth-child(4) .scale i{background:#d6a339}
