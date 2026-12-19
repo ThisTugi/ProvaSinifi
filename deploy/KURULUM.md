@@ -85,7 +85,7 @@ echo "CORS_ORIGINS=https://group11.gdgoncampusyu.com" >> .env
 nano .env                               # LLM_* alanlarını doldur
 ```
 
-- `LLM_API_KEY`, `LLM_MODEL_GUCLU`, `LLM_MODEL_UCUZ`, `LLM_BASE_URL`: sağlayıcıdan.
+- `LLM_API_KEY`, `LLM_MODEL_GUCLU`, `LLM_MODEL_UCUZ`, `LLM_BASE_URL`: sağlayıcıdan. Claude modellerinde ayrıca `LLM_JSON_MODU=false` ve `LLM_SICAKLIK=false` gerekir (yoksa 400).
 - `DATABASE_URL`'i elle doldurmaya gerek yok: compose onu `POSTGRES_PASSWORD`'dan kurar.
 - İsteğe bağlı: `POSTGRES_USER`, `POSTGRES_DB` (varsayılan `prova`).
 
