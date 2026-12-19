@@ -2,6 +2,7 @@ import React,{useRef,useState} from 'react'
 import {BookOpen,Upload,ArrowRight,ArrowLeft,FileText,Check,Plus,Minus} from 'lucide-react'
 import Distribution from './Distribution'
 import {Figure} from './Analysis'
+import {BOS_SIK} from './parse.js'
 import './academic.css'
 
 export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,analyze,mix,change,isSample}){
@@ -101,7 +102,7 @@ function Setup({exam,set,count,size,home,analyze,busy,mix,change,isSample}){
         <label key={q.id}>{q.id}. {q.metin}
           <select disabled={busy} value={q.anahtar} onChange={e=>set({...exam,sorular:exam.sorular.map(item=>item.id===q.id?{...item,anahtar:e.target.value}:item)})}>
             <option value="">Doğru şıkkı seç</option>
-            {Object.entries(q.siklar).map(([k,v])=><option key={k} value={k}>{k}) {v}</option>)}
+            {Object.entries(q.siklar).map(([k,v])=><option key={k} value={k}>{v===BOS_SIK?k:`${k}) ${v}`}</option>)}
           </select>
         </label>)}
     </fieldset>}

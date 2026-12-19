@@ -1,3 +1,7 @@
+// Metni PDF'te okunamayan (formül/görsel) soru ya da şık için yer tutucu; yine de anahtar seçilebilir.
+export const BOS_SORU='Soru metni PDF\'ten okunamadı (formül ya da görsel olabilir).'
+export const BOS_SIK='(şık metni okunamadı)'
+
 export function parse(text) {
   const [body,key='']=text.split(/cevap\s+anahtar[ıi]/i)
   const numbered=[...key.matchAll(/(\d{1,2})\s*[-.):=]?\s*([A-F])\b/gi)]
@@ -7,12 +11,14 @@ export function parse(text) {
   const sorular=[]
   for(let i=1;i<blocks.length;i+=2){
     const id=Number(blocks[i])
-    const [question,...parts]=blocks[i+1].split(/\s+([A-F])[.)]\s*/)
-    const metin=question.trim()
+    // Şık harfi satır başında ya da boşluktan sonra gelir; boşluğu tüketmeyiz ki metni PDF'te
+    // görsel/formül olan "A) B) C) D) E)" gibi yan yana harfler de ayrı şık olarak okunsun.
+    const [question,...parts]=blocks[i+1].split(/(?:^|(?<=\s))([A-F])[.)]/)
+    const metin=question.trim()||BOS_SORU
     const siklar={}
     for(let j=0;j<parts.length;j+=2){
-      const value=parts[j+1].trim()
-      if(!value||value.length>500||parts[j] in siklar)throw Error(id+'. sorunun şıkları okunamadı.')
+      const value=parts[j+1].trim()||BOS_SIK
+      if(value.length>500||parts[j] in siklar)throw Error(id+'. sorunun şıkları okunamadı.')
       siklar[parts[j]]=value
     }
     if(!metin||metin.length>2000||parts.length<4||sorular.some(q=>q.id===id))
