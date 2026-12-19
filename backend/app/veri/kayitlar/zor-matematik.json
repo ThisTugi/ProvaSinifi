@@ -349,7 +349,7 @@
      {
       "ad": "Ogrenci-8",
       "rol": "sinif",
-      "seviye": "zayif",
+      "seviye": "orta",
       "isim": "Yusuf",
       "kisilik": "eleyici",
       "kisilik_ad": "Eleyici",
@@ -372,6 +372,24 @@
       "kisilik": "itirazci",
       "kisilik_ad": "İtirazcı",
       "ayrinti": "Müzisyen; ritim tutar gibi hızlı çözer, bazen hızdan hata yapar."
+     },
+     {
+      "ad": "Ogrenci-11",
+      "rol": "sinif",
+      "seviye": "zayif",
+      "isim": "Nehir",
+      "kisilik": "aceleci",
+      "kisilik_ad": "Aceleci",
+      "ayrinti": "Okul gazetesinde yazıyor; ifadedeki belirsizliği hemen fark eder."
+     },
+     {
+      "ad": "Ogrenci-12",
+      "rol": "sinif",
+      "seviye": "zayif",
+      "isim": "Kaan",
+      "kisilik": "ezberci",
+      "kisilik_ad": "Ezberci",
+      "ayrinti": "Basketbolcu; kolay soruları hızla geçip zorlara vakit ayırır."
      }
     ]
    }
@@ -460,7 +478,7 @@
    "t": 0.0,
    "olay": {
     "tip": "karar",
-    "metin": "Tarama başlıyor: 10 soru, avcılar Zeki, Karsit, Mal, 10 öğrencilik sınıf.",
+    "metin": "Tarama başlıyor: 10 soru, avcılar Zeki, Karsit, Mal, 12 öğrencilik sınıf.",
     "arac": "avcilari_calistir"
    }
   },
@@ -475,17 +493,17 @@
    }
   },
   {
-   "t": 7.54,
+   "t": 17.89,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Mal",
     "soru": 1,
     "cevap": "D",
-    "gerekce": "Kodun ipuçlarında D ve E aynı puanı alıp ikisi de belirgin biçimde en uzun şıklar olarak öne çıktığı için, yüzeysel ipuçları arasında en çok öne çıkan D'yi seçtim."
+    "gerekce": "Kodun ipuçlarında D ile E en yüksek puanı (1.5) ve aynı 'en uzun şık' işaretini aldı; aralarında belirleyici bir yüzeysel fark olmadığı için puanı eşit olan D seçildi."
    }
   },
   {
-   "t": 7.97,
+   "t": 18.23,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Karsit",
@@ -495,17 +513,17 @@
    }
   },
   {
-   "t": 8.57,
+   "t": 19.89,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Mal",
     "soru": 2,
     "cevap": "E",
-    "gerekce": "Şıklar arasında soruda geçen 7 sayısının karesi olan 49 tek şık olarak soru ifadesiyle örtüşüyor, bu yüzeysel benzerlik nedeniyle E seçildi."
+    "gerekce": "Sorudaki 7 sayısının karesi olan 49 şıkta yer alıyor ve bu, soruyla görsel bir bağlantı kurduğu için en doğru görünen seçenek."
    }
   },
   {
-   "t": 10.0,
+   "t": 19.89,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Karsit",
@@ -515,37 +533,27 @@
    }
   },
   {
-   "t": 10.82,
+   "t": 21.31,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Mal",
     "soru": 3,
     "cevap": "D",
-    "gerekce": "Şıklar arasında ipucu yok; sayılar sıralandığında 47 ortada kaldığı için yüzeysel olarak en dengeli görünen seçenek D."
+    "gerekce": "Şıklar arasında ortanca değer olan 47 diğerlerinden uç değerlerde durmadığı için en makul görünüyor; bu, yalnızca şıkların yüzeysel dağılımına dayanan bir tahmin."
    }
   },
   {
-   "t": 14.41,
+   "t": 22.55,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Karsit",
     "soru": 3,
     "cevap": "D",
-    "gerekce": "'Veya' bağlacı dışlayıcı okunabilir (cevap 41), fakat standart matematik dilinde kapsayıcıdır; belirsizlik küçüktür."
-   }
-  },
-  {
-   "t": 14.81,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Karsit",
-    "soru": 5,
-    "cevap": "E",
     "gerekce": "İtirazım yok, anahtar tek doğru."
    }
   },
   {
-   "t": 15.22,
+   "t": 25.52,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Karsit",
@@ -555,297 +563,207 @@
    }
   },
   {
-   "t": 16.25,
+   "t": 27.05,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Mal",
     "soru": 5,
-    "cevap": "C",
-    "gerekce": "Şıklar arasında paydası 36 olan iki seçenekten biri olan C, diğerlerinden farklı bir pay (7) taşıdığı için yüzeysel olarak en dikkat çekici ve 'özel' görünen seçenek."
-   }
-  },
-  {
-   "t": 18.09,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Mal",
-    "soru": 6,
-    "cevap": "C",
-    "gerekce": "Şıklar arasında yalnızca C tam sayı olup diğer dört seçenekten kesirli ifadelerden farklı göründüğü için en belirgin şık bu."
-   }
-  },
-  {
-   "t": 18.3,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Mal",
-    "soru": 7,
     "cevap": "E",
-    "gerekce": "Kodun ipucu bulunmadığı için yüzeysel bir tercih yapıldı: E şıkkı, soruda geçen 7 sayısını birebir tekrarlayan tek seçenek olduğu için en dikkat çekici görünüyor."
+    "gerekce": "Şıklar arasında yalnızca C ve E aynı paydayı (36) taşıyor; birbirine en çok benzeyen şıklardan biri olduğu için yüzeysel olarak daha doğru görünüyor."
    }
   },
   {
-   "t": 18.7,
+   "t": 27.98,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Karsit",
-    "soru": 6,
-    "cevap": "A",
-    "gerekce": "İtirazım yok, anahtar tek doğru."
-   }
-  },
-  {
-   "t": 21.06,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Mal",
-    "soru": 8,
-    "cevap": "C",
-    "gerekce": "Şıklarda belirgin bir yüzeysel ipucu yok; beş seçenek de birbirine benzer uzunlukta ve sayısal olarak düzenli aralıklı olduğundan, ortadaki seçenek olan C en 'merkezi' görünüşlü olduğu için seçildi."
-   }
-  },
-  {
-   "t": 21.16,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Karsit",
-    "soru": 7,
-    "cevap": "D",
-    "gerekce": "İtirazım yok, anahtar tek doğru."
-   }
-  },
-  {
-   "t": 22.29,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Karsit",
-    "soru": 8,
-    "cevap": "C",
-    "gerekce": "İtirazım yok, anahtar tek doğru."
-   }
-  },
-  {
-   "t": 23.83,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Karsit",
-    "soru": 9,
-    "cevap": "B",
-    "gerekce": "İtirazım yok, anahtar tek doğru."
-   }
-  },
-  {
-   "t": 24.52,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Mal",
-    "soru": 9,
-    "cevap": "C",
-    "gerekce": "Şıklar birbirine çok benzeyen, eşit aralıklı tek sayılar ve hiçbirinde ipucu yok; ortadaki seçenek en dengeli göründüğü için seçildi."
-   }
-  },
-  {
-   "t": 25.15,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Mal",
-    "soru": 10,
-    "cevap": "E",
-    "gerekce": "Şıklar arasında en ortada duran (medyan) değer olduğu ve soruda ya da diğer şıklarda belirgin bir ipucu bulunmadığı için yüzeysel olarak en dengeli görünen seçenek E'dir."
-   }
-  },
-  {
-   "t": 25.48,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Karsit",
-    "soru": 10,
-    "cevap": "E",
-    "gerekce": "İtirazım yok, anahtar tek doğru."
-   }
-  },
-  {
-   "t": 29.66,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-1",
-    "soru": 1,
-    "cevap": "C",
-    "gerekce": "log₂8 = 3, log₃81 = 4, log₅(1/25) = −2 olduğundan 3 + 4 − (−2) = 9."
-   }
-  },
-  {
-   "t": 29.66,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-1",
-    "soru": 2,
-    "cevap": "A",
-    "gerekce": "x₁ + x₂ = 7 ve x₁·x₂ = 3, dolayısıyla x₁² + x₂² = 49 − 6 = 43."
-   }
-  },
-  {
-   "t": 29.66,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-1",
-    "soru": 3,
-    "cevap": "D",
-    "gerekce": "3'ün katı 33, 5'in katı 20, 15'in katı 6 tanedir; 33 + 20 − 6 = 47."
-   }
-  },
-  {
-   "t": 29.66,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-1",
-    "soru": 4,
-    "cevap": "B",
-    "gerekce": "AE bloğu 4! · 2 = 48 farklı dizilim verir."
-   }
-  },
-  {
-   "t": 29.66,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-1",
     "soru": 5,
     "cevap": "E",
-    "gerekce": "Toplamı 8 yapan 5 durum vardır (2-6, 3-5, 4-4, 5-3, 6-2), bu da 5/36 eder."
+    "gerekce": "İtirazım yok, anahtar tek doğru."
    }
   },
   {
-   "t": 29.66,
+   "t": 28.18,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-1",
+    "ogrenci": "Mal",
+    "soru": 6,
+    "cevap": "C",
+    "gerekce": "Şıkların hiçbirinde kod ipucu yok ve uzunlukları birbirine yakın; ortadaki ve en sade görünen C şıkkı yüzeysel olarak en tutarlı seçenek gibi duruyor."
+   }
+  },
+  {
+   "t": 28.79,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
     "soru": 6,
     "cevap": "A",
-    "gerekce": "a = 1, r = 1/3 için S = 1/(1 − 1/3) = 3/2."
+    "gerekce": "İtirazım yok, anahtar tek doğru."
    }
   },
   {
-   "t": 29.66,
+   "t": 30.25,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-1",
+    "ogrenci": "Mal",
     "soru": 7,
-    "cevap": "D",
-    "gerekce": "7'nin kuvvetlerinin birler basamağı 7, 9, 3, 1 şeklinde döngüdür; 2026 ≡ 2 (mod 4) olduğundan birler basamağı 9'dur."
+    "cevap": "E",
+    "gerekce": "Şıklar arasında belirgin bir yüzeysel ipucu yok; yalnızca E şıkkı sorudaki 7 sayısını tekrarladığı için en çok öne çıkıyor."
    }
   },
   {
-   "t": 29.66,
+   "t": 31.97,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-1",
+    "ogrenci": "Mal",
     "soru": 8,
     "cevap": "C",
-    "gerekce": "a + 2d = 11 ve a + 7d = 31 çözülürse d = 4, a = 3; a₂₀ = 3 + 19·4 = 79."
+    "gerekce": "Şıkların hiçbirinde ayırt edici bir ipucu yok; uzunlukları ve biçimleri birbirine çok benzediği için, yüzeysel olarak ortada duran C şıkkını seçtim."
    }
   },
   {
-   "t": 29.66,
+   "t": 34.18,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-1",
+    "ogrenci": "Karsit",
+    "soru": 8,
+    "cevap": "C",
+    "gerekce": "İtirazım yok, anahtar tek doğru."
+   }
+  },
+  {
+   "t": 34.25,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
     "soru": 9,
     "cevap": "B",
-    "gerekce": "g(3) = 8, f(8) = 2·8 + 3 = 19."
+    "gerekce": "İtirazım yok, anahtar tek doğru."
    }
   },
   {
-   "t": 29.66,
+   "t": 34.33,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-1",
-    "soru": 10,
-    "cevap": "E",
-    "gerekce": "s = 21, Heron formülüyle √(21·8·7·6) = √7056 = 84 cm²."
+    "ogrenci": "Mal",
+    "soru": 9,
+    "cevap": "C",
+    "gerekce": "Şıklar birbirine çok benziyor ve hiçbiri uzunluk, kelime tekrarı ya da kesin ifade bakımından öne çıkmıyor; bu yüzden listenin ortasındaki C şıkkını seçiyorum."
    }
   },
   {
-   "t": 31.3,
+   "t": 34.95,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
+    "soru": 7,
+    "cevap": "D",
+    "gerekce": "İtirazım yok, anahtar tek doğru."
+   }
+  },
+  {
+   "t": 37.4,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Mal",
+    "soru": 10,
+    "cevap": "C",
+    "gerekce": "Şıkların hiçbirinde ipucu yok ve hepsi aynı puanı aldığı için, yüzeysel bir ayrım yapılamıyor; bu yüzden beş şıkın ortasındaki C seçildi."
+   }
+  },
+  {
+   "t": 39.85,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Karsit",
+    "soru": 10,
+    "cevap": "E",
+    "gerekce": "İtirazım yok, anahtar tek doğru."
+   }
+  },
+  {
+   "t": 43.44,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-2",
     "soru": 1,
-    "cevap": "C",
-    "gerekce": "log₂8 = 3, log₃81 = 4 ve log₅(1/25) = −2 olduğundan 3 + 4 − (−2) = 9."
+    "cevap": "A",
+    "gerekce": "log₅(1/25)'i 2 sanıp eksi işaretini yanlış uyguladım, 3 + 4 − 2 = 5 buldum."
    }
   },
   {
-   "t": 31.3,
+   "t": 43.44,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-2",
     "soru": 2,
     "cevap": "A",
-    "gerekce": "x₁ + x₂ = 7 ve x₁x₂ = 3; x₁² + x₂² = 49 − 6 = 43."
+    "gerekce": "x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 49 − 6 = 43 çıkıyor."
    }
   },
   {
-   "t": 31.3,
+   "t": 43.44,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-2",
     "soru": 3,
     "cevap": "D",
-    "gerekce": "3'e bölünen 33, 5'e bölünen 20, 15'e bölünen 6 sayı var; 33 + 20 − 6 = 47."
+    "gerekce": "3'ün katı 33, 5'in katı 20, ikisinin ortak katı 6 tane var; 33 + 20 − 6 = 47."
    }
   },
   {
-   "t": 31.3,
+   "t": 43.44,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-2",
     "soru": 4,
     "cevap": "B",
-    "gerekce": "A ve E birlikte blok sayılır: 4! × 2 = 48."
+    "gerekce": "A ve E'yi tek blok sayıp 4! · 2 = 48 dizilim buluyorum."
    }
   },
   {
-   "t": 31.3,
+   "t": 43.44,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-2",
     "soru": 5,
     "cevap": "E",
-    "gerekce": "Toplamın 8 olduğu 5 durum var ((2,6),(3,5),(4,4),(5,3),(6,2)); 5/36."
+    "gerekce": "Toplamın 8 olduğu (2,6), (3,5), (4,4), (5,3), (6,2) durumları var; 5/36."
    }
   },
   {
-   "t": 31.3,
+   "t": 43.44,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-2",
     "soru": 6,
     "cevap": "A",
-    "gerekce": "a = 1, r = 1/3 için S = 1 / (1 − 1/3) = 3/2."
+    "gerekce": "a = 1, r = 1/3 için a/(1 − r) = 1/(2/3) = 3/2."
    }
   },
   {
-   "t": 31.3,
+   "t": 43.44,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-2",
     "soru": 7,
     "cevap": "D",
-    "gerekce": "7'nin kuvvetlerinin birler basamağı 7, 9, 3, 1 diye döner; 2026 mod 4 = 2 olduğundan 9."
+    "gerekce": "7'nin birler basamağı 4'lük döngüyle 7, 9, 3, 1 tekrar eder; 2026 mod 4 = 2 olduğundan 9."
    }
   },
   {
-   "t": 31.3,
+   "t": 43.44,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-2",
     "soru": 8,
     "cevap": "C",
-    "gerekce": "a + 2d = 11 ve a + 7d = 31 için d = 4, a = 3; a₂₀ = 3 + 19·4 = 79."
+    "gerekce": "a + 2d = 11 ve a + 7d = 31'den d = 4, a = 3; a₂₀ = 3 + 19·4 = 79."
    }
   },
   {
-   "t": 31.3,
+   "t": 43.44,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-2",
@@ -855,777 +773,1088 @@
    }
   },
   {
-   "t": 31.3,
+   "t": 43.44,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-2",
     "soru": 10,
     "cevap": "E",
-    "gerekce": "Yarı çevre s = 21; Heron: √(21·8·7·6) = √7056 = 84."
+    "gerekce": "s = 21 olduğundan Heron formülüyle √(21·8·7·6) = √7056 = 84."
    }
   },
   {
-   "t": 31.81,
+   "t": 43.54,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-4",
+    "ogrenci": "Ogrenci-1",
     "soru": 1,
     "cevap": "C",
-    "gerekce": "log₂8=3, log₃81=4, log₅(1/25)=−2 olduğundan 3+4+2=9."
+    "gerekce": "log₂8 = 3, log₃81 = 4 ve log₅(1/25) = −2 olduğundan 3 + 4 − (−2) = 9 bulunur."
    }
   },
   {
-   "t": 31.81,
+   "t": 43.54,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-4",
+    "ogrenci": "Ogrenci-1",
     "soru": 2,
     "cevap": "A",
-    "gerekce": "x₁+x₂=7, x₁·x₂=3; x₁²+x₂²=49−6=43."
+    "gerekce": "Vieta'ya göre x₁ + x₂ = 7 ve x₁·x₂ = 3; x₁² + x₂² = 49 − 6 = 43."
    }
   },
   {
-   "t": 31.81,
+   "t": 43.54,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-4",
+    "ogrenci": "Ogrenci-1",
     "soru": 3,
     "cevap": "D",
-    "gerekce": "3'ün katı 33, 5'in katı 20, 15'in katı 6; 33+20−6=47."
+    "gerekce": "3'ün katı 33, 5'in katı 20, 15'in katı 6 tane; 33 + 20 − 6 = 47."
    }
   },
   {
-   "t": 31.81,
+   "t": 43.54,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-4",
+    "ogrenci": "Ogrenci-1",
     "soru": 4,
     "cevap": "B",
-    "gerekce": "A ve E birlikte tek blok sayılır: 4!·2=48."
+    "gerekce": "A ve E'yi tek blok sayıp 4! = 24 dizilim yazılır, blok içi AE/EA iki yol: 24 · 2 = 48."
    }
   },
   {
-   "t": 31.81,
+   "t": 43.54,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-4",
+    "ogrenci": "Ogrenci-1",
     "soru": 5,
     "cevap": "E",
-    "gerekce": "Toplamı 8 yapan 5 durum var (2-6, 3-5, 4-4, 5-3, 6-2); 5/36."
+    "gerekce": "Toplamı 8 yapan (2,6), (3,5), (4,4), (5,3), (6,2) olmak üzere 5 durum var; 5/36."
    }
   },
   {
-   "t": 31.81,
+   "t": 43.54,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-4",
+    "ogrenci": "Ogrenci-1",
     "soru": 6,
     "cevap": "A",
-    "gerekce": "a=1, r=1/3 için S=1/(1−1/3)=3/2."
+    "gerekce": "a = 1, r = 1/3 olduğundan S = 1 / (1 − 1/3) = 3/2."
    }
   },
   {
-   "t": 31.81,
+   "t": 43.54,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-4",
-    "soru": 7,
-    "cevap": "D",
-    "gerekce": "7'nin kuvvetleri birler basamağında 7,9,3,1 diye döner; 2026 mod 4=2, yani 9."
-   }
-  },
-  {
-   "t": 31.81,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-4",
-    "soru": 8,
-    "cevap": "C",
-    "gerekce": "a+2d=11, a+7d=31 ise d=4, a=3; a₂₀=3+19·4=79."
-   }
-  },
-  {
-   "t": 31.81,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-4",
-    "soru": 9,
-    "cevap": "B",
-    "gerekce": "g(3)=8, f(8)=2·8+3=19."
-   }
-  },
-  {
-   "t": 31.81,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-4",
-    "soru": 10,
-    "cevap": "E",
-    "gerekce": "Çevre yarısı s=21; Heron: √(21·8·7·6)=√7056=84."
-   }
-  },
-  {
-   "t": 35.6,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-3",
-    "soru": 1,
-    "cevap": "C",
-    "gerekce": "log₂8=3, log₃81=4, log₅(1/25)=−2 olduğundan 3+4+2=9."
-   }
-  },
-  {
-   "t": 35.6,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-3",
-    "soru": 2,
-    "cevap": "A",
-    "gerekce": "x₁+x₂=7 ve x₁x₂=3; x₁²+x₂²=49−6=43."
-   }
-  },
-  {
-   "t": 35.6,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-3",
-    "soru": 3,
-    "cevap": "C",
-    "gerekce": "33+20 bulup 15'e bölünenleri çıkarmayı unuttum, 53 çıktı."
-   }
-  },
-  {
-   "t": 35.6,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-3",
-    "soru": 4,
-    "cevap": "B",
-    "gerekce": "A ve E'yi tek blok sayıp 4!·2=48 dizilim var."
-   }
-  },
-  {
-   "t": 35.6,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-3",
-    "soru": 5,
-    "cevap": "E",
-    "gerekce": "Toplamı 8 yapan 5 çift var, 5/36."
-   }
-  },
-  {
-   "t": 35.6,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-3",
-    "soru": 6,
-    "cevap": "A",
-    "gerekce": "a=1, r=1/3 için S=1/(1−1/3)=3/2."
-   }
-  },
-  {
-   "t": 35.6,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-3",
-    "soru": 7,
-    "cevap": "E",
-    "gerekce": "7'nin kuvvetlerinin birler basamağının hep 7 olduğunu sandım."
-   }
-  },
-  {
-   "t": 35.6,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-3",
-    "soru": 8,
-    "cevap": "C",
-    "gerekce": "a₃=11, a₈=31'den d=4, a₁=3 ve a₂₀=3+19·4=79."
-   }
-  },
-  {
-   "t": 35.6,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-3",
-    "soru": 9,
-    "cevap": "B",
-    "gerekce": "g(3)=8, f(8)=2·8+3=19."
-   }
-  },
-  {
-   "t": 35.6,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-3",
-    "soru": 10,
-    "cevap": "E",
-    "gerekce": "s=21, Heron: √(21·8·7·6)=√7056=84."
-   }
-  },
-  {
-   "t": 39.99,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-6",
-    "soru": 1,
-    "cevap": "C",
-    "gerekce": "log₂8=3, log₃81=4, log₅(1/25)=−2 olduğundan 3+4−(−2)=9."
-   }
-  },
-  {
-   "t": 39.99,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-6",
-    "soru": 2,
-    "cevap": "A",
-    "gerekce": "x₁+x₂=7 ve x₁x₂=3, o hâlde x₁²+x₂²=49−6=43."
-   }
-  },
-  {
-   "t": 39.99,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-6",
-    "soru": 3,
-    "cevap": "D",
-    "gerekce": "3'ün katı 33, 5'in katı 20, 15'in katı 6 tane; 33+20−6=47."
-   }
-  },
-  {
-   "t": 39.99,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-6",
-    "soru": 4,
-    "cevap": "A",
-    "gerekce": "A ve E'nin yan yana olduğu dizilimleri bulmak için sanırım sadece 4 farklı blok sıralaması düşündüm, 24 seçtim."
-   }
-  },
-  {
-   "t": 39.99,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-6",
-    "soru": 5,
-    "cevap": "E",
-    "gerekce": "Toplamın 8 olduğu 5 durum var (2-6, 3-5, 4-4, 5-3, 6-2); 5/36."
-   }
-  },
-  {
-   "t": 39.99,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-6",
-    "soru": 6,
-    "cevap": "A",
-    "gerekce": "a=1, r=1/3 ile S=a/(1−r)=1/(2/3)=3/2."
-   }
-  },
-  {
-   "t": 39.99,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-6",
+    "ogrenci": "Ogrenci-1",
     "soru": 7,
     "cevap": "D",
     "gerekce": "7'nin kuvvetlerinin birler basamağı 7, 9, 3, 1 diye döner; 2026 mod 4 = 2 olduğundan 9."
    }
   },
   {
-   "t": 39.99,
+   "t": 43.54,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-6",
+    "ogrenci": "Ogrenci-1",
     "soru": 8,
     "cevap": "C",
-    "gerekce": "a+2d=11, a+7d=31 → d=4, a=3; a₂₀=3+19·4=79."
+    "gerekce": "a + 2d = 11 ve a + 7d = 31'den d = 4, a = 3; a₂₀ = 3 + 19·4 = 79."
    }
   },
   {
-   "t": 39.99,
+   "t": 43.54,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-6",
+    "ogrenci": "Ogrenci-1",
     "soru": 9,
-    "cevap": "B",
-    "gerekce": "g(3)=8, f(8)=2·8+3=19."
+    "cevap": "D",
+    "gerekce": "g(3)'ü 3² + 1 = 10 alarak f(10) = 23 buldum."
    }
   },
   {
-   "t": 39.99,
+   "t": 43.54,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-6",
+    "ogrenci": "Ogrenci-1",
     "soru": 10,
     "cevap": "E",
-    "gerekce": "Yarı çevre s=21, Heron: √(21·8·7·6)=√7056=84."
+    "gerekce": "Yarı çevre s = 21; Heron formülüyle √(21·8·7·6) = √7056 = 84 cm²."
    }
   },
   {
-   "t": 40.1,
+   "t": 47.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 1,
+    "cevap": "A",
+    "gerekce": "log₅(1/25)'i 2 sanıp eksi işaretini doğru uygulamadım, toplamı 5 buldum."
+   }
+  },
+  {
+   "t": 47.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 2,
+    "cevap": "A",
+    "gerekce": "Kökler toplamı 7, çarpımı 3; x₁²+x₂² = 49 − 6 = 43."
+   }
+  },
+  {
+   "t": 47.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 3,
+    "cevap": "D",
+    "gerekce": "3'ün katı 33, 5'in katı 20, 15'in katı 6 tane var; 33+20−6 = 47."
+   }
+  },
+  {
+   "t": 47.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 4,
+    "cevap": "A",
+    "gerekce": "A ve E'yi tek bir blok sayıp sadece 4! = 24 dizilim hesapladım."
+   }
+  },
+  {
+   "t": 47.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 5,
+    "cevap": "E",
+    "gerekce": "Toplamın 8 olduğu 5 durum var, 5/36 eder."
+   }
+  },
+  {
+   "t": 47.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 6,
+    "cevap": "A",
+    "gerekce": "a = 1, r = 1/3, sonsuz toplam a/(1−r) = 1/(2/3) = 3/2."
+   }
+  },
+  {
+   "t": 47.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 7,
+    "cevap": "A",
+    "gerekce": "2026'yı 4'e böldüğümde kalanı 0 sandım, birler basamağı 1 çıktı."
+   }
+  },
+  {
+   "t": 47.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 8,
+    "cevap": "B",
+    "gerekce": "Bu soruyu tam çözemedim, sezgisel olarak 75 gibi göründü."
+   }
+  },
+  {
+   "t": 47.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 9,
+    "cevap": "B",
+    "gerekce": "g(3) = 8, f(8) = 2·8 + 3 = 19."
+   }
+  },
+  {
+   "t": 47.53,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-4",
+    "soru": 10,
+    "cevap": "E",
+    "gerekce": "Yarı çevre 21, Heron formülüyle √(21·8·7·6) = √7056 = 84."
+   }
+  },
+  {
+   "t": 49.38,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 1,
+    "cevap": "C",
+    "gerekce": "log₂8=3, log₃81=4 ve log₅(1/25)=−2 olduğundan toplam 3+4+2=9 çıkıyor."
+   }
+  },
+  {
+   "t": 49.38,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 2,
+    "cevap": "E",
+    "gerekce": "Kökler toplamı 7, çarpımı 3; (x₁+x₂)²=49 olduğu için direkt 49 dedim."
+   }
+  },
+  {
+   "t": 49.38,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "Tahminimce 3 ve 5'in katları toplamda 45 civarı çıkar, o yüzden B'yi seçtim."
+   }
+  },
+  {
+   "t": 49.38,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 4,
+    "cevap": "B",
+    "gerekce": "A ve E'yi tek blok sayıp 4! ile çarptım, sonra AE ve EA sıralamasını da ekledim: 48."
+   }
+  },
+  {
+   "t": 49.38,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 5,
+    "cevap": "E",
+    "gerekce": "Toplamın 8 olduğu 5 durum var (2-6, 3-5, 4-4, 5-3, 6-2), bunu 36'ya böldüm."
+   }
+  },
+  {
+   "t": 49.38,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 6,
+    "cevap": "A",
+    "gerekce": "Sonsuz geometrik toplam a/(1−r) formülüyle 1/(1−1/3)=3/2 olur."
+   }
+  },
+  {
+   "t": 49.38,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 7,
+    "cevap": "E",
+    "gerekce": "Birler basamağı hep aynı kalır sanırım, o yüzden 7 yazdım."
+   }
+  },
+  {
+   "t": 49.38,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 8,
+    "cevap": "C",
+    "gerekce": "a₈−a₃=5d=20 yani d=4, a₁=3 bulunur ve a₂₀=3+19·4=79 olur."
+   }
+  },
+  {
+   "t": 49.38,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 9,
+    "cevap": "C",
+    "gerekce": "g(3)=9 olur, f(9)=2·9+3=21 buldum, −1'i fark etmeden geçtim."
+   }
+  },
+  {
+   "t": 49.38,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-3",
+    "soru": 10,
+    "cevap": "E",
+    "gerekce": "Yarı çevre 21, Heron formülüyle √(21·8·7·6)=√7056=84 çıkıyor."
+   }
+  },
+  {
+   "t": 53.78,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-5",
+    "soru": 1,
+    "cevap": "A",
+    "gerekce": "log₅(1/25) için eksi işaretini hesaba katınca sanki -2 çıkıyor gibi, toplamı 5 buldum."
+   }
+  },
+  {
+   "t": 53.78,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 2,
+    "cevap": "A",
+    "gerekce": "Kökler toplamı 7, çarpımı 3; x₁² + x₂² = 49 − 6 = 43 çıkıyor."
+   }
+  },
+  {
+   "t": 53.78,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 3,
+    "cevap": "D",
+    "gerekce": "3'ün katları 33, 5'in katları 20, ikisinin ortak katları 6 tane; 33 + 20 − 6 = 47."
+   }
+  },
+  {
+   "t": 53.78,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 4,
+    "cevap": "B",
+    "gerekce": "A ve E'yi tek bir blok sayıp 4! · 2 = 48 dizilim buluyorum."
+   }
+  },
+  {
+   "t": 53.78,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "Toplamın 7 olması en çok akla gelen durum olduğu için 7/36 daha doğru duruyor."
+   }
+  },
+  {
+   "t": 53.78,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 6,
+    "cevap": "B",
+    "gerekce": "İlk iki terimi toplayınca 1 + 1/3 = 4/3 çıkıyor, sanki toplam bu gibi."
+   }
+  },
+  {
+   "t": 53.78,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 7,
+    "cevap": "D",
+    "gerekce": "7'nin kuvvetlerinin birler basamağı bir süre sonra tekrar ediyor gibi; tahminim 9."
+   }
+  },
+  {
+   "t": 53.78,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 8,
+    "cevap": "C",
+    "gerekce": "Üçüncü ile sekizinci terim arasındaki fark 20, buradan ortak fark 4 ve yirminci terim 79 çıkıyor."
+   }
+  },
+  {
+   "t": 53.78,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 9,
+    "cevap": "A",
+    "gerekce": "Sezgiyle 17 daha doğru gibi göründü, o yüzden onu seçtim."
+   }
+  },
+  {
+   "t": 53.78,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-5",
+    "soru": 10,
+    "cevap": "B",
+    "gerekce": "Üçgen çok büyük bir alan vermeyecek gibi duruyor, 78 makul geliyor."
+   }
+  },
+  {
+   "t": 56.0,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 1,
+    "cevap": "A",
+    "gerekce": "log₅(1/25) değerinin negatif olduğunu unuttum, 2 gibi düşünüp çıkardım."
+   }
+  },
+  {
+   "t": 56.0,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 2,
+    "cevap": "A",
+    "gerekce": "Kökler toplamı 7, çarpımı 3; x₁² + x₂² = 49 − 6 = 43 çıkıyor."
+   }
+  },
+  {
+   "t": 56.0,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 3,
+    "cevap": "C",
+    "gerekce": "3'ün katlarını (33) ve 5'in katlarını (20) toplayıp ortak olanları çıkarmayı unuttum."
+   }
+  },
+  {
+   "t": 56.0,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 4,
+    "cevap": "B",
+    "gerekce": "A ve E'yi tek bir blok sayıp 4! × 2 ile dizilimleri hesapladım."
+   }
+  },
+  {
+   "t": 56.0,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 5,
+    "cevap": "E",
+    "gerekce": "Toplamın 8 olduğu 5 durumu vardır, 5 bölü 36 yapıyor."
+   }
+  },
+  {
+   "t": 56.0,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 6,
+    "cevap": "A",
+    "gerekce": "İlk terim 1, oran 1/3; a/(1 − r) formülüyle 3/2 buldum."
+   }
+  },
+  {
+   "t": 56.0,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 7,
+    "cevap": "E",
+    "gerekce": "7'nin kuvvetlerinin birler basamağının hep 7 kaldığını düşündüm."
+   }
+  },
+  {
+   "t": 56.0,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 8,
+    "cevap": "B",
+    "gerekce": "Terimler arası farkın sezgisel olarak 4 gibi görünmesine güvendim ve 75'i seçtim."
+   }
+  },
+  {
+   "t": 56.0,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 9,
+    "cevap": "C",
+    "gerekce": "g(3)'ü 8 bulduktan sonra f(8)'i 2·8 + 5 gibi yanlış topladım, 21 çıktı."
+   }
+  },
+  {
+   "t": 56.0,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-6",
+    "soru": 10,
+    "cevap": "E",
+    "gerekce": "Üçgen kenarları 13, 14, 15 olduğu için Heron formülüyle alan 84 çıkıyor."
+   }
+  },
+  {
+   "t": 57.16,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-7",
+    "soru": 1,
+    "cevap": "C",
+    "gerekce": "log₂8 = 3, log₃81 = 4 ve log₅(1/25) = −2 olduğundan toplam 3 + 4 + 2 = 9 çıkıyor."
+   }
+  },
+  {
+   "t": 57.16,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-7",
+    "soru": 2,
+    "cevap": "E",
+    "gerekce": "Kökler toplamının karesini alıp (x₁+x₂)² = 49 dedim, sonuç da bu olsun diye düşündüm."
+   }
+  },
+  {
+   "t": 57.16,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-7",
+    "soru": 3,
+    "cevap": "C",
+    "gerekce": "3'ün katları 33, 5'in katları 20 tane var; toplarım ve 53 buluyorum."
+   }
+  },
+  {
+   "t": 57.16,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-7",
+    "soru": 4,
+    "cevap": "B",
+    "gerekce": "A ve E'yi tek bir blok sayıp 4! × 2 = 48 dizilim buluyorum."
+   }
+  },
+  {
+   "t": 57.16,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-7",
+    "soru": 5,
+    "cevap": "E",
+    "gerekce": "Toplamı 8 yapan 5 ikili var ((2,6), (3,5), (4,4), (5,3), (6,2)), 5/36 çıkıyor."
+   }
+  },
+  {
+   "t": 57.16,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-7",
+    "soru": 6,
+    "cevap": "C",
+    "gerekce": "Şıklara bakınca 2 en tanıdık görünüyor, o yüzden bunu işaretledim."
+   }
+  },
+  {
+   "t": 57.16,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-7",
+    "soru": 7,
+    "cevap": "A",
+    "gerekce": "2026 sayısı 4'e tam bölünüyor, o yüzden birler basamağı 1 olur diye düşündüm."
+   }
+  },
+  {
+   "t": 57.16,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-7",
+    "soru": 8,
+    "cevap": "C",
+    "gerekce": "a₈ − a₃ = 5d = 20 olduğundan d = 4, a₁ = 3 ve a₂₀ = 3 + 19·4 = 79 buluyorum."
+   }
+  },
+  {
+   "t": 57.16,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-7",
+    "soru": 9,
+    "cevap": "B",
+    "gerekce": "g(3) = 8, sonra f(8) = 2·8 + 3 = 19 buluyorum."
+   }
+  },
+  {
+   "t": 57.16,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-7",
+    "soru": 10,
+    "cevap": "E",
+    "gerekce": "Yarı çevre 21 olduğundan Heron formülüyle √(21·8·7·6) = √7056 = 84 buluyorum."
+   }
+  },
+  {
+   "t": 61.33,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-8",
+    "soru": 1,
+    "cevap": "A",
+    "gerekce": "log₂8 = 3 ve log₃81 = 4 diyorum, log₅(1/25) için de 2 yazıp toplamı 3 + 4 − 2 = 5 buluyorum."
+   }
+  },
+  {
+   "t": 61.33,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-8",
+    "soru": 2,
+    "cevap": "A",
+    "gerekce": "Kökler toplamı 7, çarpımı 3; x₁² + x₂² = 49 − 6 = 43 çıkıyor."
+   }
+  },
+  {
+   "t": 61.33,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-8",
+    "soru": 3,
+    "cevap": "B",
+    "gerekce": "3 ve 5'in katlarını kabaca sayınca yaklaşık 45 civarı bir sonuç çıkıyor gibi görünüyor."
+   }
+  },
+  {
+   "t": 61.33,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-8",
+    "soru": 4,
+    "cevap": "A",
+    "gerekce": "A ve E'yi tek bir blok sayıp 4! = 24 dizilim buluyorum, bloğun içindeki iki sıralamayı unutmuş olabilirim."
+   }
+  },
+  {
+   "t": 61.33,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-8",
+    "soru": 5,
+    "cevap": "D",
+    "gerekce": "Toplamın 8 olduğu (2,6), (3,5), (4,4) durumlarını sayıp 3/36 = 1/12 buluyorum."
+   }
+  },
+  {
+   "t": 61.33,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-8",
+    "soru": 6,
+    "cevap": "C",
+    "gerekce": "Oranı 1/3 yerine 1/2 alarak 1/(1 − 1/2) = 2 buluyorum."
+   }
+  },
+  {
+   "t": 61.33,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-8",
+    "soru": 7,
+    "cevap": "D",
+    "gerekce": "7'nin kuvvetlerinin birler basamağı 7, 9, 3, 1 diye 4'lük döngü yapıyor; 2026 mod 4 = 2 olduğundan 9 çıkıyor."
+   }
+  },
+  {
+   "t": 61.33,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-8",
+    "soru": 8,
+    "cevap": "C",
+    "gerekce": "a + 2d = 11 ve a + 7d = 31'den d = 4, a = 3 buluyorum; yirminci terim 3 + 19·4 = 79 olur."
+   }
+  },
+  {
+   "t": 61.33,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-8",
+    "soru": 9,
+    "cevap": "B",
+    "gerekce": "g(3) = 9 − 1 = 8, f(8) = 2·8 + 3 = 19 buluyorum."
+   }
+  },
+  {
+   "t": 61.33,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-8",
+    "soru": 10,
+    "cevap": "E",
+    "gerekce": "Yarı çevre 21, Heron formülüyle √(21·8·7·6) = √7056 = 84 buluyorum."
+   }
+  },
+  {
+   "t": 65.67,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-9",
+    "soru": 1,
+    "cevap": "A",
+    "gerekce": "log₂8 = 3 ve log₃81 = 4 buldum, log₅(1/25) için de −2 çıktı; sonra toplamda işareti bir kez daha kontrol ettim ve −2'yi çıkarırken eksi işaretini yanlış yazdığ…"
+   }
+  },
+  {
+   "t": 65.67,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-9",
+    "soru": 2,
+    "cevap": "D",
+    "gerekce": "Kökler toplamı 7, çarpımı 3 dediğim için 7² = 49 üzerinden gittim ve çarpımı 2 ile çarpıp çıkarmak yerine yalnızca 3'ü çıkardım, 46 buldum."
+   }
+  },
+  {
+   "t": 65.67,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-9",
+    "soru": 3,
+    "cevap": "D",
+    "gerekce": "3'ün katları 33, 5'in katları 20 tane var; 15'in katları 6 tane olduğu için ortak kısmı çıkarıp 47 buldum ve işlemi iki kez kontrol ettim."
+   }
+  },
+  {
+   "t": 65.67,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-9",
+    "soru": 4,
+    "cevap": "A",
+    "gerekce": "A ve E'yi tek bir blok gibi düşündüm ve 4! = 24 buldum; blok içindeki AE ve EA sıralamasını ayrıca saymayı unuttum."
+   }
+  },
+  {
+   "t": 65.67,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-9",
+    "soru": 5,
+    "cevap": "C",
+    "gerekce": "Bu konuyu tam bilmiyorum; 36 sonuçtan toplamı 8 olanları tahminen saydım ve tanıdık gelen 7/36'yı işaretledim."
+   }
+  },
+  {
+   "t": 65.67,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-9",
+    "soru": 6,
+    "cevap": "B",
+    "gerekce": "Bu konuyu tam hatırlamıyorum; dizinin toplamına yakın, sade görünen 4/3'ü seçtim."
+   }
+  },
+  {
+   "t": 65.67,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-9",
+    "soru": 7,
+    "cevap": "E",
+    "gerekce": "Bu soruyu tam çözemedim; 7'nin kuvvetlerinin birler basamağının döngüsü aklıma tam gelmedi, bu yüzden 7 üzerine bir tahmin yaptım."
+   }
+  },
+  {
+   "t": 65.67,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-9",
+    "soru": 8,
+    "cevap": "C",
+    "gerekce": "Üçüncü terim 11 ve sekizinci terim 31 olduğu için ortak fark 4 gibi görünüyor; buna göre yirminci terim yaklaşık 79 çıkıyor."
+   }
+  },
+  {
+   "t": 65.67,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-9",
+    "soru": 9,
+    "cevap": "D",
+    "gerekce": "g(3) = 3² + 1 = 10 dedim, sonra f(10) = 2·10 + 3 = 23 buldum; işlemi kontrol ettiğimde g'nin eksi bir olduğunu yeniden bakmam gerektiğini düşündüm ama bu şıkta…"
+   }
+  },
+  {
+   "t": 65.67,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-9",
+    "soru": 10,
+    "cevap": "B",
+    "gerekce": "Bu konuyu tam bilmiyorum; üçgenin alanını hesaplayamadım, bu yüzden orta değerlere yakın, makul görünen 78'i seçtim."
+   }
+  },
+  {
+   "t": 67.41,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 2,
+    "cevap": "A",
+    "gerekce": "Vieta formüllerine göre x₁+x₂=7 ve x₁x₂=3. Bu yüzden x₁²+x₂² = 7² − 2·3 = 43."
+   }
+  },
+  {
+   "t": 68.84,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-10",
     "soru": 1,
     "cevap": "C",
     "gerekce": "log₂8=3, log₃81=4 ve log₅(1/25)=−2 olduğundan toplam 3+4+2=9 çıkar."
    }
   },
   {
-   "t": 40.1,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-5",
-    "soru": 2,
-    "cevap": "E",
-    "gerekce": "Toplam 7 olduğu için 7²=49 olarak hesaplanır, bu da kökler toplamının karesine benzediği için akla yatkın gelir."
-   }
-  },
-  {
-   "t": 40.1,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-5",
-    "soru": 3,
-    "cevap": "C",
-    "gerekce": "3'ün katları 33 ve 5'in katları 20 tane olduğundan toplamları 53 gibi görünür."
-   }
-  },
-  {
-   "t": 40.1,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-5",
-    "soru": 4,
-    "cevap": "D",
-    "gerekce": "A ve E yan yana olduğu için 5 harfin dizilişini kabaca sayıp 96 buldum gibi görünüyor."
-   }
-  },
-  {
-   "t": 40.1,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-5",
-    "soru": 5,
-    "cevap": "E",
-    "gerekce": "Toplamı 8 yapan 5 farklı zar çifti olduğundan 5/36 seçilir."
-   }
-  },
-  {
-   "t": 40.1,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-5",
-    "soru": 6,
-    "cevap": "A",
-    "gerekce": "İlk terim 1, oran 1/3 olduğundan toplam 1/(1−1/3)=3/2 çıkar."
-   }
-  },
-  {
-   "t": 40.1,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-5",
-    "soru": 7,
-    "cevap": "E",
-    "gerekce": "7'nin kuvvetlerinin birler basamağı 7 ile başlayıp devam ediyor gibi göründüğü için 7 seçtim."
-   }
-  },
-  {
-   "t": 40.1,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-5",
-    "soru": 8,
-    "cevap": "C",
-    "gerekce": "Ortak farkı 4 ve ilk terimi 3 bulduğum için 20. terim 79 olur."
-   }
-  },
-  {
-   "t": 40.1,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-5",
-    "soru": 9,
-    "cevap": "B",
-    "gerekce": "g(3)=8 ve f(8)=2·8+3=19 olduğundan sonuç 19'dur."
-   }
-  },
-  {
-   "t": 40.1,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-5",
-    "soru": 10,
-    "cevap": "C",
-    "gerekce": "Üçgenin alanını kenarlara bakarak tahmin ettim ve 90 en makul görünen şık oldu."
-   }
-  },
-  {
-   "t": 43.01,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-7",
-    "soru": 1,
-    "cevap": "A",
-    "gerekce": "log₂8 = 3 ve log₃81 = 4 buldum, log₅(1/25) değerini 2 sandım, sonuç 3 + 4 − 2 = 5."
-   }
-  },
-  {
-   "t": 43.01,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-7",
-    "soru": 2,
-    "cevap": "A",
-    "gerekce": "x₁ + x₂ = 7 ve x₁·x₂ = 3 ile x₁² + x₂² = 49 − 6 = 43 buldum."
-   }
-  },
-  {
-   "t": 43.01,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-7",
-    "soru": 3,
-    "cevap": "C",
-    "gerekce": "3 ile bölünenler 33, 5 ile bölünenler 20 tane; ortak katları çıkarmayı unuttum, 33 + 20 = 53."
-   }
-  },
-  {
-   "t": 43.01,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-7",
-    "soru": 4,
-    "cevap": "B",
-    "gerekce": "A ve E yan yana olduğu için AE bloğunu tek harf gibi alıp 4! · 2 = 48 buldum."
-   }
-  },
-  {
-   "t": 43.01,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-7",
-    "soru": 5,
-    "cevap": "E",
-    "gerekce": "Toplamın 8 olduğu 5 durum var ve toplam 36 durum olduğu için 5/36 buldum."
-   }
-  },
-  {
-   "t": 43.01,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-7",
-    "soru": 6,
-    "cevap": "A",
-    "gerekce": "a = 1 ve r = 1/3 için S = 1 / (1 − 1/3) = 3/2 buldum."
-   }
-  },
-  {
-   "t": 43.01,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-7",
-    "soru": 7,
-    "cevap": "E",
-    "gerekce": "7'nin kuvvetlerinin birler basamağı hep 7 gibi tekrar ediyormuş gibi düşündüm, bu yüzden 7 seçtim."
-   }
-  },
-  {
-   "t": 43.01,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-7",
-    "soru": 8,
-    "cevap": "C",
-    "gerekce": "a₃ = 11 ve a₈ = 31 için 5d = 20, d = 4, a₁ = 3 ve a₂₀ = 3 + 19·4 = 79 buldum."
-   }
-  },
-  {
-   "t": 43.01,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-7",
-    "soru": 9,
-    "cevap": "B",
-    "gerekce": "g(3) = 9 − 1 = 8, f(8) = 2·8 + 3 = 19 buldum."
-   }
-  },
-  {
-   "t": 43.01,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-7",
-    "soru": 10,
-    "cevap": "E",
-    "gerekce": "Çevre yarısı s = 21 ile Heron formülünü uyguladım: √(21·8·7·6) = √7056 = 84."
-   }
-  },
-  {
-   "t": 43.4,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-8",
-    "soru": 1,
-    "cevap": "C",
-    "gerekce": "log₂8=3, log₃81=4 ve log₅(1/25)=-2 olduğundan 3+4+2=9."
-   }
-  },
-  {
-   "t": 43.4,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-8",
-    "soru": 2,
-    "cevap": "A",
-    "gerekce": "Vieta'dan x₁+x₂=7 ve x₁x₂=3, kareler toplamı 49-6=43."
-   }
-  },
-  {
-   "t": 43.4,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-8",
-    "soru": 3,
-    "cevap": "C",
-    "gerekce": "3'ün katları 33, 5'in katları 20 tane var, bunları toplarım."
-   }
-  },
-  {
-   "t": 43.4,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-8",
-    "soru": 4,
-    "cevap": "B",
-    "gerekce": "A ve E'yi tek blok sayıp 4! ile çarpıyor, blok içi 2 sıralama ekliyorum: 48."
-   }
-  },
-  {
-   "t": 43.4,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-8",
-    "soru": 5,
-    "cevap": "E",
-    "gerekce": "Toplamın 8 olduğu 5 durum var, 5/36."
-   }
-  },
-  {
-   "t": 43.4,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-8",
-    "soru": 6,
-    "cevap": "A",
-    "gerekce": "a=1, r=1/3 için S=1/(1-1/3)=3/2."
-   }
-  },
-  {
-   "t": 43.4,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-8",
-    "soru": 7,
-    "cevap": "E",
-    "gerekce": "7 üzeri bir sayının birler basamağı genelde 7 gibi görünüyor, o yüzden 7."
-   }
-  },
-  {
-   "t": 43.4,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-8",
-    "soru": 8,
-    "cevap": "C",
-    "gerekce": "a₃=a+2d=11 ve a₈=a+7d=31'den d=4, a=3 bulunur, a₂₀=3+19·4=79."
-   }
-  },
-  {
-   "t": 43.4,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-8",
-    "soru": 9,
-    "cevap": "B",
-    "gerekce": "g(3)=8, f(8)=2·8+3=19."
-   }
-  },
-  {
-   "t": 43.4,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-8",
-    "soru": 10,
-    "cevap": "E",
-    "gerekce": "Heron formülüyle s=21 ve alan √(21·8·7·6)=84."
-   }
-  },
-  {
-   "t": 44.17,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Zeki",
-    "soru": 2,
-    "cevap": "A",
-    "gerekce": "Vieta bağıntılarına göre x₁+x₂ = 7 ve x₁·x₂ = 3 olur. Buradan x₁²+x₂² = (x₁+x₂)² − 2x₁x₂ = 49 − 6 = 43 bulunur."
-   }
-  },
-  {
-   "t": 44.73,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Zeki",
-    "soru": 1,
-    "cevap": "C",
-    "gerekce": "log₂8 = 3, log₃81 = 4 ve log₅(1/25) = −2 olur. Buna göre 3 + 4 − (−2) = 9 bulunur."
-   }
-  },
-  {
-   "t": 45.25,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Zeki",
-    "soru": 3,
-    "cevap": "D",
-    "gerekce": "Dahil-hariç ilkesine göre 3'e bölünenler 33, 5'e bölünenler 20 ve 15'e bölünenler 6 tanedir. Toplam 33 + 20 − 6 = 47 bulunur."
-   }
-  },
-  {
-   "t": 47.41,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Zeki",
-    "soru": 4,
-    "cevap": "B",
-    "gerekce": "A ve E tek bir blok sayılınca 4 birim 4! = 24 şekilde sıralanır. Blok içinde A ile E 2 farklı sırada durabildiği için sonuç 24×2 = 48 olur."
-   }
-  },
-  {
-   "t": 47.52,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Zeki",
-    "soru": 6,
-    "cevap": "A",
-    "gerekce": "İlk terim 1, ortak oran 1/3 olduğundan toplam 1/(1-1/3) = 3/2 bulunur. Sonucu hesapla aracıyla da doğruladım."
-   }
-  },
-  {
-   "t": 48.12,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-10",
-    "soru": 1,
-    "cevap": "C",
-    "gerekce": "log₂8=3, log₃81=4, log₅(1/25)=−2 olduğundan 3+4−(−2)=9."
-   }
-  },
-  {
-   "t": 48.12,
+   "t": 68.84,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-10",
     "soru": 2,
-    "cevap": "A",
-    "gerekce": "Vieta'dan x₁+x₂=7, x₁·x₂=3; x₁²+x₂²=49−6=43."
+    "cevap": "C",
+    "gerekce": "Kökler toplamını 7 gördüm, çarpımla birlikte kabaca 40 gibi bir sonuç çıktığını sanıyorum."
    }
   },
   {
-   "t": 48.12,
+   "t": 68.84,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-10",
     "soru": 3,
-    "cevap": "D",
-    "gerekce": "3'ün katı 33, 5'in katı 20, 15'in katı 6; birleşim 33+20−6=47."
+    "cevap": "C",
+    "gerekce": "3'ün katları 33 ve 5'in katları 20 tane; bunları toplayınca 53 buldum, ortak kısmı çıkarmayı unuttum."
    }
   },
   {
-   "t": 48.12,
+   "t": 68.84,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-10",
     "soru": 4,
-    "cevap": "B",
-    "gerekce": "A ve E'yi tek blok sayıp 4!·2=48 dizilim bulunur."
+    "cevap": "A",
+    "gerekce": "A ile E'yi yan yana tek bir blok sayıp 4! buldum, bloğun iç sıralamasını (2 ile çarpmayı) atladım.",
+    "itiraz": "Soru AE'nin sırasının sabit olup olmadığını belirtmiyor; sıra serbestse hem AE hem EA sayılmalı, bu da cevabı değiştirir."
    }
   },
   {
-   "t": 48.12,
+   "t": 68.84,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-10",
     "soru": 5,
     "cevap": "E",
-    "gerekce": "Toplamı 8 yapan 5 durum var (2-6, 3-5, 4-4, 5-3, 6-2); 5/36."
+    "gerekce": "Toplamın 8 olduğu 5 durum var ve toplam 36 eşit olasılıklı durum; 5/36 çıkıyor."
    }
   },
   {
-   "t": 48.12,
+   "t": 68.84,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-10",
     "soru": 6,
     "cevap": "A",
-    "gerekce": "a=1, r=1/3; S=1/(1−1/3)=3/2."
+    "gerekce": "İlk terim 1, oran 1/3; S = 1/(1−1/3) = 3/2 çıkar."
    }
   },
   {
-   "t": 48.12,
+   "t": 68.84,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-10",
     "soru": 7,
-    "cevap": "D",
-    "gerekce": "7'nin kuvvetlerinin birler basamağı 7,9,3,1 diye 4'lük döngüde; 2026 mod 4=2 olduğundan 9."
+    "cevap": "E",
+    "gerekce": "7'nin birler basamağının hep 7 olduğunu düşündüm, üssü hesaba katmadım."
    }
   },
   {
-   "t": 48.12,
+   "t": 68.84,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-10",
     "soru": 8,
     "cevap": "C",
-    "gerekce": "a+2d=11, a+7d=31 → d=4, a=3; a₂₀=3+19·4=79."
+    "gerekce": "a₈−a₃=5d=20 yani d=4; a₁=3 olduğundan a₂₀=3+19·4=79 bulunur."
    }
   },
   {
-   "t": 48.12,
+   "t": 68.84,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-10",
     "soru": 9,
     "cevap": "B",
-    "gerekce": "g(3)=9−1=8, f(8)=2·8+3=19."
+    "gerekce": "g(3)=8, sonra f(8)=2·8+3=19 bulunur."
    }
   },
   {
-   "t": 48.12,
+   "t": 68.84,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Ogrenci-10",
     "soru": 10,
-    "cevap": "E",
-    "gerekce": "Yarı çevre 21; Heron: √(21·8·7·6)=√7056=84."
+    "cevap": "B",
+    "gerekce": "13-14-15 üçgenini dik üçgene benzettim ve alanı 78 gibi tanıdık bir sayı olarak tahmin ettim."
    }
   },
   {
-   "t": 48.53,
+   "t": 68.85,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 1,
+    "cevap": "C",
+    "gerekce": "log₂8 = 3, log₃81 = 4 ve log₅(1/25) = −2 olduğundan toplam 3 + 4 + 2 = 9 bulunur."
+   }
+  },
+  {
+   "t": 70.27,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 3,
+    "cevap": "D",
+    "gerekce": "3'e bölünenler 33, 5'e bölünenler 20, 15'e bölünenler 6 tanedir. Kapsama-dışlama ile 33 + 20 − 6 = 47 bulunur."
+   }
+  },
+  {
+   "t": 71.91,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 4,
+    "cevap": "B",
+    "gerekce": "A ve E bir blok sayılınca 4! = 24 sıralama çıkar. Blok içinde 2 farklı dizilim olduğundan toplam 24 × 2 = 48 olur."
+   }
+  },
+  {
+   "t": 72.32,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 6,
+    "cevap": "A",
+    "gerekce": "İlk terim 1, ortak oran 1/3 olduğundan toplam 1/(1−1/3) = 3/2 bulunur. Sonucu hesaplama aracıyla da doğruladım."
+   }
+  },
+  {
+   "t": 73.03,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-11",
+    "soru": 1,
+    "cevap": "A",
+    "gerekce": "log₅(1/25)'in -2 olduğunu buldum ama başındaki eksi işaretini atlayıp 3 + 4 − 2 = 5 yaptım."
+   }
+  },
+  {
+   "t": 73.03,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-11",
+    "soru": 2,
+    "cevap": "D",
+    "gerekce": "x₁² + x₂² = (x₁ + x₂)² − ... diye düşündüm, 49'dan 3 çıkardım ve 46 buldum."
+   }
+  },
+  {
+   "t": 73.03,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-11",
+    "soru": 3,
+    "cevap": "D",
+    "gerekce": "3'ün katları 33, 5'in katları 20 ve ikisinin ortak katları 6 tane var; 33 + 20 − 6 = 47."
+   }
+  },
+  {
+   "t": 73.03,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-11",
+    "soru": 4,
+    "cevap": "A",
+    "gerekce": "A ve E'yi tek bir blok sayıp 4! = 24 dizilim buldum, blok içindeki AE–EA değişimini unuttum."
+   }
+  },
+  {
+   "t": 73.03,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-11",
+    "soru": 5,
+    "cevap": "D",
+    "gerekce": "Toplamı 8 yapan (2,6), (3,5), (4,4) ikililerini saydım, 3 tane çıktı, 3/36 = 1/12."
+   }
+  },
+  {
+   "t": 73.03,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-11",
+    "soru": 6,
+    "cevap": "B",
+    "gerekce": "Serinin ilk iki terimini, 1 + 1/3 = 4/3'ü, toplam sandım."
+   }
+  },
+  {
+   "t": 73.03,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-11",
+    "soru": 7,
+    "cevap": "D",
+    "gerekce": "7'nin kuvvetlerinin birler basamağı 7, 9, 3, 1 diye dönüyor; 2026 için 9 çıkıyor."
+   }
+  },
+  {
+   "t": 73.03,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-11",
+    "soru": 8,
+    "cevap": "D",
+    "gerekce": "a + 2d = 11 ve a + 7d = 31'den d = 4, a = 3 buldum; a₂₀ = 3 + 20·4 = 83."
+   }
+  },
+  {
+   "t": 73.03,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-11",
+    "soru": 9,
+    "cevap": "A",
+    "gerekce": "g(3) = 8'i buldum, 2·8 = 16 yaptım ve f'nin +3 kısmını unutup 17 yazdım."
+   }
+  },
+  {
+   "t": 73.03,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-11",
+    "soru": 10,
+    "cevap": "C",
+    "gerekce": "Taban 15, yükseklik 12 alarak 15 · 12 / 2 = 90 hesapladım."
+   }
+  },
+  {
+   "t": 73.44,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Zeki",
     "soru": 8,
     "cevap": "C",
-    "gerekce": "Ortak fark (31-11)/5 = 4 çıkar. Yirminci terim a3 + 17·4 = 11 + 68 = 79 olur."
+    "gerekce": "Ortak fark (31−11)/5 = 4 olur. Yirminci terim a₂₀ = a₃ + 17·4 = 11 + 68 = 79 bulunur."
    }
   },
   {
-   "t": 49.07,
+   "t": 73.85,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Zeki",
+    "soru": 9,
+    "cevap": "B",
+    "gerekce": "g(3) = 3² − 1 = 8 olur. Buradan f(8) = 2·8 + 3 = 19 bulunur."
+   }
+  },
+  {
+   "t": 74.17,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Zeki",
@@ -1635,165 +1864,155 @@
    }
   },
   {
-   "t": 49.63,
+   "t": 74.27,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Zeki",
-    "soru": 9,
-    "cevap": "B",
-    "gerekce": "g(3) = 3² − 1 = 8 ve f(8) = 2·8 + 3 = 19 bulunur."
-   }
-  },
-  {
-   "t": 50.02,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-9",
+    "ogrenci": "Ogrenci-12",
     "soru": 1,
     "cevap": "A",
-    "gerekce": "log₂8=3, log₃81=4 ve log₅(1/25) değerini yanlış hesaplayarak toplamı 5 buldum."
+    "gerekce": "log₅(1/25) değerini eksi işaretini hesaba katmadan 2 aldım, sonra çıkarınca 5 çıktı."
    }
   },
   {
-   "t": 50.02,
+   "t": 74.27,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-9",
+    "ogrenci": "Ogrenci-12",
     "soru": 2,
     "cevap": "E",
-    "gerekce": "Kökler toplamını ve çarpımını karıştırdım, (x₁+x₂)² = 49 sonucuna gittim."
+    "gerekce": "Bu konuyu tam hatırlamıyorum, 7'nin karesi gibi tanıdık görünen 49'u seçtim."
    }
   },
   {
-   "t": 50.02,
+   "t": 74.27,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-9",
+    "ogrenci": "Ogrenci-12",
     "soru": 3,
-    "cevap": "C",
-    "gerekce": "3'ün katları 33 ve 5'in katları 20 tane; ortak katları çıkarmayı unuttum, 53 buldum."
+    "cevap": "D",
+    "gerekce": "3'ün katları 33, 5'in katları 20 tane; ortak olan 15'in katlarını (6 tane) bir kez çıkarınca 47 kaldı."
    }
   },
   {
-   "t": 50.02,
+   "t": 74.27,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-9",
+    "ogrenci": "Ogrenci-12",
     "soru": 4,
-    "cevap": "D",
-    "gerekce": "A ve E'yi birlikte düşünüp 4!·2·2 gibi bir çarpım yaptım, 96 çıktı."
-   }
-  },
-  {
-   "t": 50.02,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-9",
-    "soru": 5,
-    "cevap": "E",
-    "gerekce": "Toplamı 8 yapan 5 durum var, 5 bölü 36 olur."
-   }
-  },
-  {
-   "t": 50.02,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-9",
-    "soru": 6,
     "cevap": "A",
-    "gerekce": "Sonsuz geometrik seri toplamı a/(1−r) formülüyle a=1, r=1/3 için 3/2 eder."
+    "gerekce": "AE'yi tek bir harf gibi düşünüp 4! = 24 buldum, AE'nin kendi içindeki iki sıralamayı unuttum."
    }
   },
   {
-   "t": 50.02,
+   "t": 74.27,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-9",
-    "soru": 7,
+    "ogrenci": "Ogrenci-12",
+    "soru": 5,
     "cevap": "E",
-    "gerekce": "7'nin kuvvetlerinin birler basamağı için bir döngü düşündüm ama emin değilim, 7'yi seçtim."
+    "gerekce": "Toplamın 8 olduğu (2,6), (3,5), (4,4), (5,3), (6,2) durumlarını sayıp 36'ya böldüm."
    }
   },
   {
-   "t": 50.02,
+   "t": 74.27,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-9",
-    "soru": 8,
-    "cevap": "C",
-    "gerekce": "İki terimden fark d=4 ve a=3 bulunur, yirminci terim 3+19·4=79."
-   }
-  },
-  {
-   "t": 50.02,
-   "olay": {
-    "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-9",
-    "soru": 9,
+    "ogrenci": "Ogrenci-12",
+    "soru": 6,
     "cevap": "B",
-    "gerekce": "g(3)=8 ve f(8)=2·8+3=19 hesabını yaptım."
+    "gerekce": "Geometrik seri toplamında a/(1−r) formülünü kullandım, r = 1/3 olunca 1 bölü 2/3 ile 4/3'e ulaştım."
    }
   },
   {
-   "t": 50.02,
+   "t": 74.27,
    "olay": {
     "tip": "ogrenci_cevapladi",
-    "ogrenci": "Ogrenci-9",
-    "soru": 10,
-    "cevap": "E",
-    "gerekce": "Çevre yarısı s=21 ile Heron formülünü uyguladım, √(21·8·7·6)=84 buldum."
+    "ogrenci": "Ogrenci-12",
+    "soru": 7,
+    "cevap": "D",
+    "gerekce": "7'nin kuvvetlerinin birler basamağı 7, 9, 3, 1 diye dönüyor; 2026 de 4'e bölününce kalan 2 olduğundan 9 seçtim."
    }
   },
   {
-   "t": 51.19,
+   "t": 74.27,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-12",
+    "soru": 8,
+    "cevap": "D",
+    "gerekce": "n. terim formülünde a + (n−1)d yerine a + nd kullandım, fark 4 çıkınca 20. terimi 3 + 20·4 = 83 yaptım."
+   }
+  },
+  {
+   "t": 74.27,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-12",
+    "soru": 9,
+    "cevap": "C",
+    "gerekce": "g(3) hesabında −1'i unutup 9 aldım, sonra f(9) = 2·9 + 3 = 21 dedim."
+   }
+  },
+  {
+   "t": 74.27,
+   "olay": {
+    "tip": "ogrenci_cevapladi",
+    "ogrenci": "Ogrenci-12",
+    "soru": 10,
+    "cevap": "A",
+    "gerekce": "Yüksekliği 12 sanıp 1/2 · 12 · 12 hesapladım, 72 çıktı."
+   }
+  },
+  {
+   "t": 75.86,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Zeki",
     "soru": 5,
     "cevap": "E",
-    "gerekce": "Toplamı 8 yapan çiftler (2,6), (3,5), (4,4), (5,3), (6,2) olmak üzere 5 tanedir. 36 sonuç içinde olasılık 5/36 olur."
+    "gerekce": "Toplamı 8 yapan çiftler (2,6), (3,5), (4,4), (5,3) ve (6,2) olmak üzere 5 tanedir. Toplam 36 eşit olasılıklı sonuç olduğundan olasılık 5/36 çıkar."
    }
   },
   {
-   "t": 53.93,
+   "t": 77.74,
    "olay": {
     "tip": "ogrenci_cevapladi",
     "ogrenci": "Zeki",
     "soru": 7,
     "cevap": "D",
-    "gerekce": "7'nin kuvvetlerinin birler basamağı 7, 9, 3, 1 diye 4'lük periyotla döner. 2026 mod 4 = 2 olduğundan birler basamağı 7² = 49'unkiyle aynı, yani 9'dur."
+    "gerekce": "7'nin kuvvetlerinin birler basamağı 7, 9, 3, 1 şeklinde 4'lük döngüyle tekrar eder. 2026 mod 4 = 2 olduğundan birler basamağı 7²'ninki gibi 9 olur."
    }
   },
   {
-   "t": 53.93,
+   "t": 77.74,
    "olay": {
     "tip": "istatistik",
     "tur": 1,
-    "ortalama": 82.0,
+    "ortalama": 52.5,
     "aralik": [
-     67,
-     97
+     38,
+     67
     ]
    }
   },
   {
-   "t": 53.93,
+   "t": 77.74,
    "olay": {
     "tip": "karar",
-    "metin": "İstatistik hesaplandı: tahmini ortalama 82.0 (aralık 67–97), 10 öğrenci.",
+    "metin": "İstatistik hesaplandı: tahmini ortalama 52.5 (aralık 38–67), 12 öğrenci.",
     "arac": "istatistik_hesapla"
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "karar",
-    "metin": "1. soru sağlam: 3 + 4 − (−2) = 9, anahtar C doğru ve tek doğru cevap.",
+    "metin": "1. soru sağlam: 3 + 4 − (−2) = 9, anahtar C doğru. Yanlış cevaplar işaret hatasından geliyor.",
     "arac": "saglam_say"
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "soru_durumu",
     "soru": 1,
@@ -1801,15 +2020,15 @@
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "karar",
-    "metin": "2. soru sağlam: 49 − 6 = 43, anahtar A doğru.",
+    "metin": "2. soru sağlam: 7² − 2·3 = 43, anahtar doğru.",
     "arac": "saglam_say"
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "soru_durumu",
     "soru": 2,
@@ -1817,15 +2036,15 @@
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "karar",
-    "metin": "3. soru sağlam: 33 + 20 − 6 = 47, anahtar D doğru. \"Veya\" standart olarak kapsayıcıdır.",
+    "metin": "3. soru sağlam: 33 + 20 − 6 = 47, anahtar doğru.",
     "arac": "saglam_say"
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "soru_durumu",
     "soru": 3,
@@ -1833,15 +2052,15 @@
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "karar",
-    "metin": "4. soru sağlam: 4!·2 = 48, anahtar B doğru.",
+    "metin": "4. soru sağlam: 4!·2 = 48. Öğrenci itirazı yersiz: 48, hem AE hem EA sıralamasını zaten içeriyor.",
     "arac": "saglam_say"
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "soru_durumu",
     "soru": 4,
@@ -1849,15 +2068,15 @@
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "karar",
-    "metin": "5. soru sağlam: Toplamı 8 olan 5 durum var, 5/36; anahtar E doğru. Sadece kolay bir soru.",
+    "metin": "5. soru sağlam: 5/36 doğru, anahtar E.",
     "arac": "saglam_say"
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "soru_durumu",
     "soru": 5,
@@ -1865,15 +2084,15 @@
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "karar",
-    "metin": "6. soru sağlam: 1/(1−1/3) = 3/2, anahtar A doğru. Sadece kolay bir soru.",
+    "metin": "6. soru sağlam: 1/(1−1/3) = 3/2, anahtar doğru.",
     "arac": "saglam_say"
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "soru_durumu",
     "soru": 6,
@@ -1881,15 +2100,15 @@
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "karar",
-    "metin": "7. soru sağlam: 2026 mod 4 = 2 olduğundan birler basamağı 9; anahtar D doğru.",
+    "metin": "7. soru sağlam: 2026 mod 4 = 2 olduğundan birler basamağı 9, anahtar doğru.",
     "arac": "saglam_say"
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "soru_durumu",
     "soru": 7,
@@ -1897,15 +2116,15 @@
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "karar",
-    "metin": "8. soru sağlam: Fark 4, 20. terim 11 + 17·4 = 79; anahtar C doğru.",
+    "metin": "8. soru sağlam: Fark 4, a20 = 11 + 17·4 = 79, anahtar doğru.",
     "arac": "saglam_say"
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "soru_durumu",
     "soru": 8,
@@ -1913,15 +2132,15 @@
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "karar",
-    "metin": "9. soru sağlam: g(3)=8, f(8)=19; anahtar B doğru.",
+    "metin": "9. soru sağlam: g(3)=8, f(8)=19, anahtar doğru ve tek doğru.",
     "arac": "saglam_say"
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "soru_durumu",
     "soru": 9,
@@ -1929,15 +2148,15 @@
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "karar",
-    "metin": "10. soru sağlam: Heron: √(21·8·7·6) = 84; anahtar E doğru.",
+    "metin": "10. soru sağlam: Heron: √(21·8·7·6) = 84, anahtar doğru.",
     "arac": "saglam_say"
    }
   },
   {
-   "t": 62.43,
+   "t": 88.29,
    "olay": {
     "tip": "soru_durumu",
     "soru": 10,
@@ -1945,10 +2164,10 @@
    }
   },
   {
-   "t": 66.53,
+   "t": 91.57,
    "olay": {
     "tip": "karar",
-    "metin": "Tahmini sınıf ortalaması: 82,0.\n10 sorudan 0 tanesinde sorun buldum.\nTüm soruların cevap anahtarını tek tek hesapla doğruladım. Her sorunun tek doğru cevabı var ve soru metinlerinde belirsizlik yok. Bazı sorular sınıf için kolay çıktı (özellikle 5, 6, 8 ve 9. sorular), ama bu bir hata sayılmaz. Hiçbir soruya dokunmadım.",
+    "metin": "Tahmini sınıf ortalaması: 52,5.\n10 sorudan 0 tanesinde sorun buldum.\nTüm soruların cevap anahtarını kendim hesaplayarak kontrol ettim ve hepsi doğru çıktı, değişiklik yapmadım.\nSoru 4 için bir öğrenci, AE sırasının sabit olup olmadığını sormuştu. Cevap 48, hem AE hem EA sıralamasını zaten içeriyor, bu yüzden itiraz yersiz.\nBazı sorularda yanlış cevap verenler çoktu (ör. Soru 1). Bu, sorudaki bir hatadan değil, öğrencilerin işaret ya da hesap hatalarından kaynaklanıyor.",
     "arac": "bitir"
    }
   }
@@ -1958,24 +2177,24 @@
   "turlar": [
    {
     "tur": 1,
-    "ortalama": 82.0,
+    "ortalama": 52.5,
     "aralik": [
-     67,
-     97
+     38,
+     67
     ],
-    "gecme_orani": 1.0
+    "gecme_orani": 0.75
    }
   ],
   "sorular": [
    {
     "id": 1,
     "durum": "saglam",
-    "zorluk_p": 0.8,
-    "ayirt_edicilik_d": 0.33,
+    "zorluk_p": 0.33,
+    "ayirt_edicilik_d": 0.25,
     "sik_dagilimi": {
-     "A": 2,
+     "A": 8,
      "B": 0,
-     "C": 8,
+     "C": 4,
      "D": 0,
      "E": 0,
      "bos": 0
@@ -1985,6 +2204,11 @@
       "kim": "Istatistik",
       "sebep": "olu_celdirici",
       "aciklama": "Hiç seçilmeyen şık: B, D, E."
+     },
+     {
+      "kim": "Istatistik",
+      "sebep": "iki_cevapli",
+      "aciklama": "Güçlü öğrencilerin 1/2'i A şıkkını seçti (anahtar C)."
      }
     ],
     "duzeltme": null
@@ -1992,21 +2216,21 @@
    {
     "id": 2,
     "durum": "saglam",
-    "zorluk_p": 0.8,
-    "ayirt_edicilik_d": 0.33,
+    "zorluk_p": 0.5,
+    "ayirt_edicilik_d": 1.0,
     "sik_dagilimi": {
-     "A": 8,
+     "A": 6,
      "B": 0,
-     "C": 0,
-     "D": 0,
-     "E": 2,
+     "C": 1,
+     "D": 2,
+     "E": 3,
      "bos": 0
     },
     "bulgular": [
      {
       "kim": "Istatistik",
       "sebep": "olu_celdirici",
-      "aciklama": "Hiç seçilmeyen şık: B, C, D."
+      "aciklama": "Hiç seçilmeyen şık: B."
      }
     ],
     "duzeltme": null
@@ -2014,31 +2238,26 @@
    {
     "id": 3,
     "durum": "saglam",
-    "zorluk_p": 0.5,
-    "ayirt_edicilik_d": 0.67,
+    "zorluk_p": 0.58,
+    "ayirt_edicilik_d": 0.25,
     "sik_dagilimi": {
      "A": 0,
-     "B": 0,
-     "C": 5,
-     "D": 5,
+     "B": 2,
+     "C": 3,
+     "D": 7,
      "E": 0,
      "bos": 0
     },
     "bulgular": [
      {
-      "kim": "Karsit",
-      "sebep": "belirsiz",
-      "aciklama": "'Veya' bağlacı dışlayıcı okunabilir (cevap 41), fakat standart matematik dilinde kapsayıcıdır; belirsizlik küçüktür."
-     },
-     {
       "kim": "Mal",
       "sebep": "ipucu_veriyor",
-      "aciklama": "Konuyu bilmeyen Mal doğru buldu (Şıklar arasında ipucu yok; sayılar sıralandığında 47 ortada kaldığı için yüzeysel olarak en dengeli görünen seçenek D.)."
+      "aciklama": "Konuyu bilmeyen Mal doğru buldu (Şıklar arasında ortanca değer olan 47 diğerlerinden uç değerlerde durmadığı için en makul görünüyor; bu, yalnızca şıkların yüzeysel dağılımına dayanan bir tahmin.)."
      },
      {
       "kim": "Istatistik",
       "sebep": "olu_celdirici",
-      "aciklama": "Hiç seçilmeyen şık: A, B, E."
+      "aciklama": "Hiç seçilmeyen şık: A, E."
      }
     ],
     "duzeltme": null
@@ -2046,13 +2265,13 @@
    {
     "id": 4,
     "durum": "saglam",
-    "zorluk_p": 0.7,
-    "ayirt_edicilik_d": 0.33,
+    "zorluk_p": 0.5,
+    "ayirt_edicilik_d": 1.0,
     "sik_dagilimi": {
-     "A": 1,
-     "B": 7,
+     "A": 6,
+     "B": 6,
      "C": 0,
-     "D": 2,
+     "D": 0,
      "E": 0,
      "bos": 0
     },
@@ -2060,7 +2279,7 @@
      {
       "kim": "Istatistik",
       "sebep": "olu_celdirici",
-      "aciklama": "Hiç seçilmeyen şık: C, E."
+      "aciklama": "Hiç seçilmeyen şık: C, D, E."
      }
     ],
     "duzeltme": null
@@ -2068,21 +2287,26 @@
    {
     "id": 5,
     "durum": "saglam",
-    "zorluk_p": 1.0,
-    "ayirt_edicilik_d": 0.0,
+    "zorluk_p": 0.67,
+    "ayirt_edicilik_d": 0.5,
     "sik_dagilimi": {
      "A": 0,
      "B": 0,
-     "C": 0,
-     "D": 0,
-     "E": 10,
+     "C": 2,
+     "D": 2,
+     "E": 8,
      "bos": 0
     },
     "bulgular": [
      {
+      "kim": "Mal",
+      "sebep": "ipucu_veriyor",
+      "aciklama": "Konuyu bilmeyen Mal doğru buldu (Şıklar arasında yalnızca C ve E aynı paydayı (36) taşıyor; birbirine en çok benzeyen şıklardan biri olduğu için yüzeysel olarak daha doğru görünüyor.)."
+     },
+     {
       "kim": "Istatistik",
       "sebep": "olu_celdirici",
-      "aciklama": "Hiç seçilmeyen şık: A, B, C, D."
+      "aciklama": "Hiç seçilmeyen şık: A, B."
      }
     ],
     "duzeltme": null
@@ -2090,12 +2314,12 @@
    {
     "id": 6,
     "durum": "saglam",
-    "zorluk_p": 1.0,
-    "ayirt_edicilik_d": 0.0,
+    "zorluk_p": 0.5,
+    "ayirt_edicilik_d": 0.75,
     "sik_dagilimi": {
-     "A": 10,
-     "B": 0,
-     "C": 0,
+     "A": 6,
+     "B": 4,
+     "C": 2,
      "D": 0,
      "E": 0,
      "bos": 0
@@ -2104,7 +2328,7 @@
      {
       "kim": "Istatistik",
       "sebep": "olu_celdirici",
-      "aciklama": "Hiç seçilmeyen şık: B, C, D, E."
+      "aciklama": "Hiç seçilmeyen şık: D, E."
      }
     ],
     "duzeltme": null
@@ -2113,20 +2337,20 @@
     "id": 7,
     "durum": "saglam",
     "zorluk_p": 0.5,
-    "ayirt_edicilik_d": 0.67,
+    "ayirt_edicilik_d": 0.5,
     "sik_dagilimi": {
-     "A": 0,
+     "A": 2,
      "B": 0,
      "C": 0,
-     "D": 5,
-     "E": 5,
+     "D": 6,
+     "E": 4,
      "bos": 0
     },
     "bulgular": [
      {
       "kim": "Istatistik",
       "sebep": "olu_celdirici",
-      "aciklama": "Hiç seçilmeyen şık: A, B, C."
+      "aciklama": "Hiç seçilmeyen şık: B, C."
      }
     ],
     "duzeltme": null
@@ -2134,13 +2358,13 @@
    {
     "id": 8,
     "durum": "saglam",
-    "zorluk_p": 1.0,
-    "ayirt_edicilik_d": 0.0,
+    "zorluk_p": 0.67,
+    "ayirt_edicilik_d": 0.5,
     "sik_dagilimi": {
      "A": 0,
-     "B": 0,
-     "C": 10,
-     "D": 0,
+     "B": 2,
+     "C": 8,
+     "D": 2,
      "E": 0,
      "bos": 0
     },
@@ -2148,12 +2372,12 @@
      {
       "kim": "Mal",
       "sebep": "ipucu_veriyor",
-      "aciklama": "Konuyu bilmeyen Mal doğru buldu (Şıklarda belirgin bir yüzeysel ipucu yok; beş seçenek de birbirine benzer uzunlukta ve sayısal olarak düzenli aralıklı olduğundan, ortadaki seçenek olan C en 'merkezi' görünüşlü olduğu için seçildi.)."
+      "aciklama": "Konuyu bilmeyen Mal doğru buldu (Şıkların hiçbirinde ayırt edici bir ipucu yok; uzunlukları ve biçimleri birbirine çok benzediği için, yüzeysel olarak ortada duran C şıkkını seçtim.)."
      },
      {
       "kim": "Istatistik",
       "sebep": "olu_celdirici",
-      "aciklama": "Hiç seçilmeyen şık: A, B, D, E."
+      "aciklama": "Hiç seçilmeyen şık: A, E."
      }
     ],
     "duzeltme": null
@@ -2161,13 +2385,13 @@
    {
     "id": 9,
     "durum": "saglam",
-    "zorluk_p": 1.0,
-    "ayirt_edicilik_d": 0.0,
+    "zorluk_p": 0.42,
+    "ayirt_edicilik_d": 0.25,
     "sik_dagilimi": {
-     "A": 0,
-     "B": 10,
-     "C": 0,
-     "D": 0,
+     "A": 2,
+     "B": 5,
+     "C": 3,
+     "D": 2,
      "E": 0,
      "bos": 0
     },
@@ -2175,7 +2399,12 @@
      {
       "kim": "Istatistik",
       "sebep": "olu_celdirici",
-      "aciklama": "Hiç seçilmeyen şık: A, C, D, E."
+      "aciklama": "Hiç seçilmeyen şık: E."
+     },
+     {
+      "kim": "Istatistik",
+      "sebep": "iki_cevapli",
+      "aciklama": "Güçlü öğrencilerin 1/2'i D şıkkını seçti (anahtar B)."
      }
     ],
     "duzeltme": null
@@ -2183,34 +2412,29 @@
    {
     "id": 10,
     "durum": "saglam",
-    "zorluk_p": 0.9,
-    "ayirt_edicilik_d": 0.0,
+    "zorluk_p": 0.58,
+    "ayirt_edicilik_d": 1.0,
     "sik_dagilimi": {
-     "A": 0,
-     "B": 0,
+     "A": 1,
+     "B": 3,
      "C": 1,
      "D": 0,
-     "E": 9,
+     "E": 7,
      "bos": 0
     },
     "bulgular": [
      {
-      "kim": "Mal",
-      "sebep": "ipucu_veriyor",
-      "aciklama": "Konuyu bilmeyen Mal doğru buldu (Şıklar arasında en ortada duran (medyan) değer olduğu ve soruda ya da diğer şıklarda belirgin bir ipucu bulunmadığı için yüzeysel olarak en dengeli görünen seçenek E'dir.)."
-     },
-     {
       "kim": "Istatistik",
       "sebep": "olu_celdirici",
-      "aciklama": "Hiç seçilmeyen şık: A, B, D."
+      "aciklama": "Hiç seçilmeyen şık: D."
      }
     ],
     "duzeltme": null
    }
   ],
-  "ozet": "Tahmini sınıf ortalaması: 82,0.\n10 sorudan 0 tanesinde sorun buldum.\nTüm soruların cevap anahtarını tek tek hesapla doğruladım. Her sorunun tek doğru cevabı var ve soru metinlerinde belirsizlik yok. Bazı sorular sınıf için kolay çıktı (özellikle 5, 6, 8 ve 9. sorular), ama bu bir hata sayılmaz. Hiçbir soruya dokunmadım."
+  "ozet": "Tahmini sınıf ortalaması: 52,5.\n10 sorudan 0 tanesinde sorun buldum.\nTüm soruların cevap anahtarını kendim hesaplayarak kontrol ettim ve hepsi doğru çıktı, değişiklik yapmadım.\nSoru 4 için bir öğrenci, AE sırasının sabit olup olmadığını sormuştu. Cevap 48, hem AE hem EA sıralamasını zaten içeriyor, bu yüzden itiraz yersiz.\nBazı sorularda yanlış cevap verenler çoktu (ör. Soru 1). Bu, sorudaki bir hatadan değil, öğrencilerin işaret ya da hesap hatalarından kaynaklanıyor."
  },
- "kaydedildi": "2026-12-19T16:02:37+00:00",
+ "kaydedildi": "2026-12-19T16:15:45+00:00",
  "modeller": {
   "guclu": "claude-sonnet-5-5",
   "ucuz": "claude-haiku-5-5"

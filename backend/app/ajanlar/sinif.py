@@ -9,6 +9,9 @@ seviye (ne kadar bildiği) + kişilik (nasıl düşündüğü, nasıl yanıldı�
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import random
+from typing import Literal
 
 from pydantic import BaseModel
 
@@ -17,6 +20,42 @@ from ..modeller import OgrenciSonucu, Seviye, Soru, icerik
 from .ortak import Yayinci, gecerli_sik, kisalt, yayinla
 
 EN_AZ_MEVCUT, EN_COK_MEVCUT, VARSAYILAN_MEVCUT = 4, 20, 10
+
+# ---------- bilgi durumu (kodla) ----------
+# Model bildiğini "unutamıyor": "zayıfsın" demek yetmiyor, Temel öğrenci bile kolayca 100 alıyordu.
+# Bu yüzden hangi soruyu bilip bilmediğine kod karar verir; model yalnız NASIL yanılacağını (kişiliğe göre) seçer.
+BilgiDurumu = Literal["biliyor", "kismen", "bilmiyor", "sansli"]
+# (biliyor, kısmen biliyor, bilmiyor) olasılıkları
+BILGI_ORANLARI: dict[str, tuple[float, float, float]] = {
+    "guclu": (0.85, 0.15, 0.00),
+    "orta": (0.55, 0.35, 0.10),
+    "zayif": (0.30, 0.45, 0.25),
+}
+BILGI_TALIMATI: dict[str, str] = {
+    "biliyor": "Bu sorunun konusunu biliyorsun; normal çöz.",
+    "kismen": ("Bu sorunun konusunu KISMEN biliyorsun: öğrencilerin bu soruda sık yaptığı tipik bir hatayı yap "
+               "(kavramı karıştırmak, işlemin bir adımını atlamak, soruyu yarım okumak gibi; hatanın türünü "
+               "kişiliğin belirler) ve o hatanın götürdüğü YANLIŞ şıkkı seç."),
+    "bilmiyor": ("Bu sorunun konusunu BİLMİYORSUN: çözmeye çalışma. Doğru şıkkı seçme; yanlış şıklardan birini "
+                 "kişiliğine göre (sezgiyle, eleyerek ya da tanıdık görünene bakarak) işaretle."),
+    "sansli": ("Bu sorunun konusunu bilmiyorsun ama tahminin tutuyor: doğru şıkkı seç; gerekçen bir tahmin "
+               "gerekçesi olsun."),
+}
+
+
+def bilgi_durumu(sira: int, seviye: Seviye, soru: Soru) -> BilgiDurumu:
+    """Öğrencinin bu soruyu ne kadar bildiği. Sıra + soru id'siyle sabit tohumlu: aynı sınav aynı sonucu verir,
+    düzeltilen soru tekrar testte aynı öğrenciye aynı bilgi durumuyla gider."""
+    tohum = int(hashlib.sha256(f"{sira}:{soru.id}".encode()).hexdigest()[:12], 16)
+    r = random.Random(tohum)
+    biliyor, kismen, _ = BILGI_ORANLARI[seviye]
+    z = r.random()
+    if z < biliyor:
+        return "biliyor"
+    if z < biliyor + kismen:
+        return "kismen"
+    # Bilmeyen öğrenci tahmin eder; şık sayısına göre şansla tutturabilir.
+    return "sansli" if r.random() < 1 / len(soru.siklar) else "bilmiyor"
 
 SEVIYE_TARIFI: dict[str, str] = {
     "guclu": "Konuya hakim, çalışkan bir öğrencisin. Çoğu soruyu doğru yaparsın ama insansın: "
@@ -117,14 +156,16 @@ async def ogrenci_coz(ad: str, seviye: Seviye, sira: int, sorular: list[Soru],
     sistem = (f"Sen bir sınıftaki öğrencisin: {p['isim']}. {p['ayrinti']}\n"
               f"Seviyen: {SEVIYE_TARIFI[seviye]}\n"
               f"Kişiliğin ({p['kisilik_ad']}): {kisilik_tarifi}\n"
-              "Seviyen ne kadar doğru yapacağını, kişiliğin nasıl düşünüp nasıl yanılacağını belirler. "
-              "Sınavı bu öğrenci gibi çöz: kendi seviyenin üstünde performans gösterme. "
-              "Her soru için tek bir şık harfi ve çok kısa (en çok 1 cümle) gerekçe ver. "
+              "Kişiliğin nasıl düşünüp nasıl yanılacağını belirler. Her sorunun altında [Durumun: …] satırı "
+              "o soruyu ne kadar bildiğini söyler; buna KESİNLİKLE uy, kendi bilgin bu satırdan önce gelmez. "
+              "Her soru için tek bir şık harfi ve çok kısa (en çok 1 cümle), öğrencinin ağzından gerekçe ver; "
+              "gerekçede bu talimattan söz etme. "
               "'itiraz' alanı: soruda iki doğru şık, belirsizlik ya da şıklarda olmayan cevap gibi bir sorun "
-              "gördüğünde hocaya söyleyeceğin tek cümle; yoksa boş. "
+              "gördüğünde hocaya söyleyeceğin tek cümle; yoksa boş. Yalnız konusunu bildiğin soruda itiraz yazabilirsin. "
               f"{ITIRAZ_TARZI.get(p['kisilik'], ITIRAZ_VARSAYILAN)}"
               f"{ZAYIF_ITIRAZ if seviye == 'zayif' and p['kisilik'] != 'itirazci' else ''}")
-    metin = "\n\n".join(s.ogrenci_metni() for s in sorular)
+    durumlar = {s.id: bilgi_durumu(sira, seviye, s) for s in sorular}
+    metin = "\n\n".join(f"{s.ogrenci_metni()}\n[Durumun: {BILGI_TALIMATI[durumlar[s.id]]}]" for s in sorular)
     try:
         c = await llm.json_cagir(sistem, icerik(metin, sorular), SinavCevabi, sinif="ucuz", sicaklik=0.9)
     except LLMHatasi as e:

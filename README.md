@@ -32,10 +32,11 @@ Agent'lar (1 ana agent + 4 alt agent türü; istatistik düz kod). Parantez içi
 | **Zeki** (denetçi) | Soruyu adım adım çözer, hesabı `hesapla` aracına yaptırır | Yanlış cevap anahtarı |
 | **Karşıt** (denetçi) | Çözmez; anahtar dışında savunulabilir şık ya da belirsizlik arar | İki cevaplı / belirsiz soru |
 | **Mal** (arayüzde "Tembel", denetçi) | Konuyu bilmez; en uzun şık, kelime tekrarı gibi yüzeysel ipuçlarıyla tahmin eder (önce kod, gerekirse ucuz LLM) | Cevabı ele veren soru |
-| **Sınıf** (4–20 öğrenci) | Seviyesi (İleri / Orta / Temel) ve kişiliği (Titiz, İtirazcı, Aceleci, Ezberci, Sezgici, Kaygılı, Farklı düşünen, Eleyici) farklı, adı ve geçmişi olan öğrenciler sınavı çözer; gerekirse hocaya itiraz yazar | İstatistik: zorluk p, ayırt edicilik D, ölü çeldirici |
+| **Sınıf** (4–20 öğrenci) | Seviyesi (İleri / Orta / Temel) ve kişiliği (Titiz, İtirazcı, Aceleci, Ezberci, Sezgici, Kaygılı, Farklı düşünen, Eleyici) farklı, adı ve geçmişi olan öğrenciler sınavı çözer; gerekirse hocaya itiraz yazar. Hangi soruyu bildiğine **kod** karar verir (bkz. aşağı), model yalnız nasıl yanılacağını kişiliğe göre seçer | İstatistik: zorluk p, ayırt edicilik D, ölü çeldirici |
 
 - **Kullanılan LLM Sağlayıcı / Model:** Anthropic Claude. Güçlü roller (Başöğretmen, Zeki, Karşıt) `claude-sonnet-5-5`, ucuz roller (Sınıf, Mal) `claude-haiku-5-5`. Modeller sorulardaki grafik ve şekilleri görsel olarak okur. İstemci OpenAI uyumlu Chat Completions kullanır; sağlayıcı ve modeller yalnız `.env` ile değişir (rol başına ayrı sağlayıcı desteklenir).
 - **Agent Araçları (Tools):** Başöğretmen: `isaretle` (soruyu sebepleriyle şüpheli işaretler), `saglam_say`, `soruyu_duzelt` (metin/şık/anahtar), `tekrar_test_et` (düzeltilen soruyu ilgili denetçilere ve sınıfa yeniden çözdürür), `hesapla` (sympy ile güvenli hesap, `eval` yok), `bitir` (hocaya özet). Zeki de `hesapla` kullanır. Tarama (denetçiler + sınıf + istatistik) kodla paralel çalışır; teşhis, düzeltme ve tekrar test kararı Başöğretmen'dedir. Soru başına en çok 2 düzeltme.
+- **Bilgi durumu (kodla):** Dil modeli bildiğini "unutamaz"; "zayıf öğrencisin" demek yetmez, Temel öğrenciler bile 100 alıyordu. Bu yüzden kod her öğrenci ve soru için sabit tohumla bir durum seçer: **biliyor** (normal çözer), **kısmen** (o sorudaki tipik öğrenci hatasını yapar: kavram karıştırma, adım atlama, yarım okuma), **bilmiyor** (kişiliğine göre tahmin eder; şık sayısına göre şansla tutturabilir). Oranlar: İleri %85 / %15 / %0, Orta %55 / %35 / %10, Temel %30 / %45 / %25. Gerçek Claude ile zor matematik sınavında model durumlara 120 sorudan 120'sinde uydu; puanlar İleri 9/10, Orta 5–6, Temel 2–5.
 - **Kod korumaları:** İşaretlenmemiş soru düzeltilemez; test edilmeden ikinci düzeltme yapılamaz; düzeltmede anahtar şıklardan biri olmalı; şekle/grafiğe dayanan ama görseli gelmeyen soru değer uydurularak düzeltilemez ("görsel eksik" diye hocaya bırakılır).
 - **Çok Adımlı Akış:**
   1. Eğitmen sınav PDF'ini yükler. Tarayıcı soruları, şıkları, cevap anahtarını ve sorulara ait grafik/şekilleri ayıklar; eğitmen sınıf mevcudunu seviye gruplarına göre ayarlar.
@@ -55,7 +56,7 @@ Agent'lar (1 ana agent + 4 alt agent türü; istatistik düz kod). Parantez içi
 ## Teknoloji Yığını ve Sunucu Yayını
 
 - **Frontend:** React 19 + Vite 7, PDF.js (sınav tarayıcıda okunur; gömülü resimler konumlarına göre ilgili soruya bağlanır, en çok 800 px JPEG'e küçültülür), Lucide React, Manrope. Canlı akış `EventSource` (SSE). 12 birim testi (`cd frontend && node --test`).
-- **Backend:** Python 3.12, FastAPI + Uvicorn, httpx (OpenAI uyumlu LLM istemcisi: paralel çağrı sınırı, 429/5xx tekrar, JSON şema doğrulama, metin + görsel mesaj), pydantic, sympy, asyncpg. Canlı akış SSE (yeniden bağlanmada `Last-Event-ID`). 84 birim/entegrasyon testi (sahte LLM ile) ve elle hesaplanmış değerlerle 15 bağımsız istatistik testi.
+- **Backend:** Python 3.12, FastAPI + Uvicorn, httpx (OpenAI uyumlu LLM istemcisi: paralel çağrı sınırı, 429/5xx tekrar, JSON şema doğrulama, metin + görsel mesaj), pydantic, sympy, asyncpg. Canlı akış SSE (yeniden bağlanmada `Last-Event-ID`). 87 birim/entegrasyon testi (sahte LLM ile) ve elle hesaplanmış değerlerle 15 bağımsız istatistik testi.
 - **Veritabanı:** PostgreSQL 16. Sınavlar oluşturulunca, çalışmalar (tüm olay akışı + rapor) bitince yazılır; sunucu yeniden başlasa da rapor ve akış geri gelir. Canlı akış bellekte yürür; veritabanına ulaşılamazsa uygulama bellek içi çalışmaya devam eder (`/api/health` → `veritabani`).
 - **Deploy Yöntemi:** Sunucudaki Nginx (reverse proxy, HTTPS) + Docker Compose (PostgreSQL, backend, frontend, iç Nginx) tek sunucuda. SSE için `proxy_buffering off`. Adımlar: [deploy/KURULUM.md](deploy/KURULUM.md).
 - **Kullanılan Hazır Template / Starter / MCP (varsa):** Yok; şablon kullanılmadı.
@@ -86,7 +87,7 @@ Agent'lar (1 ana agent + 4 alt agent türü; istatistik düz kod). Parantez içi
 - Yalnız çoktan seçmeli sorular (2–6 şık), sınav başına 1–30 soru.
 - PDF metin tabanlı olmalı: tek sütun, "1. Soru … A) … B) …" biçimi; OCR yok, taranmış ya da fotoğrafı çekilmiş sınavlar okunmaz. Cevap anahtarı PDF sonunda "Cevap Anahtarı 1-B 2-A" biçiminde verilebilir, eksikler ekranda tamamlanır.
 - Görsel olarak yalnız PDF'e gömülü resimler bulunur; PDF'e çizgi olarak çizilmiş (vektör) şekiller soruya bağlanmaz.
-- Zorluk ve ortalama tahmini yaklaşık bir göstergedir; sistemin asıl amacı hatalı ve belirsiz soruları yakalamaktır. Yapay öğrencilerin "zayıf" taklidi model davranışına bağlıdır.
+- Zorluk ve ortalama tahmini yaklaşık bir göstergedir; sistemin asıl amacı hatalı ve belirsiz soruları yakalamaktır. Bilgi durumu oranları sabit varsayımdır; gerçek sınav sonuçlarıyla kalibre edilmemiştir.
 
 ## Yol Haritası
 
