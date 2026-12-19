@@ -1,7 +1,7 @@
 import {parse} from './parse.js'
 import {getDocument, GlobalWorkerOptions} from 'pdfjs-dist'
 import worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
-GlobalWorkerOptions.workerSrc = worker
+GlobalWorkerOptions.workerSrc = worker + '?v=2'
 
 export async function read(file) {
   const task=getDocument({data:await file.arrayBuffer(),isEvalSupported:false})
