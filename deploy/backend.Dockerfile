@@ -12,6 +12,8 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY app ./app
+# Elle çalıştırılan betikler (ör. Karşıt testi): docker compose exec backend python -m scripts.karsit_testi
+COPY scripts ./scripts
 
 # Root olarak çalışmasın.
 RUN useradd --system --no-create-home prova

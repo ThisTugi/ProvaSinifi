@@ -156,6 +156,19 @@ docker image prune -f
 
 `deploy/sunucu-nginx.conf` değiştiyse 6. adımdaki `cp` ve `nginx -t && systemctl reload nginx` tekrarlanır.
 
+## LLM anahtarı gelince
+
+```bash
+cd /opt/ProvaSinifi
+nano .env                                   # LLM_API_KEY, LLM_MODEL_GUCLU, LLM_MODEL_UCUZ, LLM_BASE_URL
+docker compose up -d backend                # yeni .env ile yeniden başlar
+curl -s http://127.0.0.1:8080/api/health    # "llm_ayarli": true
+docker compose exec backend python -m scripts.llm_deneme      # 3 çağrılık bağlantı denemesi
+docker compose exec backend python -m scripts.karsit_testi    # Karşıt testi (~18 çağrı, ~1 dk)
+```
+
+Karşıt testinin son satırı: `FİKİR KESİN`, `B PLANI düşünülmeli` ya da `KARAR VERİLEMEDİ` (API hatası).
+
 ## Sorun giderme
 
 | Belirti | Bakılacak yer |
