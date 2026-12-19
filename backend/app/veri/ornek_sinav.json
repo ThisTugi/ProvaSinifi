@@ -1,0 +1,41 @@
+{
+  "baslik": "Demo: 9. sınıf karma tarama sınavı",
+  "sorular": [
+    {
+      "id": 1,
+      "metin": "2x + 3 = 11 denkleminde x kaçtır?",
+      "siklar": {"A": "3", "B": "5", "C": "4", "D": "7"},
+      "anahtar": "B"
+    },
+    {
+      "id": 2,
+      "metin": "Aşağıdakilerden hangisi bir memelidir?",
+      "siklar": {"A": "Yunus", "B": "Köpekbalığı", "C": "Yarasa", "D": "Kurbağa"},
+      "anahtar": "A"
+    },
+    {
+      "id": 3,
+      "metin": "Fotosentez sırasında bitkiler atmosfere hangi gazı verir?",
+      "siklar": {"A": "Azot", "B": "Fotosentez sonucunda bitkiler atmosfere oksijen gazı verirler", "C": "Karbondioksit", "D": "Helyum"},
+      "anahtar": "B"
+    },
+    {
+      "id": 4,
+      "metin": "Bir üçgenin iç açılarının toplamı kaç derecedir?",
+      "siklar": {"A": "90", "B": "180", "C": "270", "D": "360"},
+      "anahtar": "B"
+    },
+    {
+      "id": 5,
+      "metin": "Aşağıdakilerden hangisi asal sayı değildir?",
+      "siklar": {"A": "2", "B": "13", "C": "21", "D": "29"},
+      "anahtar": "C"
+    },
+    {
+      "id": 6,
+      "metin": "Suyun deniz seviyesindeki kaynama noktası kaç °C'dir?",
+      "siklar": {"A": "90", "B": "100", "C": "110", "D": "120"},
+      "anahtar": "B"
+    }
+  ]
+}

@@ -3,8 +3,10 @@ import asyncio
 import json
 
 import httpx
+import pytest
 
 from app.basogretmen import EN_COK_DUZELTME, Basogretmen
+from app.llm import LLMHatasi
 from app.modeller import Soru
 from tests.sahte import Olaylar, govde, istemci, json_mesaj, mesaj
 
@@ -160,9 +162,8 @@ def test_duzeltme_hakki_siniri():
     assert r2.duzeltme.tekrar_test.startswith("sorun sürüyor")
 
 
-def test_llm_sinif_tamamen_cokerse_rapor_yine_uretilir():
-    sag = SahteSaglayici([[arac_cagrisi(1, "saglam_say", soru_id=1, gerekce="ok"),
-                           arac_cagrisi(2, "saglam_say", soru_id=2, gerekce="ok"),
-                           arac_cagrisi(3, "bitir", ozet="tamam")]], sinif_hata=True)
-    rapor, _ = calistir(sag)
-    assert rapor.turlar[0].ortalama == 0 and rapor.ozet == "tamam"
+def test_sinif_tamamen_cokerse_sahte_rapor_uretilmez():
+    sag = SahteSaglayici([], sinif_hata=True)
+    with pytest.raises(LLMHatasi, match="hiçbir öğrenci"):
+        calistir(sag)
+    assert sag.basogretmen_istekleri == []  # Başöğretmen boş veriyle çağrılmadı

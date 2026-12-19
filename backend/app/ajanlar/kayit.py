@@ -56,7 +56,7 @@ async def avcilari_calistir(soru: Soru, llm: LLMIstemcisi, avcilar: list[str] | 
         if isinstance(s, AvciSonucu):
             tamam.append(s)
         elif isinstance(s, (LLMHatasi, ValueError)):
-            await yayinla(yayinci, {"tip": "hata", "mesaj": f"{ad}, soru {soru.id}: {str(s)[:200]}"})
+            await yayinla(yayinci, {"tip": "hata", "mesaj": f"{ad}, soru {soru.id}: {str(s)[:200]}", "son": False})
         else:
             raise s
     return tamam

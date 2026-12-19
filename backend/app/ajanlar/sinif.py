@@ -65,6 +65,7 @@ async def ogrenci_coz(ad: str, seviye: Seviye, sira: int, sorular: list[Soru],
     try:
         c = await llm.json_cagir(sistem, metin, SinavCevabi, sinif="ucuz", sicaklik=0.9)
     except LLMHatasi as e:
+        await yayinla(yayinci, {"tip": "hata", "mesaj": f"{ad} cevap veremedi: {str(e)[:160]}", "son": False})
         return OgrenciSonucu(ad=ad, seviye=seviye, cevaplar={s.id: None for s in sorular}, hata=str(e)[:200])
 
     gelen = {c_.soru: c_ for c_ in c.cevaplar}

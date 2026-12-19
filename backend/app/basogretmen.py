@@ -166,7 +166,8 @@ class Basogretmen:
 
     async def _tarama(self) -> None:
         sorular = [k.orijinal for k in self.kayit.values()]
-        await self._olay({"tip": "basladi", "ogrenciler": avci_listesi(self.avcilar) + ogrenci_listesi(self.mevcut)})
+        await self._olay({"tip": "basladi", "sorular": [s.model_dump() for s in sorular],
+                          "ogrenciler": avci_listesi(self.avcilar) + ogrenci_listesi(self.mevcut)})
         for k in self.kayit.values():
             await self._durum(k, "bekliyor")
         await self._karar(f"Tarama başlıyor: {len(sorular)} soru, avcılar {', '.join(self.avcilar)}, "
@@ -177,8 +178,9 @@ class Basogretmen:
         )
         self.ogrenciler = ogrenciler
         ist = sinav_istatistigi(sorular, ogrenciler, self.gecme_notu)
-        if ist.ogrenci_sayisi == 0 and not any(avci_sonuclari):
-            raise LLMHatasi("Hiçbir öğrenci ya da avcı cevap veremedi (LLM ayarlarını kontrol edin).")
+        if ist.ogrenci_sayisi == 0:
+            # Sınıf yoksa ortalama/p/D anlamsız; sıfırlı sahte bir rapor üretme.
+            raise LLMHatasi("Sınıftan hiçbir öğrenci cevap veremedi (LLM servisi ya da ayarları sorunlu).")
         self.ist1 = ist
         for s, sonuclar in zip(sorular, avci_sonuclari):
             k = self.kayit[s.id]
@@ -421,7 +423,8 @@ class Basogretmen:
         try:
             await self._dongu()
         except LLMHatasi as e:
-            await self._olay({"tip": "hata", "mesaj": f"Başöğretmen: {kisalt(str(e), 200)}; kalan sorular kuralla kapatılıyor."})
+            await self._olay({"tip": "hata", "mesaj": f"Başöğretmen: {kisalt(str(e), 200)}; kalan sorular kuralla kapatılıyor.",
+                              "son": False})
         await self._kapat_kararsizlari()
         rapor = self._rapor()
         if len(rapor.turlar) > 1:
