@@ -2,38 +2,49 @@ import React from 'react'
 
 const traits='Yaramaz Çalışkan Sessiz Meraklı Hayalperest Aceleci Titiz Neşeli Dalgın Sorgulayıcı Sabırlı Şakacı Düşünceli Çekingen Konuşkan Dikkatli Heyecanlı Sakin İnatçı Girişken'.split(' ')
 const names='Efe Ada Can Defne Arda İpek Deniz Duru Tuna Naz Mert Asya Ali Su Cem Ece Alp Ela Kerem Nil'.split(' ')
-
-export function Portrait({i}) {
-  const n=i%5, hair=['#302d38','#673d30','#242f34','#a34a29','#503535'][n]
-  const shirt=['#ff8555','#ffcd53','#8cbfea','#bf9fea','#8ddbb6'][n]
-  const skin=['#ffbe86','#d68c59','#ffd0a5'][i%3]
-  return <svg viewBox="0 0 140 136" aria-hidden="true" stroke="#222e31" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" fill={hair}>
-    {i%2===1 && <><circle cx="70" cy="76" r="48"/><circle cx="90" cy="25" r="22"/></>}
-    <path fill={shirt} d="M18 134Q20 96 70 96T122 134Z"/>
-    <g transform={'rotate('+[-9,4,0,8,-4][n]+' 70 70)'}>
-      <path fill={skin} d="M30 60C11 53 12 84 32 82C41 119 99 119 108 82C128 84 129 53 110 60V46H30Z"/>
-      {n===0?<path d="M28 67Q6 38 29 29L19 17L49 20L57 5L69 17Q128 0 111 68L98 40L77 49L80 37L42 52Z"/>:
-      <path d="M28 67Q9 15 66 13Q120 9 111 67L95 41Q84 53 47 53L52 41Z"/>}
-      {[52,88].map(x=><g key={x}>
-        {n===1 && <circle cx={x} cy="70" r="16" fill="#ffffff50"/>}
-        {n===0&&x===88 || n===3 ? <path d={'M'+(x-5)+' 70q5 -7 10 0'} fill="none"/>:<ellipse cx={x} cy="70" rx="2" ry="4"/>}
-        <ellipse cx={x-5} cy="82" rx="7" ry="4" stroke="none" fill="#f08063"/>
-      </g>)}
-      {n===1&&<path d="M68 68h4"/>}
-      <path d={n===2?'M66 89h8':'M59 87q11 17 22 0Z'} fill="white"/>
-      {n===2&&<path d="M27 64C11 0 129 -2 113 64M23 57h9v26h-9q-13 -13 0 -26M117 57h-9v26h9q13 -13 0 -26" fill={shirt}/>}
+const hairStyles=[
+  'M4 9V4H6V2H8V3H11V1H13V3H17V5H19V10H16V7H13V8H10V6H8V9Z',
+  'M3 15V5H5V3H8V2H15V3H18V5H19V15H16V8H14V6H12V8H6V15Z',
+  'M4 10V4H6V2H16V4H18V10H16V8H6V10Z',
+  'M3 12V5H5V3H8V2H14V3H17V5H19V12H16V7H13V6H11V7H9V8H6V12Z'
+]
+function Pixel({i,teacher}){
+  const hair=teacher?'#61555a':['#4b3135','#9d4831','#293046','#522d29','#c88030'][i%5]
+  const skin=['#ffbf86','#e49a69','#ffcf99'][i%3]
+  const shirt=teacher?'#344460':['#cf5336','#238179','#4983c0','#a36091','#eca637'][i%5]
+  return <svg viewBox="0 0 22 23" shapeRendering="crispEdges" aria-hidden="true">
+    <path fill="#362637" d="M4 23V17H6V15H8V14H14V15H16V17H18V23Z"/>
+    <path fill={shirt} d="M5 23V17H8V16H14V17H17V23Z"/>
+    <path fill="#fff6d3" d="M8 16H14V17H13V18H12V19H10V18H9V17H8Z"/>
+    <g className="head">
+      <path fill="#332437" d="M4 6H18V9H19V13H17V15H15V16H7V15H5V13H3V9H4Z"/>
+      <path fill={skin} d="M6 5H16V10H18V12H16V14H14V15H8V14H6V12H4V10H6Z"/>
+      <path fill={hair} d={hairStyles[i%4]}/>
+      <path fill="#312335" d="M8 9h1v2H8zM13 9h1v2h-1zM10 13h2v1h-2z"/>
+      <path fill="#ed8461" d="M6 11h2v1H6zM14 11h2v1h-2z"/>
+      {(teacher||i%4===1)&&<path fill="none" stroke="#322739" d="M5.5 8.5h5v3h-5zM11.5 8.5h5v3h-5zM10 9.5h2"/>}
+      {!teacher&&i%4===2&&<path fill="#ebae33" d="M3 8h2v5H3zM17 8h2v5h-2zM4 4h1V3h1V2h10v1h1v1h1v1h-2V4H6v1H4z"/>}
+      {teacher&&<path fill="#665453" d="M8 12h6v1H8z"/>}
     </g>
-    <path d="M41 122l-2 11M99 122l2 11"/>
-    <path fill="#fffdf2" d="M17 135l18 -13l35 3l35 -3l18 13Z"/>
-    <path fill="#ffcf45" d="M93 130l17 -31l6 4l-20 29Z"/>
-    <ellipse fill={skin} cx="103" cy="128" rx="11" ry="6"/>
+    <path fill="#874b31" d="M0 19H22V23H0Z"/>
+    <path fill="#ffc36e" d="M1 19H21V22H1Z"/>
+    <path fill="#fff6de" d="M7 19H15V22H7Z"/>
+    <path fill={skin} d="M4 18H8V21H4ZM14 18H18V21H14Z"/>
+    <path fill="#673833" d="M13 21h1v-2h1v-2h1v-2h-1v1h-1v2h-1z"/>
   </svg>
 }
 
-export function Desk({i,answer}) {
-  return <article className="desk" style={{animationDelay:i*75+'ms'}}>
-    {answer&&<output key={answer.soru} title={answer.gerekce}>S{answer.soru} · {answer.cevap||'Boş'}</output>}
-    <Portrait i={i}/>
-    <div><b>{names[i]}</b><small>{traits[i]}</small></div>
+export function Desk({i,teacher=false,answer,running}){
+  const [talk,speak]=React.useState(false)
+  React.useEffect(()=>{
+    if(!answer)return
+    speak(true)
+    const timer=setTimeout(()=>speak(false),4500)
+    return ()=>clearTimeout(timer)
+  },[answer])
+  return <article className={'desk '+(teacher?'teacher':'')+(running?' active':'')} style={{animationDelay:i*45+'ms'}}>
+    {talk&&<output title={answer.gerekce}>{answer.gerekce||('S'+answer.soru+' · '+(answer.cevap||'Boş'))}</output>}
+    <Pixel i={i} teacher={teacher}/>
+    <div><b>{teacher?'Öğretmen':names[i]}</b>{!teacher&&<small>{traits[i]}</small>}</div>
   </article>
 }

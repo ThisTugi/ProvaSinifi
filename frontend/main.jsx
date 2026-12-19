@@ -1,10 +1,11 @@
 import React,{useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
-import {GraduationCap, ArrowRight, ArrowLeft, FileUp, PencilLine, BookOpen, Trash2, Plus, Minus, Users, Sparkles} from 'lucide-react'
+import {GraduationCap, ArrowRight, ArrowLeft, FileUp, PencilLine, BookOpen, Trash2, Plus, Minus, Users} from 'lucide-react'
 import '@fontsource-variable/manrope'
 import './style.css'
 import {api} from './api'
-import {Desk,Portrait} from './Students'
+import sample from './example.json'
+import {Desk} from './Students'
 
 const blank=()=>({metin:'',siklar:{A:'',B:'',C:'',D:''},anahtar:''})
 const next=text=><>{text}<ArrowRight/></>
@@ -42,9 +43,17 @@ function Editor({exam,set,submit}) {
 }
 
 function App(){
-  const [step,go]=useState(0), [exam,set]=useState(null), [count,size]=useState(10)
+  const preview=location.hash==='#sinif'
+  const [step,go]=useState(preview?4:0), [exam,set]=useState(preview?sample:null), [count,size]=useState(10)
   const [busy,wait]=useState(false), [err,error]=useState(''), [run,start]=useState(null)
   const [events,log]=useState([]), [report,show]=useState(null)
+  useEffect(()=>{
+    function openPreview(){
+      if(location.hash==='#sinif' && !run && step===0){set(sample);size(10);go(4)}
+    }
+    window.addEventListener('hashchange',openPreview)
+    return ()=>window.removeEventListener('hashchange',openPreview)
+  },[step,run])
   useEffect(()=>{window.scrollTo(0,0);error('')},[step])
   useEffect(()=>{
     if(!run)return
@@ -66,24 +75,20 @@ function App(){
   function edit(data){set(data);go(2)}
   const answers=events.filter(e=>e.tip==='ogrenci_cevapladi')
   const running=run&&!events.some(e=>e.tip==='bitti'||e.son)
+  if(!step)return <main className="landing">
+    <div className="cover">
+      <img src={new URL('./desk.png',import.meta.url).href} alt="Prova Sınıfı · Öğretmenin çalışma masası"/>
+      <button aria-label="Sınav Oluştur" onClick={()=>go(1)}/>
+    </div>
+    <button className="peek" onClick={()=>{set(sample);size(10);go(4)}}>Örnek sınıfı gör <ArrowRight size={16}/></button>
+  </main>
   return <>
     <header><div className="row">
       <strong><GraduationCap size={32}/> Prova Sınıfı</strong>
       {step>0&&<small>{['','01 · Sorular','01 · Sorular','02 · Mevcut','03 · Sınıf'][step]}</small>}
     </div></header>
     <main>
-      {step>0&&!running&&<button className="back" disabled={busy} onClick={()=>{start(null);log([]);show(null);go(step-1)}}><ArrowLeft/> Geri</button>}
-      {!step&&<div className="hero">
-        <div><span className="tag"><Sparkles size={17}/> Yapay zekâ destekli sınav provası</span>
-        <h1>Sınavını önce<br/><em>sınıfımız</em> çözsün.</h1>
-        <p>Sorularını yükle, sınıfını oluştur. Öğrencilerin sınava girmeden önce hatalı ve belirsiz soruları keşfet.</p>
-        <button className="primary" onClick={()=>go(1)}>{next('Prova başlat')}</button></div>
-        <div className="scene" aria-hidden="true">
-          <div className="board"><span>Bugün prova var!</span><div>△  &nbsp; a² + b² = c² &nbsp; ☆</div></div>
-          <div className="trio">{[0,1,2].map(i=><Portrait key={i} i={i}/>)}</div>
-          <div className="wood"/>
-        </div>
-      </div>}
+      {step>0&&!running&&<button className="back" disabled={busy} onClick={()=>{history.replaceState(null,"",location.pathname);start(null);log([]);show(null);go(step-1)}}><ArrowLeft/> Geri</button>}
       {step===1&&<>
         <h1>Soruları nasıl ekleyelim?</h1>
         <p>Her yöntemde soruları ve cevap anahtarını düzenleyebilirsin.</p>
@@ -95,7 +100,7 @@ function App(){
             }}/>
           </label>
           <button className="method" disabled={busy} onClick={()=>edit({baslik:'',sorular:[blank()]})}><PencilLine/><b>Elle oluştur</b><span>Soruları tek tek yaz ve doğru şıkları işaretle.</span><ArrowRight/></button>
-          <button className="method" disabled={busy} onClick={()=>perform(async()=>edit(await api.example()))}><BookOpen/><b>Örnek sınavı yükle</b><span>Hazır sorularla sınıfın nasıl çalıştığını gör.</span><ArrowRight/></button>
+          <button className="method" disabled={busy} onClick={()=>perform(async()=>edit(await api.example().catch(()=>sample)))}><BookOpen/><b>Örnek sınavı yükle</b><span>Hazır sorularla sınıfın nasıl çalıştığını gör.</span><ArrowRight/></button>
         </div>
         {exam&&<button onClick={()=>go(2)} disabled={busy}>Taslağa dön <ArrowRight/></button>}
       </>}
@@ -110,12 +115,12 @@ function App(){
         <div className="row"><button aria-label="Azalt" disabled={count===4} onClick={()=>size(count-1)}><Minus/></button><strong>{count}</strong><button aria-label="Artır" disabled={count===20} onClick={()=>size(count+1)}><Plus/></button></div>
         <input type="range" min="4" max="20" aria-label="Öğrenci sayısı" value={count} onChange={e=>size(+e.target.value)}/>
         <div className="row"><small>4 öğrenci</small><small>20 öğrenci</small></div>
-        <button className="primary" onClick={()=>go(4)}><Users/> Öğrencileri çağır</button>
+        <button className="primary" onClick={()=>go(4)}><Users/> Sınıfa geç</button>
       </section>}
       {step===4&&<>
         <div className="board row"><div><h2>{exam.baslik}</h2>{count} öğrenci · {exam.sorular.length} soru</div>
         {!run?<button className="primary" disabled={busy} onClick={()=>perform(async()=>start(await api.start(exam,count)))}>{next('Sınavı başlat')}</button>:running?'Prova sürüyor…':'Prova sona erdi'}</div>
-        <div className="classroom"><div className="seats">{Array.from({length:count},(_,i)=><Desk key={i} i={i} answer={answers.find(a=>a.ogrenci==='Ogrenci-'+(i+1))}/>)}</div>
+        <div className="classroom"><div className="room"><Desk teacher i={20}/><div className="seats">{Array.from({length:count},(_,i)=><Desk key={i} i={i} running={running} answer={answers.find(a=>a.ogrenci==='Ogrenci-'+(i+1))}/>)}</div></div>
         <aside className="paper"><b>Başöğretmen</b>
           {!events.length&&<p>{run?'Bağlanıyor…':'Sınıf hazır. Sınav başladığında kararlar burada görünecek.'}</p>}
           {events.filter(e=>e.tip==='karar'||e.tip==='duzeltildi').map((e,i)=><p key={i}>{e.metin||e.aciklama}</p>)}
@@ -130,3 +135,5 @@ function App(){
   </>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
+
