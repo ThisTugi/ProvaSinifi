@@ -10,4 +10,4 @@ Geliştirmede ekip sunucusuna bağlanmak için frontend/.env.local dosyasında P
 
 Öğrenci puanlarında her sorunun yalnız ilk yanıtı kullanılır. İlk istatistikten sonra Başöğretmen kararları ve düzeltmeleri canlı izlenir. Akış bittiğinde rapor alınır. Önce ve sonra ortalamaları sunucudan gelir. Özel dağılım tahmini, verisi tam öğrencilerin grup ortalamalarını ağırlıklandırır. Eksik gruba pozitif ağırlık verilirse tahmin gösterilmez. Sunucuya yalnız toplam mevcut gönderilir.
 
-LLM kullanmadan denemek için Hakkında bölümünde “Kayıtlı sınav demosunu izle” seçilir. Bu işlem `POST /api/kayitlar/zor2/oynat?hiz=4` ile kaydı başlatır. 2, 3 ve 5. soruların düzeltmeleri ile 1, 4 ve 6. soruların sağlam olduğu Soru analizi bölümünde görünür.
+“Örnek sınavı aç” ile example.json içindeki 10 matematik sorusu ve cevap anahtarı incelenebilir. “Sonuçları getir” canlı analiz başlatır.

@@ -57,6 +57,17 @@
 .setup footer>svg{width:80px;height:54px;color:var(--green);stroke-width:1}
 .setup .keys{text-align:left;max-width:840px;margin:30px auto}
 .setup .keys legend{color:var(--green)}
+.samplePreview{text-align:left;border-top:1px solid #afc2b8;margin-top:30px;padding-top:20px}
+.samplePreview h2{margin:0 0 15px}
+.questionPicker,.sampleOptions{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.questionPicker{max-width:620px}
+.questionPicker button{justify-content:center;min-height:44px;border:1px solid #afc2b8;border-radius:6px;padding:0;font-size:18px}
+.questionPicker button[aria-pressed=true]{background:var(--green);color:white}
+.sampleOptions{grid-template-columns:repeat(4,1fr);max-width:820px}
+.sampleOptions span{display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid #ccd6d1;border-radius:6px}
+.sampleOptions .correctOption{color:var(--green);background:#eaf4ed;border-color:var(--green);font-weight:bold}
+.samplePreview summary{cursor:pointer;color:var(--green);margin-top:20px}
+@media(max-width:600px){.questionPicker{grid-template-columns:repeat(5,1fr)}.sampleOptions{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:950px){
 .academic nav .brand{border:0;padding:0}
 .how{flex-wrap:wrap}.how h2{width:100%;border:0}

@@ -1,41 +1,65 @@
 {
-  "baslik": "Demo: 9. sınıf karma tarama sınavı",
+  "baslik": "8. sınıf matematik denemesi",
   "sorular": [
     {
       "id": 1,
-      "metin": "2x + 3 = 11 denkleminde x kaçtır?",
-      "siklar": {"A": "3", "B": "5", "C": "4", "D": "7"},
-      "anahtar": "B"
+      "metin": "3(x − 2) + 4 = 19 denkleminde x kaçtır?",
+      "siklar": {"A":"5","B":"6","C":"7","D":"9"},
+      "anahtar": "C"
     },
     {
       "id": 2,
-      "metin": "Aşağıdakilerden hangisi bir memelidir?",
-      "siklar": {"A": "Yunus", "B": "Köpekbalığı", "C": "Yarasa", "D": "Kurbağa"},
+      "metin": "Bir kırtasiyede 240 TL’ye satılan bir çantaya %15 indirim uygulanıyor. Çantanın indirimli fiyatı kaç TL’dir?",
+      "siklar": {"A":"204","B":"210","C":"216","D":"225"},
       "anahtar": "A"
     },
     {
       "id": 3,
-      "metin": "Fotosentez sırasında bitkiler atmosfere hangi gazı verir?",
-      "siklar": {"A": "Azot", "B": "Fotosentez sonucunda bitkiler atmosfere oksijen gazı verirler", "C": "Karbondioksit", "D": "Helyum"},
-      "anahtar": "B"
+      "metin": "Bir otobüs durağından iki farklı hattın otobüsleri sırasıyla 12 ve 18 dakikada bir kalkıyor. İki otobüs saat 08.00’de birlikte kalktığına göre bir sonraki ortak kalkış saati kaçtır?",
+      "siklar": {"A":"08.18","B":"08.24","C":"08.30","D":"08.36"},
+      "anahtar": "D"
     },
     {
       "id": 4,
-      "metin": "Bir üçgenin iç açılarının toplamı kaç derecedir?",
-      "siklar": {"A": "90", "B": "180", "C": "270", "D": "360"},
+      "metin": "√72 − √8 işleminin sonucu kaçtır?",
+      "siklar": {"A":"2√2","B":"4√2","C":"6√2","D":"8√2"},
       "anahtar": "B"
     },
     {
       "id": 5,
-      "metin": "Aşağıdakilerden hangisi asal sayı değildir?",
-      "siklar": {"A": "2", "B": "13", "C": "21", "D": "29"},
-      "anahtar": "C"
+      "metin": "Bir torbada 5 kırmızı, 3 mavi ve 2 yeşil bilye vardır. Torbadan rastgele çekilen bir bilyenin mavi olmama olasılığı kaçtır?",
+      "siklar": {"A":"1/5","B":"3/10","C":"1/2","D":"7/10"},
+      "anahtar": "D"
     },
     {
       "id": 6,
-      "metin": "Suyun deniz seviyesindeki kaynama noktası kaç °C'dir?",
-      "siklar": {"A": "90", "B": "100", "C": "110", "D": "120"},
+      "metin": "Dikdörtgen biçimindeki bir bahçenin çevresi 54 metredir. Uzun kenarı kısa kenarından 5 metre daha uzundur. Bahçenin alanı kaç metrekaredir?",
+      "siklar": {"A":"154","B":"165","C":"176","D":"187"},
+      "anahtar": "C"
+    },
+    {
+      "id": 7,
+      "metin": "Bir veri grubundaki beş sayının aritmetik ortalaması 18’dir. Bu gruptan 26 sayısı çıkarıldığında kalan dört sayının aritmetik ortalaması kaç olur?",
+      "siklar": {"A":"16","B":"17","C":"19","D":"20"},
+      "anahtar": "A"
+    },
+    {
+      "id": 8,
+      "metin": "Bir bisiklet kiralama şirketi 30 TL başlangıç ücreti ve her saat için 12 TL alıyor. Toplam 114 TL ödeyen bir kişi bisikleti kaç saat kiralamıştır?",
+      "siklar": {"A":"6","B":"7","C":"8","D":"9"},
       "anahtar": "B"
+    },
+    {
+      "id": 9,
+      "metin": "Düz bir zeminde duvara dayanan 10 metre uzunluğundaki bir merdivenin alt ucu duvardan 6 metre uzaktadır. Duvar zemine dik olduğuna göre merdivenin üst ucu yerden kaç metre yüksektedir?",
+      "siklar": {"A":"4","B":"6","C":"8","D":"9"},
+      "anahtar": "C"
+    },
+    {
+      "id": 10,
+      "metin": "Bir depodaki suyun önce 1/4’ü, ardından kalan suyun 1/3’ü kullanılıyor. Depoda 90 litre su kaldığına göre başlangıçta kaç litre su vardı?",
+      "siklar": {"A":"135","B":"150","C":"162","D":"180"},
+      "anahtar": "D"
     }
   ]
 }

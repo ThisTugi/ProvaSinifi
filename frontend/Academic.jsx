@@ -1,9 +1,9 @@
-import React,{useRef} from 'react'
+import React,{useRef,useState} from 'react'
 import {BookOpen,Upload,ArrowRight,ArrowLeft,FileText,Check,Plus,Minus} from 'lucide-react'
 import Distribution from './Distribution'
 import './academic.css'
 
-export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,analyze,mix,change,replay}){
+export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,analyze,mix,change,isSample}){
   const file=useRef(null)
   const home=()=>{history.replaceState(null,'',location.pathname);go(0);window.scrollTo(0,0)}
   const upload=()=>file.current.click()
@@ -51,14 +51,33 @@ export function Academic({exam,set,count,size,step,go,busy,error,onFile,preview,
             <a href="mailto:tugrahn7@gmail.com">tugrahn7@gmail.com</a>
           </div>
         </div>
-        <button disabled={busy} onClick={replay}>Kayıtlı sınav demosunu izle →</button>
         <button disabled={busy} onClick={home}>Başa dön ↑</button>
       </section>
-    </main>:<Setup {...{exam,set,count,size,home,analyze,busy,mix,change}}/>}
+    </main>:<Setup {...{exam,set,count,size,home,analyze,busy,mix,change,isSample}}/>}
   </div>
 }
 
-function Setup({exam,set,count,size,home,analyze,busy,mix,change}){
+function SamplePreview({questions}){
+  const [index,select]=useState(0)
+  const q=questions[index]
+  return <section className="samplePreview" aria-label="Örnek sınav soruları">
+    <h2>Sınav soruları</h2>
+    <div className="questionPicker">{questions.map((item,i)=>
+      <button key={item.id} aria-label={item.id+'. soru'} aria-pressed={i===index} onClick={()=>select(i)}>{item.id}</button>
+    )}</div>
+    <div aria-live="polite">
+      <p><b>{q.id}.</b> {q.metin}</p>
+      <div className="sampleOptions">{Object.entries(q.siklar).map(([key,text])=>
+        <span key={key} className={key===q.anahtar?'correctOption':undefined}>{key}) {text}{key===q.anahtar&&<Check aria-label="Doğru cevap" size={18}/>}</span>
+      )}</div>
+    </div>
+    <details><summary>Cevap anahtarı</summary>
+      <p>{questions.map(item=>item.id+'-'+item.anahtar).join(' · ')}</p>
+    </details>
+  </section>
+}
+
+function Setup({exam,set,count,size,home,analyze,busy,mix,change,isSample}){
   const missing=exam.sorular.some(q=>!q.anahtar)
   return <main className="setup">
     <button className="return" disabled={busy} onClick={home}><ArrowLeft/>Geri</button>
@@ -77,6 +96,7 @@ function Setup({exam,set,count,size,home,analyze,busy,mix,change}){
       </section>
       <Distribution {...{count,mix,change,busy}}/>
     </div>
+    {isSample&&<SamplePreview questions={exam.sorular}/>}
     {!!exam.missing?.length&&<fieldset className="keys">
       <legend>Eksik cevap anahtarı</legend>
       {exam.sorular.filter(q=>exam.missing.includes(q.id)).map(q=>

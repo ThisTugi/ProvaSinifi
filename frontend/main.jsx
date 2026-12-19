@@ -42,24 +42,14 @@ function App(){
     set({...data,missing:data.sorular.filter(q=>!q.anahtar).map(q=>q.id)})
     go(1)
   }
-  function begin(id,n){
-    setRunCount(n);log([]);setReport(null);start(id);go(2)
-  }
-  function replay(){
-    perform(async()=>{
-      const {sinav_id,calisma_id}=await api.replay()
-      const data=await api.exam(sinav_id)
-      set(data);change(null);begin(calisma_id,0)
-    })
-  }
   function analyze(){
     perform(async()=>{
       const id=await api.start({baslik:exam.baslik,sorular:exam.sorular},count)
-      begin(id,count)
+      setRunCount(count);log([]);setReport(null);start(id);go(2)
     })
   }
-  if(step===2)return <Results {...{exam,runCount,events,report,err,mix}} back={()=>{start(null);go(runCount?1:0)}}/>
-  return <Academic {...{exam,set,count,size,step,go,busy,analyze,mix,change,replay}} error={err}
+  if(step===2)return <Results {...{exam,runCount,events,report,err,mix}} back={()=>{start(null);go(1)}}/>
+  return <Academic {...{exam,set,count,size,step,go,busy,analyze,mix,change}} isSample={exam===sample} error={err}
     onFile={file=>perform(async()=>upload(await (await import('./pdf')).read(file)))}
     preview={()=>{set(sample);size(10);go(1)}}/>
 }

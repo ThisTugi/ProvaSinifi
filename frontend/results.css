@@ -12,7 +12,6 @@
 .results strong{display:inline;font-size:inherit;letter-spacing:normal}
 .results .examText strong{display:block}
 .analysisTitle span+span:before{content:'→ ';font-weight:400}
-.academic #hakkinda button+button{margin-top:14px}
 .decisionLog,.impact,.analysis,.studentCard,.results .finalExam{padding:20px;margin-top:16px;border:1px solid #c5d4c9;border-radius:10px;background:#fff}
 .decisionLog>b,.impact b,.finalExam summary{color:var(--green)}
 .decisionLog p,.reportSummary{white-space:pre-line}

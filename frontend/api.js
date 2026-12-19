@@ -10,7 +10,6 @@ async function request(path, body) {
 }
 
 export const api = {
-  replay: () => request('kayitlar/zor2/oynat?hiz=4', {}),
   example: () => request('ornek-sinav'),
   exam: id => request('sinav/' + encodeURIComponent(id)),
   async start(exam, sinif_mevcudu) {
