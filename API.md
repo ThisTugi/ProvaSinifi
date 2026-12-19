@@ -1,4 +1,4 @@
-# API sözleşmesi (taslak)
+# API sözleşmesi
 
 Backend ile frontend arasındaki tek doğru kaynak. Değiştiren kişi diğerlerine haber verir. Tüm yollar `/api` altında.
 
@@ -9,23 +9,30 @@ Backend ile frontend arasındaki tek doğru kaynak. Değiştiren kişi diğerler
 { "id": 3, "metin": "…", "siklar": { "A": "…", "B": "…", "C": "…", "D": "…" }, "anahtar": "B" }
 ```
 
+Soru kuralları: `id` sınav içinde tekil tam sayı; `metin` 1–2000 karakter; 2–6 şık, harfler tek büyük harf (`A`…`F`), şık metni 1–500 karakter; `anahtar` şıklardan biri. Sınavda 1–30 soru, `baslik` en çok 200 karakter.
+
+Hata cevapları: `{ "detail": "…" }` (FastAPI). 404 bulunamadı, 422 geçersiz gövde, 429 aynı anda çok fazla çalışma, 503 LLM ayarlı değil.
+
 ## Uç noktalar
 
 | Yöntem | Yol | Gövde / Cevap |
 |---|---|---|
 | POST | `/api/sinav` | `{ "baslik": "…", "sorular": [Soru] }` → `{ "sinav_id": "…" }` |
-| GET | `/api/sinav/{id}` | Sınav + son rapor |
-| POST | `/api/sinav/{id}/calistir` | `{ "hedef_ortalama": [50, 60] }` (isteğe bağlı) → `{ "calisma_id": "…" }` |
+| GET | `/api/sinav/{id}` | `{ "sinav_id", "baslik", "sorular": [Soru], "son_calisma_id": "…" \| null, "son_rapor": Rapor \| null }` |
+| POST | `/api/sinav/{id}/calistir` | Gövde tamamen isteğe bağlı: `{ "hedef_ortalama": [50, 60], "sinif_mevcudu": 10, "avcilar": ["Zeki", "Karsit", "Mal"] }` → `{ "calisma_id": "…" }` |
 | GET | `/api/calisma/{id}/akis` | SSE olay akışı (aşağıda) |
-| GET | `/api/calisma/{id}/rapor` | Rapor JSON'u |
-| GET | `/api/ornek-sinav` | Demo için hazır sınav (yalnız sorular; cevaplar canlı üretilir) |
+| GET | `/api/calisma/{id}/rapor` | 200 Rapor JSON'u; çalışma sürüyorsa 202 `{ "durum": "calisiyor" }`; hata ile bittiyse 200 `{ "durum": "hata", "mesaj": "…" }` |
+| GET | `/api/ornek-sinav` | Demo için hazır sınav `{ "baslik", "sorular": [Soru] }` (yalnız sorular ve anahtar; öğrenci cevapları canlı üretilir) |
+| GET | `/api/health` | `{ "durum": "ok", "llm_ayarli": true, … }` |
+
+`/calistir` alanları: `sinif_mevcudu` 4–20 (varsayılan 10; %20 güçlü, %30 zayıf, kalan orta). `avcilar` `Zeki` / `Karsit` / `Mal` alt kümesi (varsayılan hepsi). `hedef_ortalama` yalnız Başöğretmen'e bağlam olarak verilir.
 
 ## SSE olayları
 
-Her olay `data:` satırında tek JSON; `tip` alanına göre ayrılır.
+Her olay `id: <sıra>` ve `data:` satırında tek JSON; `tip` alanına göre ayrılır. Akışa sonradan bağlanan ya da kopup yeniden bağlanan istemci baştan (ya da `Last-Event-ID`'den sonra) tüm olayları alır. 15 sn'de bir `: canli` yorum satırı gelir. Akış `bitti` ya da `son: true` olan `hata` olayıyla kapanır.
 
 ```json
-{ "tip": "basladi", "ogrenciler": [ { "ad": "Zeki", "rol": "avci" }, { "ad": "Ogrenci-1", "rol": "sinif", "seviye": "guclu" } ] }
+{ "tip": "basladi", "sorular": [Soru], "ogrenciler": [ { "ad": "Zeki", "rol": "avci" }, { "ad": "Ogrenci-1", "rol": "sinif", "seviye": "guclu" } ] }
 { "tip": "ogrenci_cevapladi", "ogrenci": "Mal", "soru": 3, "cevap": "C", "gerekce": "En uzun şık bu." }
 { "tip": "karar", "metin": "3. soruyu işaretledim: Karşıt B'yi de savundu, güçlüler B/D'ye bölündü.", "arac": "avcilari_calistir" }
 { "tip": "soru_durumu", "soru": 3, "durum": "supheli", "sebepler": ["iki_cevapli"] }
@@ -33,8 +40,13 @@ Her olay `data:` satırında tek JSON; `tip` alanına göre ayrılır.
 { "tip": "soru_durumu", "soru": 3, "durum": "saglam" }
 { "tip": "istatistik", "tur": 1, "ortalama": 34.0, "aralik": [28, 41] }
 { "tip": "bitti", "rapor_url": "/api/calisma/{id}/rapor" }
-{ "tip": "hata", "mesaj": "…" }
+{ "tip": "hata", "mesaj": "…", "son": false }
 ```
+
+- `ogrenci_cevapladi.cevap` `null` olabilir (öğrenci boş bıraktı / geçersiz cevap). Avcı adları: `Zeki`, `Karsit`, `Mal`; sınıf: `Ogrenci-1`…`Ogrenci-N`. Tekrar testte aynı öğrenciler aynı soruya yeniden cevap verir.
+- `karar.arac`: `avcilari_calistir` | `istatistik_hesapla` | `isaretle` | `saglam_say` | `soruyu_duzelt` | `tekrar_test_et` | `kural` | `bitir`.
+- `istatistik` tur 1 taramadan sonra; düzeltme yapıldıysa tur 2 en sonda.
+- `hata` `son: false` ise uyarıdır (bir avcı ya da öğrenci düştü), akış sürer; `son: true` ise çalışma bitmiştir.
 
 `durum`: `bekliyor` | `supheli` | `duzeltiliyor` | `saglam`.
 `sebepler`: `yanlis_anahtar` | `iki_cevapli` | `belirsiz` | `ipucu_veriyor` | `negatif_ayirt_edicilik` | `olu_celdirici`.
@@ -47,10 +59,15 @@ Her olay `data:` satırında tek JSON; `tip` alanına göre ayrılır.
   "turlar": [ { "tur": 1, "ortalama": 34.0, "aralik": [28, 41], "gecme_orani": 0.3 } ],
   "sorular": [
     { "id": 3, "durum": "saglam", "zorluk_p": 0.55, "ayirt_edicilik_d": 0.4,
-      "sik_dagilimi": { "A": 1, "B": 5, "C": 0, "D": 4 },
+      "sik_dagilimi": { "A": 1, "B": 5, "C": 0, "D": 4, "bos": 0 },
       "bulgular": [ { "kim": "Karsit", "sebep": "iki_cevapli", "aciklama": "…" } ],
-      "duzeltme": { "eski": Soru, "yeni": Soru } }
+      "duzeltme": { "eski": Soru, "yeni": Soru, "aciklama": "…", "tekrar_test": "temiz" } }
   ],
   "ozet": "Başöğretmen'in yorumu (metin)"
 }
 ```
+
+- `turlar`: düzeltme yoksa yalnız tur 1; varsa tur 2 (düzeltilmiş sınavla).
+- `durum` son hâl: `saglam` ya da `supheli` (düzeltilemedi, hoca bakmalı).
+- `duzeltme` düzeltilmeyen soruda `null`. `tekrar_test`: `"temiz"` | `"sorun sürüyor: …"` | `"test edilemedi"`.
+- `ayirt_edicilik_d` sınıfta güçlü ya da zayıf öğrenci kalmadıysa `null`. `kim` değerlerine `Istatistik` de eklenir.
