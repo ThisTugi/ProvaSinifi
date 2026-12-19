@@ -256,3 +256,25 @@ def test_bos_ucuz_env_satirlari_ayarlari_bozmaz(tmp_path):
     env.write_text("LLM_UCUZ_BASE_URL=\nLLM_UCUZ_API_KEY=\nLLM_UCUZ_JSON_MODU=\n", encoding="utf-8")
     a = Ayarlar(_env_file=env)
     assert a.llm_ucuz_json_modu is None and not a.llm_ucuz_ayri
+
+
+def test_temperature_reddedilirse_cikarip_tekrarlar_ve_hatirlar():
+    """Claude 5.5 (OpenAI uyumlu uç): `temperature` is deprecated → 400. Bir kez öğrenilir."""
+    gelen = []
+
+    def isleyici(istek: httpx.Request):
+        g = json.loads(istek.content)
+        gelen.append(g)
+        if "temperature" in g:
+            return httpx.Response(400, json={"error": {"message": "`temperature` is deprecated for this model."}})
+        return _cevap('{"cevap": "A", "gerekce": "x"}')
+
+    async def calis():
+        c = _istemci(isleyici)
+        try:
+            await c.sohbet([{"role": "user", "content": "1"}], sicaklik=0.5)
+            await c.sohbet([{"role": "user", "content": "2"}], sicaklik=0.5)
+        finally:
+            await c.kapat()
+    asyncio.run(calis())
+    assert ["temperature" in g for g in gelen] == [True, False, False]

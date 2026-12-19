@@ -71,6 +71,8 @@ class _UcNokta:
                  zaman: httpx.Timeout, transport: httpx.AsyncBaseTransport | None) -> None:
         self.anahtar = anahtar
         self.json_modu = json_modu
+        # Sağlayıcı temperature'ı reddederse (ör. Claude 5.5: "deprecated") bir kez öğrenilir, sonra gönderilmez.
+        self.sicaklik_destekli = True
         self.sinir = asyncio.Semaphore(paralel)
         self.http = httpx.AsyncClient(base_url=base_url.rstrip("/"), timeout=zaman, transport=transport)
 
@@ -138,13 +140,13 @@ class LLMIstemcisi:
         `model` verilirse `sinif`ın yerine o model kullanılır (model yoklama için)."""
         if not self.a.llm_ayarli:
             raise LLMHatasi("LLM ayarlı değil: .env içinde LLM_API_KEY, LLM_BASE_URL ve LLM_MODEL_GUCLU gerekli.")
+        uc = self.uc_nokta(sinif)
         govde: dict[str, Any] = {"model": model or self.model_adi(sinif), "messages": mesajlar}
         if araclar:
             govde["tools"] = araclar
-        uc = self.uc_nokta(sinif)
         if json_modu and uc.json_modu:
             govde["response_format"] = {"type": "json_object"}
-        if sicaklik is not None and self.a.llm_sicaklik:
+        if sicaklik is not None and self.a.llm_sicaklik and uc.sicaklik_destekli:
             govde["temperature"] = sicaklik
         if en_cok_token is not None:
             govde["max_tokens"] = en_cok_token
@@ -168,6 +170,12 @@ class LLMIstemcisi:
                 son_hata = f"HTTP {yanit.status_code}"
                 if yanit.status_code == 429 and any(k in yanit.text.lower() for k in KALICI_429):
                     raise LLMHatasi("LLM hesabında bakiye/paket yok (HTTP 429, kalıcı); tekrar denenmedi.")
+                if (yanit.status_code == 400 and "temperature" in govde
+                        and "temperature" in yanit.text.lower()):
+                    log.warning("Sağlayıcı temperature kabul etmiyor; bundan sonra gönderilmeyecek.")
+                    uc.sicaklik_destekli = False
+                    govde.pop("temperature")
+                    continue  # aynı denemeyi beklemeden temperature'sız tekrarla
                 if yanit.status_code not in TEKRAR_DURUM_KODLARI:
                     # 400/401/403/404: tekrar denemenin anlamı yok. Gövdeyi kısaltıp ver (anahtar içermez).
                     raise LLMHatasi(f"{son_hata}: {yanit.text[:300]}")
