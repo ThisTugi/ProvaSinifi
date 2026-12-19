@@ -13,12 +13,13 @@ export default function Distribution({count,mix,change,busy}){
       <div className="group" key={key}>
         <i/>{label}
         <div className="adjust">
-          <button aria-label={label+' azalt'} disabled={busy||!values[key]} onClick={()=>change(adjust(values,key,-1))}><Minus/></button>
+          <button aria-label={label+' azalt'} disabled={busy||count<=4||!values[key]} onClick={()=>change(adjust(values,key,-1))}><Minus/></button>
           <output>{values[key]}</output>
-          <button aria-label={label+' artır'} disabled={busy||values[key]===count} onClick={()=>change(adjust(values,key,1))}><Plus/></button>
+          <button aria-label={label+' artır'} disabled={busy||count>=20} onClick={()=>change(adjust(values,key,1))}><Plus/></button>
         </div>
       </div>)}
-    <p>Toplam {count} öğrenci sabit kalır. Seçiminiz ilk tur tahminini değiştirir. Sunucu kendi dağılımıyla çalışır.</p>
+    <p aria-live="polite">Toplam {count} öğrenci · 4–20 kişi</p>
+    <p>Seçtiğiniz dağılım ilk tur tahmininde kullanılır. Sunucu kendi dağılımıyla çalışır.</p>
     <button className="resetMix" disabled={busy||!mix} onClick={()=>change(null)}>Varsayılana dön</button>
   </section>
 }

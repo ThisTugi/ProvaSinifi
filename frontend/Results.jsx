@@ -12,10 +12,10 @@ function Question({q}) {
     Cevap anahtarı <b>{q.anahtar}</b>
   </div>
 }
-export default function Results({exam,count,events,report,err,back,mix,change}){
+export default function Results({exam,count,runCount,events,report,err,back,mix,change}){
   const rounds=report?.turlar??events.filter(e=>e.tip==='istatistik').reverse()
   const last=rounds.at(-1)
-  const done=firstRound(count,exam,events).filter(s=>s.score!==null)
+  const done=firstRound(runCount,exam,events).filter(s=>s.score!==null)
   const projected=estimate(done,mix??defaults(count))
   const warnings=events.filter(e=>e.tip==='hata'&&!e.son)
   const recorded=report?.tekrar_oynatma||events.some(e=>e.tekrar_oynatma)
@@ -26,7 +26,7 @@ export default function Results({exam,count,events,report,err,back,mix,change}){
     </nav>
     <main>
       <h1>{exam.baslik}</h1>
-      <p>{count} öğrenci · {exam.sorular.length} soru {recorded&&<b> · Kayıttan</b>}</p>
+      <p>Analiz edilen sınıf · {runCount} öğrenci · {exam.sorular.length} soru {recorded&&<b> · Kayıttan</b>}</p>
       {err?<p role="alert">{err}</p>:!report&&<div role="status"><progress/> {events[0]?.tip==='bitti'?'Rapor alınıyor…':'Sınav analiz ediliyor…'}<p>{latest?.metin||'Yanıtlar toplandığında ilk ortalama burada görünecek.'}</p></div>}
       {last&&<div className="projection">
         <Distribution {...{count,mix,change}}/>

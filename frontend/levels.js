@@ -29,14 +29,15 @@ export function defaults(count){
   return {guclu,orta:count-guclu-zayif,zayif}
 }
 
-export function adjust(values,key,delta){
-  const others=Object.keys(levels).filter(k=>k!==key)
-  // Take from the largest group, return to the smallest.
-  const other=others.sort((a,b)=>delta*(values[b]-values[a]))[0]
-  if(values[key]+delta<0||values[other]-delta<0)return values
-  return {...values,[key]:values[key]+delta,[other]:values[other]-delta}
+export function total(values){
+  return Object.values(values).reduce((sum,n)=>sum+n,0)
 }
 
+export function adjust(values,key,delta){
+  const count=total(values)+delta
+  if(count<4||count>20||values[key]+delta<0)return values
+  return {...values,[key]:values[key]+delta}
+}
 export function estimate(students,values){
   let weighted=0,total=0
   const missing=[]
