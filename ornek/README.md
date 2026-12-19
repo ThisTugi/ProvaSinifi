@@ -26,3 +26,15 @@ python3 ornek/demo_kontrol.py --adres https://group11.gdgoncampusyu.com   # dı�
 - Geçme ölçütü: hatalı her soru çalışmaların en az 2/3'ünde yakalanmalı (düzeltilmiş, şüpheli kalmış ya da beklenen sebep bulgularda yazıyor); temiz her soru en çok 1/3'ünde işaretlenebilir.
 - Betik sahte veri üretmez: her tekrar gerçek LLM çağrısı yapar ve kota harcar. Ortak anahtarda art arda çok çalıştırmayın.
 - Sayımı betik yapar; cevaplar her seferinde canlı üretildiği için sonuçlar çalışmadan çalışmaya değişebilir.
+
+## PDF ile deneme: `tyt_deneme.pdf`
+
+Ana ekrandan "Sınavı Yükle" ile yüklenecek 8 soruluk, TYT biçiminde özgün deneme (kaynak: `tyt_deneme.html`, Edge ile PDF'e basıldı). Frontend okuyucusundan (`frontend/parse.js`) 8/8 soru ve anahtar doğru okundu. Bilerek konan hatalar:
+
+| Soru | Hata | Ayrıntı |
+|---|---|---|
+| 2 | `yanlis_anahtar` | x·y=12, x+y=7 → x²+y² = 25 (A); anahtar E (29) |
+| 4 | `iki_cevapli` | Kuvvet (C) da hız (E) da vektörel; anahtar yalnız C |
+| 6 | `ipucu_veriyor` | Doğru şık (B) diğerlerinden çok uzun |
+
+1, 3, 5, 7, 8 temiz. Beklenen sonuç: Başöğretmen 2, 4, 6'yı işaretleyip düzeltir, diğerlerine dokunmaz.
