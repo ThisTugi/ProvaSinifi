@@ -1,4 +1,4 @@
-.morning{width:100%;min-height:100svh;display:grid;place-items:center;padding:3vh 0;background:repeating-linear-gradient(90deg,#271e29 0 48px,#302531 48px 50px)}
+.morning{width:100%;padding:0 0 48px;background:repeating-linear-gradient(90deg,#271e29 0 48px,#302531 48px 50px)}
 .morning .room{width:min(96%,1120px,145vh);border:8px solid #482a25;box-shadow:0 0 0 3px #cd8b54,0 12px 0 3px #110f16;overflow:hidden}
 .morning .wall{padding:clamp(16px,3vh,35px) 0;background:repeating-linear-gradient(90deg,#9fc1ab 0 34px,#91b39f 34px 36px)}
 .morning .chalk{flex-direction:column;gap:12px;width:65%;padding:clamp(16px,3vh,32px) 0;border:9px ridge #d49557;box-shadow:inset 0 0 30px #0b352e,0 8px #4d372f4d}
@@ -76,3 +76,11 @@
 .classroom .door.open i{transform:rotate(84deg)}
 @media(prefers-reduced-motion:reduce){.classroom .door i{transition:none}}
 .morning .uploadError{font:600 14px/1.4 "Manrope Variable",sans-serif;color:#ffe29e;padding:6px 14px}
+.welcome{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:25px;padding:22px 0}
+.morning a{font:bold 17px monospace;text-underline-offset:5px}
+.aboutLink{color:#ffdf85;padding:8px}
+.about{width:min(90%,820px);margin:auto;padding:clamp(22px,5vw,50px);background:#fff8df;color:#174b42;border:5px solid #be844d;box-shadow:0 7px #613826}
+.about h2,.about h3{font:bold clamp(24px,4vw,38px) monospace;letter-spacing:-.05em;margin:0}
+.about h3{font-size:21px;margin-top:26px}
+.about p{color:#324a44;font-size:clamp(16px,1.5vw,18px)}
+.about a{display:inline-block;color:#174b42;margin-top:10px}

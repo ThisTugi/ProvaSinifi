@@ -6,6 +6,7 @@ import './arrival.css'
 export function Morning({onFile,preview,busy,error}){
   const input=React.useRef(null)
   return <main className="morning">
+    <div className="welcome" id="baslangic">
     <section className="room">
       <div className="wall">
         <span className="clock" aria-hidden="true"/>
@@ -31,6 +32,16 @@ export function Morning({onFile,preview,busy,error}){
         {Array.from({length:8},(_,i)=><Seat key={i} empty student={{i}}/>)}
       </div>
       </div>
+    </section>
+    <a className="aboutLink" href="#hakkinda">Hakkında ↓</a>
+    </div>
+    <section className="about" id="hakkinda" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">Prova Sınıfı hakkında</h2>
+      <p>Prova Sınıfı, öğretmenlerin çoktan seçmeli sınavlarını öğrencilerine vermeden önce sanal bir sınıfta denemesini sağlar.</p>
+      <h3>Sınıfta neler oluyor?</h3>
+      <p>Sınavını yükle ve 4 ile 20 arasında öğrenci seç. Temel, orta ve ileri seviyedeki sanal öğrenciler soruları çözerken cevaplarını ve gerekçelerini inceleyebilirsin.</p>
+      <p>Başöğretmen, yanlış cevap anahtarı veya birden fazla doğru seçenek gibi sorunları araştırır. Gerekirse soruyu düzeltip yeniden dener. Rapordaki ortalamalar simülasyona dayanır. Gerçek sınıfının sonuçları farklı olabilir.</p>
+      <a href="#baslangic">Sınıfa dön ↑</a>
     </section>
   </main>
 }
