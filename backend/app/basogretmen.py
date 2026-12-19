@@ -121,6 +121,8 @@ bulguları ve simüle sınıfın istatistikleri (p: doğru oranı, D: güçlü�
 Görevin:
 1. HER soru için ya `isaretle` ya `saglam_say` çağır. Somut kanıt yoksa işaretleme: sağlam soruyu bozmak da hatadır.
    Sinyalleri tart: ör. Mal doğru yaptı ama p çok yüksekse soru sadece kolay olabilir; ölü çeldirici tek başına düzeltme sebebi değildir (bilgi).
+   `ogrenci_itirazlari`: sınıftaki öğrencilerin hocaya itirazları (isim, seviye, kişilik). Güçlü öğrencinin ya da birden çok
+   öğrencinin gerekçeli itirazı ciddi sinyaldir; itirazcı kişilikteki tek bir zayıf öğrencinin itirazı tek başına kanıt değildir.
 2. İşaretlediğin soruyu `soruyu_duzelt` ile düzelt: en az değişiklik, konu ve zorluk korunur. Hesap gerekiyorsa `hesapla` kullan.
 3. Düzelttikten sonra `tekrar_test_et` ile yalnız ilgili avcılara yeniden çözdür. Sorun sürerse en çok {EN_COK_DUZELTME} kez düzeltebilirsin.
 4. Hepsi bitince `bitir` ile hocaya özet yaz (ortalama önce/sonra, düzeltilen sorular, hocanın bakması gerekenler).
@@ -202,10 +204,17 @@ class Basogretmen:
                 "istatistik": {"p": si.zorluk_p, "D": si.ayirt_edicilik_d, "sik_dagilimi": si.sik_dagilimi,
                                "guclu_dagilimi": si.guclu_dagilimi,
                                "sinyaller": [f"{b.sebep}: {b.aciklama}" for b in si.sinyaller]},
+                "ogrenci_itirazlari": self._itirazlar(self.ogrenciler, k.orijinal.id),
             })
         genel = {"ortalama": self.ist1.ortalama, "aralik": self.ist1.aralik, "gecme_orani": self.ist1.gecme_orani,
                  "ogrenci_sayisi": self.ist1.ogrenci_sayisi, "hedef_ortalama": self.hedef}
         return json.dumps({"genel": genel, "sorular": sorular}, ensure_ascii=False)
+
+    @staticmethod
+    def _itirazlar(ogrenciler: list[OgrenciSonucu], soru_id: int) -> list[str]:
+        """Öğrencilerin bu soruya itirazları (ör. 'Elif (güçlü, İtirazcı): B de olur çünkü ...')."""
+        return [f"{o.isim or o.ad} ({o.seviye}, {o.kisilik or '-'}): {o.itirazlar[soru_id]}"
+                for o in ogrenciler if soru_id in o.itirazlar]
 
     # ---------- 2. araçlar ----------
 
@@ -293,6 +302,7 @@ class Basogretmen:
             await self._durum(k, "saglam")
         return {"durum": k.durum, "p": si.zorluk_p, "D": si.ayirt_edicilik_d, "sik_dagilimi": si.sik_dagilimi,
                 "bulgular": [f"{b.kim} {b.sebep}: {b.aciklama}" for b in yeni_bulgular],
+                "ogrenci_itirazlari": self._itirazlar(ogrenciler, k.guncel.id),
                 "kalan_hak": EN_COK_DUZELTME - k.duzeltme_sayisi}
 
     async def _hesapla(self, a: dict) -> dict:

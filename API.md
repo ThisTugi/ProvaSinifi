@@ -36,7 +36,7 @@ Hata cevapları: `{ "detail": "…" }` (FastAPI). 404 bulunamadı, 422 geçersiz
 Her olay `id: <sıra>` ve `data:` satırında tek JSON; `tip` alanına göre ayrılır. Akışa sonradan bağlanan ya da kopup yeniden bağlanan istemci baştan (ya da `Last-Event-ID`'den sonra) tüm olayları alır. 15 sn'de bir `: canli` yorum satırı gelir. Akış `bitti` ya da `son: true` olan `hata` olayıyla kapanır.
 
 ```json
-{ "tip": "basladi", "sorular": [Soru], "ogrenciler": [ { "ad": "Zeki", "rol": "avci" }, { "ad": "Ogrenci-1", "rol": "sinif", "seviye": "guclu" } ] }
+{ "tip": "basladi", "sorular": [Soru], "ogrenciler": [ { "ad": "Zeki", "rol": "avci" }, { "ad": "Ogrenci-1", "rol": "sinif", "seviye": "guclu", "isim": "Elif", "kisilik": "titiz", "kisilik_ad": "Titiz", "ayrinti": "Matematik olimpiyatına hazırlanıyor, sözel sorularda sabırsız." } ] }
 { "tip": "ogrenci_cevapladi", "ogrenci": "Mal", "soru": 3, "cevap": "C", "gerekce": "En uzun şık bu." }
 { "tip": "karar", "metin": "3. soruyu işaretledim: Karşıt B'yi de savundu, güçlüler B/D'ye bölündü.", "arac": "avcilari_calistir" }
 { "tip": "soru_durumu", "soru": 3, "durum": "supheli", "sebepler": ["iki_cevapli"] }
@@ -75,3 +75,5 @@ Her olay `id: <sıra>` ve `data:` satırında tek JSON; `tip` alanına göre ayr
 - `durum` son hâl: `saglam` ya da `supheli` (düzeltilemedi, hoca bakmalı).
 - `duzeltme` düzeltilmeyen soruda `null`. `tekrar_test`: `"temiz"` | `"sorun sürüyor: …"` | `"test edilemedi"`.
 - `ayirt_edicilik_d` sınıfta güçlü ya da zayıf öğrenci kalmadıysa `null`. `kim` değerlerine `Istatistik` de eklenir.
+
+**Öğrenci kişilikleri (2026-12-19):** Sınıf öğrencilerinde `isim`, `kisilik` (titiz, itirazci, aceleci, ezberci, sezgici, kaygili, farkli, eleyici), `kisilik_ad` ve `ayrinti` var (20 öğrenciye kadar hepsi benzersiz; her sınıfta en az bir itirazcı). `ad` (`Ogrenci-N`) olaylarda kimlik olarak aynen kalır. `ogrenci_cevapladi` olayında isteğe bağlı `itiraz` alanı: öğrencinin hocaya itirazı (ör. "Hocam 45 ve 51 ikisi de olur"). Frontend isim + kişiliği kartta, itirazı konuşma balonu olarak gösterebilir.

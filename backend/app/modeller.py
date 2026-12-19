@@ -62,4 +62,7 @@ class OgrenciSonucu(BaseModel):
     seviye: Seviye
     cevaplar: dict[int, str | None]
     gerekceler: dict[int, str] = {}
+    itirazlar: dict[int, str] = {}
+    isim: str = ""
+    kisilik: str = ""
     hata: str | None = None

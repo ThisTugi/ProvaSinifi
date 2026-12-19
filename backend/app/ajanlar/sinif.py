@@ -1,8 +1,10 @@
 """Sınıf simülasyonu: tek şablon × N öğrenci, her öğrenci tüm sınavı tek çağrıda çözer.
 
 Seviye dağılımı oranla: %20 güçlü, %30 zayıf, kalan orta; uçlarda en az 2 kişi (ayırt edicilik
-D = p(güçlü) − p(zayıf) için). Aynı modelin kopyaları aynı cevabı vermesin diye her öğrenciye
-seviyesine ek olarak farklı bir çalışma alışkanlığı verilir ve sıcaklık yüksek tutulur.
+D = p(güçlü) − p(zayıf) için). Aynı modelin kopyaları aynı cevabı vermesin diye her öğrenci benzersizdir:
+seviye (ne kadar bildiği) + kişilik (nasıl düşündüğü, nasıl yanıldığı; ör. itirazcı, aceleci, titiz)
++ isim ve kişisel ayrıntı. Seviye performansı belirler, kişilik hata biçimini.
+Öğrenci bir soruda gerçekten sorun görürse `itiraz` yazar (itirazcı daha sık); Başöğretmen'e sinyal olur.
 """
 from __future__ import annotations
 
@@ -24,10 +26,54 @@ SEVIYE_TARIFI: dict[str, str] = {
     "zayif": "Konuyu yüzeysel biliyorsun, çok çalışmadın. Birçok soruda emin değilsin; tanıdık kelimeye, "
              "uzun ya da 'mantıklı görünen' şıkka yönelirsin. Kolay sorulardan bazılarını yine de bilirsin. Boş bırakmazsın.",
 }
-ALISKANLIKLAR = [
-    "Soruyu hızlı okursun.", "İşlemleri kafadan yaparsın.", "Ezberci çalışırsın, tanımları iyi bilirsin.",
-    "Şıkları elemeyi seversin.", "İlk aklına geleni işaretlersin.", "Her şıkkı tek tek kontrol edersin.",
-    "Sınav kaygın var, kolay soruda bile şüpheye düşersin.", "Formül ezberlersin ama nerede kullanılacağını karıştırırsın.",
+# (anahtar, görünen ad, tarif). Sıra önemli: 2. kişi itirazcı, böylece her sınıfta en az bir itirazcı olur.
+KISILIKLER: list[tuple[str, str, str]] = [
+    ("titiz", "Titiz", "Her şıkkı tek tek kontrol edersin, işlemi iki kez yaparsın; yavaşsın ama dikkatlisin."),
+    ("itirazci", "İtirazcı", "Hocaya karşı çıkmayı seversin: sorunun ifadesini kelime kelime sorgular, "
+     "başka bir şıkkın da savunulabileceği ya da sorunun belirsiz olduğu yerleri ararsın. Gerçekten şüpheli "
+     "gördüğün soruda 'itiraz' alanına hocaya söyleyeceğin cümleyi yazarsın; ama yine de bir şık seçersin. "
+     "Sorun yoksa uydurmazsın."),
+    ("aceleci", "Aceleci", "Soruyu hızlı ve yarım okursun; 'değildir', 'en az', 'yalnız' gibi kelimeleri kaçırabilirsin."),
+    ("ezberci", "Ezberci", "Tanımları ve formülleri ezbere bilirsin ama hangisinin nerede kullanılacağını karıştırabilirsin."),
+    ("sezgici", "Sezgici", "Uzun işleme girmeden sezgiyle, 'doğru gibi duran' şıkkı seçersin."),
+    ("kaygili", "Kaygılı", "Sınav kaygın var; bildiğin soruda bile cevabını değiştirmeye meyillisin."),
+    ("farkli", "Farklı düşünen", "Soruyu bazen herkesten farklı yorumlarsın; alışılmadık bir okuma yaparsın."),
+    ("eleyici", "Eleyici", "Önce yanlış şıkları elersin, kalanlar arasında seçim yaparsın."),
+]
+# İtiraz eğilimi: kişiliğe göre (itirazcı arar; dikkatliler görürse yazar; diğerleri yalnız bariz sorunda).
+ITIRAZ_TARZI = {
+    "itirazci": "İtiraz senin tarzın: her soruda ifadeyi sorgula; gerekçeli bir şüphen varsa mutlaka 'itiraz' yaz.",
+    "titiz": "Soruyu dikkatle okuduğun için gerçekten bir sorun fark edersen 'itiraz' yaz.",
+    "farkli": "Soruyu farklı okuduğunda başka bir yorumun da mümkün olduğunu görürsen 'itiraz' yaz.",
+    "eleyici": "Elerken iki şıkkı da eleyemiyorsan ve ikisi de doğru görünüyorsa 'itiraz' yaz.",
+}
+ITIRAZ_VARSAYILAN = ("Hocaya itiraz etmek senin tarzın değil: yalnız çok bariz bir sorun görürsen "
+                     "(ör. hiçbir şık olmuyor) 'itiraz' yaz; ayrıntılı hesap yapıp itiraz aramazsın.")
+ZAYIF_ITIRAZ = " Konuya hakim olmadığın için itiraz edecek kadar emin olmazsın; 'itiraz' alanını çok nadiren doldurursun."
+
+ISIMLER = ["Elif", "Mert", "Zeynep", "Kerem", "Defne", "Emir", "Ada", "Yusuf", "Ecrin", "Arda",
+           "Nehir", "Kaan", "Duru", "Efe", "Lina", "Baran", "Asya", "Deniz", "Selin", "Ömer"]
+AYRINTILAR = [
+    "Matematik olimpiyatına hazırlanıyor, sözel sorularda sabırsız.",
+    "Futbol takımında, sınavlara antrenman sonrası yorgun giriyor.",
+    "Kitap kurdu; uzun soru köklerini sever, işlem hatası yapar.",
+    "Dershaneye gidiyor, test tekniği iyi ama konu temeli zayıf.",
+    "Resim yapmayı seviyor, şekilli sorularda iyi, formüllerde zorlanıyor.",
+    "Kardeşine ders anlatıyor, temel konuları çok sağlam.",
+    "Geçen dönem bu dersten zayıf aldı, şimdi telafi etmeye çalışıyor.",
+    "Kodlama kulübünde; mantık sorularını sever, ezberden sıkılır.",
+    "Satranç oynuyor; her şıkkı adım adım düşünür.",
+    "Müzisyen; ritim tutar gibi hızlı çözer, bazen hızdan hata yapar.",
+    "Okul gazetesinde yazıyor; ifadedeki belirsizliği hemen fark eder.",
+    "Basketbolcu; kolay soruları hızla geçip zorlara vakit ayırır.",
+    "Yeni okula geçti, bu sınıfın hocasının soru tarzına alışık değil.",
+    "Fen lisesine hazırlanıyor, sayısal sorularda kendine fazla güvenir.",
+    "Tiyatro kulübünde; sorunun 'hikâyesine' takılır.",
+    "Hafta sonları babasının dükkânında çalışıyor, pratik hesapta hızlı.",
+    "Bilim olimpiyatından çıktı, şık tuzaklarına karşı temkinli.",
+    "Yabancı dilde iyi; Türkçe soru köklerindeki ince farkları bazen kaçırır.",
+    "Sınıf başkanı; sorunun adil olup olmadığına dikkat eder.",
+    "Gece geç yatıyor, sabah sınavlarında dalgın olabiliyor.",
 ]
 
 
@@ -40,15 +86,24 @@ def seviye_dagilimi(mevcut: int) -> list[Seviye]:
     return ["guclu"] * guclu + ["orta"] * orta + ["zayif"] * zayif
 
 
+def ogrenci_profili(sira: int) -> dict:
+    """Sıradaki öğrencinin benzersiz kimliği: isim, kişilik, ayrıntı (en çok 20 öğrenci, hepsi farklı)."""
+    anahtar, kisilik_ad, _ = KISILIKLER[sira % len(KISILIKLER)]
+    return {"isim": ISIMLER[sira % len(ISIMLER)], "kisilik": anahtar, "kisilik_ad": kisilik_ad,
+            "ayrinti": AYRINTILAR[sira % len(AYRINTILAR)]}
+
+
 def ogrenci_listesi(mevcut: int = VARSAYILAN_MEVCUT) -> list[dict]:
-    """`basladi` olayındaki sınıf öğrencileri: [{ad, rol, seviye}]."""
-    return [{"ad": f"Ogrenci-{i + 1}", "rol": "sinif", "seviye": s} for i, s in enumerate(seviye_dagilimi(mevcut))]
+    """`basladi` olayındaki sınıf öğrencileri: [{ad, rol, seviye, isim, kisilik, kisilik_ad, ayrinti}]."""
+    return [{"ad": f"Ogrenci-{i + 1}", "rol": "sinif", "seviye": s, **ogrenci_profili(i)}
+            for i, s in enumerate(seviye_dagilimi(mevcut))]
 
 
 class OgrenciCevabi(BaseModel):
     soru: int
     cevap: str
     gerekce: str = ""
+    itiraz: str = ""
 
 
 class SinavCevabi(BaseModel):
@@ -57,10 +112,18 @@ class SinavCevabi(BaseModel):
 
 async def ogrenci_coz(ad: str, seviye: Seviye, sira: int, sorular: list[Soru],
                       llm: LLMIstemcisi, yayinci: Yayinci = None) -> OgrenciSonucu:
-    sistem = (f"Sen bir sınıftaki öğrencisin ({ad}). {SEVIYE_TARIFI[seviye]} "
-              f"{ALISKANLIKLAR[sira % len(ALISKANLIKLAR)]}\n"
+    p = ogrenci_profili(sira)
+    kisilik_tarifi = KISILIKLER[sira % len(KISILIKLER)][2]
+    sistem = (f"Sen bir sınıftaki öğrencisin: {p['isim']}. {p['ayrinti']}\n"
+              f"Seviyen: {SEVIYE_TARIFI[seviye]}\n"
+              f"Kişiliğin ({p['kisilik_ad']}): {kisilik_tarifi}\n"
+              "Seviyen ne kadar doğru yapacağını, kişiliğin nasıl düşünüp nasıl yanılacağını belirler. "
               "Sınavı bu öğrenci gibi çöz: kendi seviyenin üstünde performans gösterme. "
-              "Her soru için tek bir şık harfi ve çok kısa (en çok 1 cümle) gerekçe ver.")
+              "Her soru için tek bir şık harfi ve çok kısa (en çok 1 cümle) gerekçe ver. "
+              "'itiraz' alanı: soruda iki doğru şık, belirsizlik ya da şıklarda olmayan cevap gibi bir sorun "
+              "gördüğünde hocaya söyleyeceğin tek cümle; yoksa boş. "
+              f"{ITIRAZ_TARZI.get(p['kisilik'], ITIRAZ_VARSAYILAN)}"
+              f"{ZAYIF_ITIRAZ if seviye == 'zayif' and p['kisilik'] != 'itirazci' else ''}")
     metin = "\n\n".join(s.ogrenci_metni() for s in sorular)
     try:
         c = await llm.json_cagir(sistem, metin, SinavCevabi, sinif="ucuz", sicaklik=0.9)
@@ -71,14 +134,21 @@ async def ogrenci_coz(ad: str, seviye: Seviye, sira: int, sorular: list[Soru],
     gelen = {c_.soru: c_ for c_ in c.cevaplar}
     cevaplar: dict[int, str | None] = {}
     gerekceler: dict[int, str] = {}
+    itirazlar: dict[int, str] = {}
     for s in sorular:
         oc = gelen.get(s.id)
         cevaplar[s.id] = gecerli_sik(oc.cevap, s.siklar) if oc else None
         if oc and oc.gerekce:
             gerekceler[s.id] = kisalt(oc.gerekce, 160)
-        await yayinla(yayinci, {"tip": "ogrenci_cevapladi", "ogrenci": ad, "soru": s.id,
-                                "cevap": cevaplar[s.id], "gerekce": gerekceler.get(s.id, "")})
-    return OgrenciSonucu(ad=ad, seviye=seviye, cevaplar=cevaplar, gerekceler=gerekceler)
+        if oc and oc.itiraz.strip():
+            itirazlar[s.id] = kisalt(oc.itiraz.strip(), 200)
+        olay = {"tip": "ogrenci_cevapladi", "ogrenci": ad, "soru": s.id,
+                "cevap": cevaplar[s.id], "gerekce": gerekceler.get(s.id, "")}
+        if s.id in itirazlar:
+            olay["itiraz"] = itirazlar[s.id]
+        await yayinla(yayinci, olay)
+    return OgrenciSonucu(ad=ad, seviye=seviye, cevaplar=cevaplar, gerekceler=gerekceler,
+                         itirazlar=itirazlar, isim=p["isim"], kisilik=p["kisilik"])
 
 
 async def sinifi_calistir(sorular: list[Soru], llm: LLMIstemcisi, mevcut: int = VARSAYILAN_MEVCUT,

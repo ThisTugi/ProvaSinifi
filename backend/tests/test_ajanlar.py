@@ -141,7 +141,7 @@ def test_sinif_ogrenci_basina_tek_cagri_eksik_ve_hatali_cevaplar():
     def isleyici(istek):
         g = govde(istek)
         sistemler.append(g["messages"][0]["content"])
-        if "Ogrenci-4" in g["messages"][0]["content"]:
+        if sinif.ogrenci_profili(3)["isim"] in g["messages"][0]["content"]:  # 4. öğrenci
             return httpx.Response(401)
         return json_mesaj({"cevaplar": [{"soru": 1, "cevap": "C", "gerekce": "x=4"},
                                         {"soru": 3, "cevap": "Z", "gerekce": "?"}]})
@@ -173,3 +173,30 @@ def test_kayit_secili_avcilar_ve_hata_olayi():
     with pytest.raises(ValueError):
         calistir(lambda llm: kayit.avcilari_calistir(DUZ, llm, ["Yok"]), isleyici)
     assert [a["ad"] for a in kayit.avci_listesi()] == ["Zeki", "Karsit", "Mal"]
+
+
+def test_ogrenciler_benzersiz_ve_her_sinifta_itirazci_var():
+    for n in range(sinif.EN_AZ_MEVCUT, sinif.EN_COK_MEVCUT + 1):
+        liste = sinif.ogrenci_listesi(n)
+        assert len({o["isim"] for o in liste}) == n  # isimler benzersiz
+        assert len({(o["isim"], o["kisilik"], o["ayrinti"]) for o in liste}) == n
+        assert any(o["kisilik"] == "itirazci" for o in liste)
+        assert all({"ad", "rol", "seviye", "isim", "kisilik", "kisilik_ad", "ayrinti"} <= o.keys() for o in liste)
+
+
+def test_ogrenci_itirazi_olayda_ve_sonucta():
+    def isleyici(istek):
+        return json_mesaj({"cevaplar": [{"soru": 1, "cevap": "C", "gerekce": "x=4",
+                                         "itiraz": "Hocam anahtar B ama x=4 çıkıyor."},
+                                        {"soru": 3, "cevap": "B", "gerekce": "Ankara.", "itiraz": "  "}]})
+
+    olaylar = Olaylar()
+    sonuc = calistir(lambda llm: sinif.sinifi_calistir([DENKLEM, DUZ], llm, mevcut=4, yayinci=olaylar), isleyici)
+    assert all(o.itirazlar == {1: "Hocam anahtar B ama x=4 çıkıyor."} for o in sonuc)  # boş itiraz yok sayılır
+    assert all(o.isim and o.kisilik for o in sonuc)
+    s1 = [o for o in olaylar if o["tip"] == "ogrenci_cevapladi" and o["soru"] == 1]
+    s3 = [o for o in olaylar if o["tip"] == "ogrenci_cevapladi" and o["soru"] == 3]
+    assert all(o["itiraz"].startswith("Hocam") for o in s1) and all("itiraz" not in o for o in s3)
+    from app.basogretmen import Basogretmen
+    itirazlar = Basogretmen._itirazlar(sonuc, 1)
+    assert len(itirazlar) == 4 and sonuc[0].isim in itirazlar[0]
