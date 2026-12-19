@@ -1,7 +1,7 @@
 # Prova Sınıfı
 
 - **Takım Numarası:** Group 11 (ZeroCopy)
-- **Takım Üyeleri:** Berke Çınar Akkoçan, ..., ...
+- **Takım Üyeleri:** Berke Çınar Akkoçan,Enes Arslan,Tuğrahan Avcul
 - **Canlı Uygulama URL:** https://group11.gdgoncampusyu.com
 - **Sunum / Slayt Linki (varsa):** ...
 
